@@ -777,10 +777,10 @@ fn hide_panel(app: AppHandle) {
 
 /// Addresses the panel may open in the default browser (`open_url`): only these, never one from the page.
 const LINKS: &[(&str, &str)] = &[
-    ("repo", "https://github.com/d2wolab/wwt-lite-releases#readme"),
-    ("issues", "https://github.com/d2wolab/wwt-lite-releases/issues"),
-    ("newIssue", "https://github.com/d2wolab/wwt-lite-releases/issues/new"),
-    ("releases", "https://github.com/d2wolab/wwt-lite-releases/releases"),
+    ("repo", "https://github.com/d2wolab/browsertwin#readme"),
+    ("issues", "https://github.com/d2wolab/browsertwin/issues"),
+    ("newIssue", "https://github.com/d2wolab/browsertwin/issues/new"),
+    ("releases", "https://github.com/d2wolab/browsertwin/releases"),
     ("chrome", "https://www.google.com/chrome/"),
 ];
 

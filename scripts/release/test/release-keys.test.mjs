@@ -75,8 +75,8 @@ test("the one-line scripts get the keys and the Team ID written in; an empty lis
 
 test("install.ps1 for a Windows-only release: own tag folder as the default, upgrades still look at latest", () => {
   const ps = readFileSync(join(root, "packaging", "oneline", "install.ps1"), "utf8");
-  const latest = "https://github.com/d2wolab/wwt-lite-releases/releases/latest/download";
-  const tag = "https://github.com/d2wolab/wwt-lite-releases/releases/download/v0.1.0-beta.2-win";
+  const latest = "https://github.com/d2wolab/browsertwin/releases/latest/download";
+  const tag = "https://github.com/d2wolab/browsertwin/releases/download/v0.1.0-beta.2-win";
   const plain = renderInstallPs1(ps, { keys: [] });
   assert.ok(plain.includes(`$DefaultBase = '${latest}'`));
   const out = renderInstallPs1(ps, { keys: [] }, { base: `${tag}/` });

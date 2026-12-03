@@ -66,7 +66,7 @@ test("default source is the releases repository; non-https network sources are r
   const seen = [];
   const fetch = async (url) => (seen.push(url), new Response("", { status: 404 }));
   assert.equal(await runUpgrade([], a.io, { platform: { ...platform, env: {} }, installRoot: mkdtempSync(join(tmpdir(), "wwt-up-none-")), fetch }), 1);
-  assert.equal(seen[0], "https://github.com/d2wolab/wwt-lite-releases/releases/latest/download/SHA256SUMS");
+  assert.equal(seen[0], "https://github.com/d2wolab/browsertwin/releases/latest/download/SHA256SUMS");
   assert.match(a.out.stderr, /HTTP 404/);
   const b = io();
   // https download locations are supported (see oneline.test.mjs); plain http only to loopback
@@ -83,7 +83,7 @@ test("a recorded update source that is an old test folder: skipped when it holds
     const seen = [];
     const fetch = async (url) => (seen.push(url), new Response("", { status: 404 }));
     const opts = { platform: { ...platform, env: {} }, installRoot, fetch };
-    const official = "https://github.com/d2wolab/wwt-lite-releases/releases/latest/download/SHA256SUMS";
+    const official = "https://github.com/d2wolab/browsertwin/releases/latest/download/SHA256SUMS";
     // install.json kept `C:\btwin-test` from a one-line install against a test folder. Gone or empty: the
     // official releases are used, and the note says how to forget it
     const testFolder = join(base, "btwin-test");
@@ -113,6 +113,12 @@ test("a recorded update source that is an old test folder: skipped when it holds
     await runUpgrade(["--check"], d.io, opts);
     assert.doesNotMatch(d.out.stdout, /Update source/, "the official releases are not announced");
     assert.equal(seen.at(-1), official);
+    // the old releases repository (recorded by 0.1.0-beta.7 / beta.8 one-line installs): the official one instead
+    writeFileSync(stateFile, JSON.stringify({ version: "1.0.0", updateBase: "https://github.com/d2wolab/wwt-lite-releases/releases/latest/download/" }));
+    const old = io();
+    await runUpgrade(["--check"], old.io, opts);
+    assert.equal(seen.at(-1), official);
+    assert.doesNotMatch(old.out.stdout, /Update source/);
     // a URL (a mirror) is used as it is
     writeFileSync(stateFile, JSON.stringify({ version: "1.0.0", updateBase: "https://mirror.example/btwin" }));
     await runUpgrade(["--check"], io().io, opts);

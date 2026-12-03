@@ -41,12 +41,12 @@
   $ErrorActionPreference = 'Stop'
   $ProgressPreference = 'SilentlyContinue'
 
-  # Download location: the latest GitHub release of d2wolab/wwt-lite-releases (assets with fixed names).
+  # Download location: the latest GitHub release of d2wolab/browsertwin (assets with fixed names).
   # A Windows-only release (a pre-release, never "latest") is packaged with its own tag folder here.
-  $DefaultBase = 'https://github.com/d2wolab/wwt-lite-releases/releases/latest/download'
+  $DefaultBase = 'https://github.com/d2wolab/browsertwin/releases/latest/download'
   # Where `btwin upgrade` looks later when no -Base was given: always the latest release, so a
   # Windows-only install still finds the next full release.
-  $DefaultUpdateBase = 'https://github.com/d2wolab/wwt-lite-releases/releases/latest/download'
+  $DefaultUpdateBase = 'https://github.com/d2wolab/browsertwin/releases/latest/download'
 
   # Release signing public keys (RSA modulus / exponent, base64), from packaging/keys/release-keys.json,
   # written in when a release is packaged. An unpackaged copy of this script has none and refuses to install.

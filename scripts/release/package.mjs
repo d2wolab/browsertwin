@@ -12,10 +12,10 @@
  *
  * One-line install:
  *  - file-list check (check-files.mjs): no vendored folder, no file named after the older product;
- *  - release assets with FIXED names (`wwt-lite-mac-arm64.tar.gz`, `wwt-lite-win-x64.zip`; the folder
+ *  - release assets with FIXED names (`btwin-mac-arm64.tar.gz`, `btwin-win-x64.zip`; the folder
  *    inside keeps the version), `VERSION`, the one-line scripts `install.sh` / `install.ps1`, and
  *    `dist/release/SHA256SUMS` (`<sha256>  <file>`, `shasum -a 256 -c` format) merged across platforms.
- *    Upload the whole folder as the assets of one GitHub release of d2wolab/wwt-lite-releases (BASE);
+ *    Upload the whole folder as the assets of one GitHub release of d2wolab/browsertwin (BASE);
  *  - macOS with WWT_MAC_APP_CERT: the bundle is Developer ID signed (build-bundle.mjs), then notarized
  *    (WWT_NOTARY_PROFILE) and the menu bar app stapled before the archive is made. Without the profile
  *    the run STOPS (exit 3) with the `xcrun notarytool store-credentials` hint, unless --skip-notarize.
@@ -23,7 +23,7 @@
  */
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 
 import { buildBundle } from "./build-bundle.mjs";
@@ -54,7 +54,7 @@ export function mergeSha256Sums(text, entries) {
     const m = /^([0-9a-f]{64}) [ *](.+)$/.exec(line.trim());
     if (m) keep.set(m[2], m[1]);
   }
-  // (the same build may come under several names in one call: btwin-… and the 0.1.0-beta.1 wwt-lite-…)
+  // (the same build may come under several names in one call)
   const names = new Set(entries.map((e) => e.name));
   for (const e of entries) {
     const t = target(e.name);
@@ -96,8 +96,8 @@ const releaseDir = join(repoRoot, "dist", "release");
 mkdirSync(releaseDir, { recursive: true });
 const ext = t.platform === "win32" ? "zip" : "tar.gz";
 // fixed asset name (no version) so `<BASE>/btwin-mac-arm64.tar.gz` works with GitHub's latest/download;
-// plus the same bytes under the 0.1.0-beta.1 name (`wwt-lite-mac-arm64.tar.gz`) for its `upgrade` and old links;
-// the folder inside still carries the version. VERSION (listed in SHA256SUMS) tells upgrade what BASE has.
+// the folder inside still carries the version. No copies under the 0.1.0-beta.1 names (`wwt-lite-…`) any more:
+// nobody runs 0.1.0-beta.1, and later versions pick `btwin-…` first. VERSION (listed in SHA256SUMS) tells upgrade what BASE has.
 void ext;
 const archive = join(releaseDir, t.assetName);
 rmSync(archive, { force: true });
@@ -119,10 +119,9 @@ writeFileSync(latestFile, JSON.stringify({ schema: 1, version, releases }, null,
 
 // one-line install scripts + SHA256SUMS
 writeFileSync(join(releaseDir, "VERSION"), `${version}\n`);
-const legacyArchive = join(releaseDir, t.legacyAssetName);
-rmSync(legacyArchive, { force: true });
-copyFileSync(archive, legacyArchive);
-const sumEntries = [{ name: basename(archive), sha256 }, { name: basename(legacyArchive), sha256 }, { name: "VERSION", sha256: createHash("sha256").update(`${version}\n`).digest("hex") }];
+// a folder packaged by an older script may still hold the old-name copies: they must not be uploaded
+for (const old of [t.legacyAssetName, "wwt-lite.mcpb"]) rmSync(join(releaseDir, old), { force: true });
+const sumEntries = [{ name: basename(archive), sha256 }, { name: "VERSION", sha256: createHash("sha256").update(`${version}\n`).digest("hex") }];
 // the scripts get the release public keys and the Team ID written in (packaging/keys/release-keys.json)
 const releaseKeys = loadReleaseKeys();
 for (const [f, render] of [["install.sh", renderInstallSh], ["install.ps1", renderInstallPs1]]) {
@@ -139,10 +138,10 @@ const mcpb = join(releaseDir, "btwin.mcpb");
 const mb = spawnSync(process.execPath, [join(repoRoot, "packaging", "mcpb", "build.mjs"), "--out", mcpb, "--version", version], { stdio: "inherit" });
 if (mb.status !== 0) throw new Error("packaging/mcpb/build.mjs failed");
 const mcpbSha = createHash("sha256").update(readFileSync(mcpb)).digest("hex");
-copyFileSync(mcpb, join(releaseDir, "wwt-lite.mcpb")); // old download link
-sumEntries.push({ name: "btwin.mcpb", sha256: mcpbSha }, { name: "wwt-lite.mcpb", sha256: mcpbSha });
+sumEntries.push({ name: "btwin.mcpb", sha256: mcpbSha });
 const sumsFile = join(releaseDir, "SHA256SUMS");
-writeFileSync(sumsFile, mergeSha256Sums(existsSync(sumsFile) ? readFileSync(sumsFile, "utf8") : "", sumEntries));
+const prevSums = (existsSync(sumsFile) ? readFileSync(sumsFile, "utf8") : "").split(/\r?\n/).filter((l) => !/ [ *]wwt-lite\.mcpb$/.test(l)).join("\n");
+writeFileSync(sumsFile, mergeSha256Sums(prevSums, sumEntries));
 // SHA256SUMS changed: an old signature no longer matches. Signing is a separate step on the final
 // SHA256SUMS of all platforms (sign-sums.mjs; in CI the publish job), never with a key in the repo.
 rmSync(join(releaseDir, "SHA256SUMS.sig"), { force: true });

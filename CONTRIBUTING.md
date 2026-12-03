@@ -5,7 +5,7 @@ Thank you for looking at BrowserTwin.
 ## Issues and ideas: welcome
 
 Bug reports, questions and feature ideas are welcome as issues in
-[d2wolab/wwt-lite-releases](https://github.com/d2wolab/wwt-lite-releases/issues), the same place the
+[d2wolab/browsertwin](https://github.com/d2wolab/browsertwin/issues), the same place the
 app's "Report a problem" opens, so every report lands in one list. Please include:
 
 - your OS and version, Chrome version, and `btwin --version`

@@ -95,6 +95,11 @@ test("installer: --menubar no skips and removes the app; choice and updateBase s
     st = await install({ ...o, menubar: "no" });
     assert.equal(st.menubar, "no");
     assert.equal(st.updateBase, "https://example.com/rel", "kept from the previous install");
+    // the old releases repository (0.1.0-beta.7 / beta.8 one-line installs) is forgotten, given or kept
+    writeFileSync(join(o.installRoot, "install.json"), JSON.stringify({ ...st, updateBase: "https://github.com/d2wolab/wwt-lite-releases/releases/latest/download" }));
+    assert.equal((await install({ ...o, menubar: "no" })).updateBase, null, "an old official location recorded before");
+    assert.equal((await install({ ...o, menubar: "no", updateBase: "https://github.com/d2wolab/wwt-lite-releases/releases/latest/download/" })).updateBase, null, "an old official location given");
+    st = await install({ ...o, menubar: "no", updateBase: "https://example.com/rel" });
     assert.equal(lstatSync(app, { throwIfNoEntry: false }), undefined, "app link removed");
     assert.equal(existsSync(join(o.installRoot, "1.0.0", "menubar")), false, "menubar folder not copied");
     st = await install(o);

@@ -6,7 +6,7 @@
   "description": "Lets Claude drive BrowserTwin's dedicated Chrome on this computer, which you can watch and take over at any time.",
   "long_description": "Local only: this extension starts the BrowserTwin you installed (`btwin mcp`) and talks to it over stdin/stdout. Nothing goes through a BrowserTwin server. BrowserTwin uses its own Chrome profile, never your everyday one. When you take control in the browser, the tools stop and say so; they never take control back. Install BrowserTwin first.",
   "author": { "name": "d2wolab" },
-  "homepage": "https://github.com/d2wolab/wwt-lite-releases",
+  "homepage": "https://github.com/d2wolab/browsertwin",
   "icon": "icon.png",
   "server": {
     "type": "node",

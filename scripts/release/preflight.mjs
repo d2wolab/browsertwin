@@ -111,7 +111,7 @@ if (a.offline !== true) {
 
   // 7. publish: the tag must not exist yet in the releases repository
   if (mode === "publish") {
-    const relRepo = vars.out.split("\n").map((l) => l.split(/\s+/)).find((p) => p[0] === "RELEASES_REPO")?.[1] ?? "d2wolab/wwt-lite-releases";
+    const relRepo = vars.out.split("\n").map((l) => l.split(/\s+/)).find((p) => p[0] === "RELEASES_REPO")?.[1] ?? "d2wolab/browsertwin";
     const tag = platform === "win" ? `v${version}-win` : `v${version}`;
     const view = run("gh", ["release", "view", tag, "--repo", relRepo]);
     check(`tag ${tag} not yet in ${relRepo}`, !view.ok, view.ok ? "already exists: publish would stop" : "");

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Builds the PUBLIC files for the releases repository (d2wolab/wwt-lite-releases) from a built
+ * Builds the PUBLIC files (once for the releases repository; now a build artifact) from a built
  * bundle. Engine sources stay private: only the parts below are copied.
  *
  *   node scripts/release/public-files.mjs [--bundle <dir>] [--out .wwt-build/public]

@@ -43,9 +43,9 @@
 
 set -u
 
-# Download location: the latest GitHub release of d2wolab/wwt-lite-releases (assets with fixed names).
+# Download location: the latest GitHub release of d2wolab/browsertwin (assets with fixed names).
 # Override with WWT_INSTALL_BASE or --base (a folder that holds SHA256SUMS and the archives).
-WWT_DEFAULT_BASE="https://github.com/d2wolab/wwt-lite-releases/releases/latest/download"
+WWT_DEFAULT_BASE="https://github.com/d2wolab/browsertwin/releases/latest/download"
 
 # Release signing public keys and the Apple Team ID, from packaging/keys/release-keys.json (written in
 # when a release is packaged; an unpackaged copy of this script has none and refuses to install).

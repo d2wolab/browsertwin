@@ -84,6 +84,14 @@ const RUN_KEY = "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run";
 const RUN_VALUE = "BrowserTwin";
 const LEGACY_RUN_VALUE = "wwt-lite";
 
+/**
+ * Update locations that were official once: the releases repository before the installers moved to the
+ * source repository (0.1.0-beta.9). An install that recorded one (0.1.0-beta.7 / beta.8 one-line installs)
+ * forgets it, so `btwin upgrade` follows the official location again.
+ */
+export const RETIRED_UPDATE_BASES = ["https://github.com/d2wolab/wwt-lite-releases/releases/latest/download"];
+const isRetiredBase = (b) => typeof b === "string" && RETIRED_UPDATE_BASES.includes(b.replace(/\/+$/, ""));
+
 /** True when `dir`'s last part is one of our folder names (new or 0.1.0-beta.1). */
 const isOurFolderName = (dir) => [FOLDER, LEGACY_FOLDER].map((n) => n.toLowerCase()).includes(basename(dir).toLowerCase());
 /** The name `dir` carries (for assertDeletable), FOLDER when it is neither. */
@@ -665,7 +673,8 @@ async function installMoved(o, manifest, migration, legacyState) {
   mkdirSync(o.installRoot, { recursive: true });
   const prev = readState(o.installRoot) ?? legacyState;
   const menubar = o.menubar ?? (prev?.menubar === "no" ? "no" : "yes");
-  const updateBase = o.updateBase ?? prev?.updateBase ?? null;
+  const recordedBase = o.updateBase ?? prev?.updateBase ?? null;
+  const updateBase = isRetiredBase(recordedBase) ? null : recordedBase;
   const updates = o.updates === "off" || o.updates === "on" ? o.updates : prev?.updates === "off" ? "off" : undefined;
   const skillTargets = o.skillTargets ?? prev?.skillTargets ?? "auto";
   const versionDir = join(o.installRoot, manifest.version);

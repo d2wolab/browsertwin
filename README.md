@@ -14,7 +14,7 @@ We wanted an agent browser that fits into how you already work:
   profile, so your everyday Chrome stays untouched.
 - **One line to install, nothing to configure.** No admin rights, no separate runtime: the
   installer puts everything in your user folder and brings its own Node.js
-  ([installers](https://github.com/d2wolab/wwt-lite-releases/releases/latest)).
+  ([installers](https://github.com/d2wolab/browsertwin/releases/latest)).
 - **You and the agent take turns.** Hand the window over, step in, and hand it back at any time.
 - **Built to be embedded.** Ship the engine inside your own app under a clear license: the
   [AGPL-3.0](LICENSE), or a [commercial license](COMMERCIAL.md) for closed-source products.
@@ -31,9 +31,8 @@ We wanted an agent browser that fits into how you already work:
 - **Tray / menu bar app** (Tauri): status, task list, hand-off bar, settings.
 - **Chrome extension**: the toolbar button and page layer of the dedicated profile.
 
-Prebuilt installers for macOS and Windows are published at
-[d2wolab/wwt-lite-releases](https://github.com/d2wolab/wwt-lite-releases/releases/latest).
-This repository is the source.
+Prebuilt installers for macOS and Windows are attached to the
+[releases of this repository](https://github.com/d2wolab/browsertwin/releases/latest).
 
 ## Status
 
@@ -111,8 +110,8 @@ Report vulnerabilities privately; see [SECURITY.md](SECURITY.md).
 
 ## Contributing
 
-Bug reports and ideas go to the issues of
-[d2wolab/wwt-lite-releases](https://github.com/d2wolab/wwt-lite-releases/issues). See
+Bug reports and ideas go to the
+[issues of this repository](https://github.com/d2wolab/browsertwin/issues). See
 [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License

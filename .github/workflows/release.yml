@@ -309,7 +309,7 @@ jobs:
       - run: npm run build
       - name: Package (platform win - install.ps1 downloads from the release's own tag folder)
         env:
-          BTWIN_ONELINE_BASE: ${{ inputs.platform == 'win' && format('https://github.com/{0}/releases/download/{1}', vars.RELEASES_REPO || 'd2wolab/wwt-lite-releases', needs.check.outputs.tag) || '' }}
+          BTWIN_ONELINE_BASE: ${{ inputs.platform == 'win' && format('https://github.com/{0}/releases/download/{1}', vars.RELEASES_REPO || 'd2wolab/browsertwin', needs.check.outputs.tag) || '' }}
         run: node scripts/release/package.mjs --with-menubar
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
@@ -345,16 +345,16 @@ jobs:
           # the shared files (mcpb, install scripts, VERSION; the same on both) from macOS when built ...
           src=in/release-mac; [ "$PLATFORM" = "win" ] && src=in/release-win
           find "$src" -maxdepth 1 -type f ! -name SHA256SUMS ! -name SHA256SUMS.sig ! -name latest.json -exec cp {} out/ \;
-          # ... and the Windows archives under both names
-          [ "$PLATFORM" = "mac" ] || cp in/release-win/btwin-win-x64.zip in/release-win/wwt-lite-win-x64.zip out/
+          # ... and the Windows archive
+          [ "$PLATFORM" = "mac" ] || cp in/release-win/btwin-win-x64.zip out/
+          # no old-name copies (wwt-lite-…), even from a folder an older script packaged
+          rm -f out/wwt-lite-*
           # a Windows-only release has no install.sh: macOS installs only from the latest full release
-          if [ "$PLATFORM" = "win" ]; then rm -f out/install.sh; want="btwin.mcpb wwt-lite.mcpb install.ps1 VERSION"
-          else want="btwin.mcpb wwt-lite.mcpb install.sh install.ps1 VERSION"; fi
-          [ "$PLATFORM" = "win" ] || want="$want btwin-mac-arm64.tar.gz wwt-lite-mac-arm64.tar.gz"
-          [ "$PLATFORM" = "mac" ] || want="$want btwin-win-x64.zip wwt-lite-win-x64.zip"
+          if [ "$PLATFORM" = "win" ]; then rm -f out/install.sh; want="btwin.mcpb install.ps1 VERSION"
+          else want="btwin.mcpb install.sh install.ps1 VERSION"; fi
+          [ "$PLATFORM" = "win" ] || want="$want btwin-mac-arm64.tar.gz"
+          [ "$PLATFORM" = "mac" ] || want="$want btwin-win-x64.zip"
           for f in $want; do [ -f "out/$f" ] || { echo "missing asset $f"; exit 1; }; done
-          [ "$PLATFORM" = "win" ] || cmp out/btwin-mac-arm64.tar.gz out/wwt-lite-mac-arm64.tar.gz
-          [ "$PLATFORM" = "mac" ] || cmp out/btwin-win-x64.zip out/wwt-lite-win-x64.zip
           (cd out && sha256sum -- * | sort -k2,2 > ../SHA256SUMS && mv ../SHA256SUMS SHA256SUMS && sha256sum -c SHA256SUMS)
       - name: Signature
         if: ${{ needs.check.outputs.sign != 'true' }}
@@ -423,8 +423,10 @@ jobs:
             echo "draft PRE-RELEASE $TAG created in $RELEASES_REPO; publish it with \"Set as a pre-release\" left ON"
           else
             # Not --prerelease: releases/latest/download/<name> skips prereleases, and the one-line
-            # installers and beta.1's upgrade use that URL even for betas.
+            # installers and `btwin upgrade` use that URL even for betas.
+            # --verify-tag: RELEASES_REPO is the public source repository; the release goes on the tag
+            # pushed with that version's source, never on a new tag at whatever its main is.
             gh release create "$TAG" out/* --repo "$RELEASES_REPO" --title "BrowserTwin $VERSION" \
-              --notes-file "$NOTES" --draft --latest
+              --notes-file "$NOTES" --draft --latest --verify-tag
             echo "draft release $TAG created in $RELEASES_REPO; publish it on GitHub after checking"
           fi

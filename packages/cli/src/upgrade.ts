@@ -12,7 +12,7 @@
  *  - for development only, with BTWIN_ALLOW_UNSIGNED=1: a `latest.json` file (releases for each OS/arch
  *    with `url` relative to the file, and SHA-256), or an unpacked bundle folder (has `wwt-bundle.json`),
  * given as `--from <url|path>`, `BTWIN_UPDATE_SOURCE` (or `WWT_UPDATE_SOURCE`), or else the `updateBase` the one-line installer
- * recorded in `install.json`, or else DEFAULT_UPDATE_BASE (latest release of d2wolab/wwt-lite-releases). `BTWIN_INSTALL_ROOT` / `BTWIN_INSTALL_HOME` (or `WWT_…`) override the install root and
+ * recorded in `install.json`, or else DEFAULT_UPDATE_BASE (latest release of d2wolab/browsertwin). `BTWIN_INSTALL_ROOT` / `BTWIN_INSTALL_HOME` (or `WWT_…`) override the install root and
  * home (tests). The install itself is done by the new bundle's
  * own `install/install.mjs` (the same code as a fresh install: version folder, `current` link,
  * entry skill), run with the new bundle's Node, so there is one install implementation.
@@ -174,8 +174,14 @@ export function parseSha256Sums(text: string): SumsEntry[] {
   return out;
 }
 
-/** Default download location: the latest release of the public releases repository (fixed asset names). */
-export const DEFAULT_UPDATE_BASE = "https://github.com/d2wolab/wwt-lite-releases/releases/latest/download";
+/** Default download location: the latest release of the public source repository (fixed asset names). */
+export const DEFAULT_UPDATE_BASE = "https://github.com/d2wolab/browsertwin/releases/latest/download";
+
+/**
+ * Official locations of the past (the releases repository before 0.1.0-beta.9). A recorded one is not used: the
+ * official location is. The installer forgets them too (packaging/installer/install.mjs).
+ */
+export const RETIRED_UPDATE_BASES = ["https://github.com/d2wolab/wwt-lite-releases/releases/latest/download"];
 
 /**
  * The archive for this OS/arch in `SHA256SUMS`: the fixed name `btwin-<os>-<arch>.<ext>` (release
@@ -290,6 +296,7 @@ function readInstallState(root: string): { version?: string; updateBase?: string
  */
 export function usableRecordedBase(base: string | null | undefined, io?: Pick<UpgradeIo, "stdout">): string | undefined {
   if (!base) return undefined;
+  if (RETIRED_UPDATE_BASES.includes(base.replace(/\/+$/, ""))) return undefined;
   if (/^https?:\/\//i.test(base)) return base;
   let dir = base;
   if (/^file:\/\//i.test(base)) {
