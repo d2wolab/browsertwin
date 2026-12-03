@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8"><title>aria</title><script>addEventListener("load",()=>{document.title=innerWidth+"x"+innerHeight})</script></head><body>
+<header><div role="navigation" aria-label="Main nav"><span role="link" tabindex="0">Fake link</span></div></header>
+<main>
+<div role="button" tabindex="0">Div button</div>
+<div onclick="void 0">Click handler div</div>
+<span role="checkbox" aria-checked="true" tabindex="0">Fake check</span>
+<div role="textbox" contenteditable="true" aria-label="Rich"></div>
+<div role="combobox" aria-expanded="false" tabindex="0">Pick</div>
+<div role="tablist"><div role="tab" aria-selected="true" tabindex="0">Tab 1</div><div role="tab" tabindex="-1">Tab 2</div></div>
+<div role="menu"><div role="menuitem" tabindex="-1">Item</div></div>
+<div aria-hidden="true"><button>Hidden by aria</button></div>
+<div style="display:none"><button>Display none</button></div>
+<div style="visibility:hidden"><button>Invisible</button></div>
+<div style="opacity:0"><button>Transparent</button></div>
+<button aria-label="Icon only"><svg width="8" height="8"><circle r="4" cx="4" cy="4"/></svg></button>
+<button aria-labelledby="lbl">x</button><span id="lbl">Labelled by</span>
+<button title="Tooltip">T</button>
+<div role="alert">Alert text</div>
+<div role="heading" aria-level="2">Role heading</div>
+<div role="list"><div role="listitem">Role item</div></div>
+<div role="img" aria-label="Role image"></div>
+<a href="/x" role="button">Link as button</a>
+<input aria-describedby="desc"><span id="desc">Description</span>
+</main>
+<footer><small>Footer</small></footer>
+</body></html>

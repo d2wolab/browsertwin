@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<installer-gui-script minSpecVersion="2">
+  <title>BrowserTwin</title>
+  <!-- install into the current user's home only: no administrator rights -->
+  <domains enable_anywhere="false" enable_currentUserHome="true" enable_localSystem="false"/>
+  <options customize="never" require-scripts="false" hostArchitectures="@ARCH@"/>
+  <license file="LICENSE.txt" mime-type="text/plain"/>
+  <pkg-ref id="com.d2wolab.wwt-lite"/>
+  <choices-outline><line choice="default"><line choice="com.d2wolab.wwt-lite"/></line></choices-outline>
+  <choice id="default"/>
+  <choice id="com.d2wolab.wwt-lite" visible="false"><pkg-ref id="com.d2wolab.wwt-lite"/></choice>
+  <pkg-ref id="com.d2wolab.wwt-lite" version="@VERSION@" onConclusion="none">wwt-lite-component.pkg</pkg-ref>
+</installer-gui-script>

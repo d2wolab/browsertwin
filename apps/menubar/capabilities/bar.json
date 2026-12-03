@@ -1,0 +1,6 @@
+{
+  "identifier": "bar",
+  "description": "Floating bar windows: listen to their space's state (the app's own bar_* commands are always allowed)",
+  "windows": ["bar-*"],
+  "permissions": ["core:event:default"]
+}

@@ -1,0 +1,398 @@
+{
+ "title": "1908x1030",
+ "url": "http://127.0.0.1:__PORT__/shadow.html",
+ "snaps": {
+  "full": {
+   "opts": {},
+   "content": "root\n  paragraph\n    text \"Open shadow\"\n    anchor [ref=1, url=http://127.0.0.1:__PORT__/sh]\n      text \"shadow link\"\n  textbox \"Shadow input\" [ref=2]\n  button [ref=3]\n    text \"Closed shadow button\"\n  heading\n    text \"Slotted title\"\n  button [ref=4]\n    text \"Light button\"\n  button [ref=5]\n    text \"Inner\"\n  dialog_modeless\n    paragraph\n      text \"Open dialog\"\n    button [ref=6]\n      text \"OK\"\n  alertdialog \"Alert dialog\"\n    button [ref=7]\n      text \"Dismiss\"\n  container\n  dialog_modal \"Modal one\" [ref=8]\n    button [ref=9]\n      text \"Modal button\"\n",
+   "refs": [
+    {
+     "refId": 1,
+     "backendNodeId": 7,
+     "role": "anchor",
+     "name": ""
+    },
+    {
+     "refId": 2,
+     "backendNodeId": 2,
+     "role": "textbox",
+     "name": "Shadow input"
+    },
+    {
+     "refId": 3,
+     "backendNodeId": 10,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 4,
+     "backendNodeId": 14,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 5,
+     "backendNodeId": 16,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 6,
+     "backendNodeId": 21,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 7,
+     "backendNodeId": 24,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 8,
+     "backendNodeId": 27,
+     "role": "dialog_modal",
+     "name": "Modal one"
+    },
+    {
+     "refId": 9,
+     "backendNodeId": 4,
+     "role": "button",
+     "name": ""
+    }
+   ]
+  },
+  "full2": {
+   "opts": {},
+   "content": "root\n  paragraph\n    text \"Open shadow\"\n    anchor [ref=1, url=http://127.0.0.1:__PORT__/sh]\n      text \"shadow link\"\n  textbox \"Shadow input\" [ref=2]\n  button [ref=3]\n    text \"Closed shadow button\"\n  heading\n    text \"Slotted title\"\n  button [ref=4]\n    text \"Light button\"\n  button [ref=5]\n    text \"Inner\"\n  dialog_modeless\n    paragraph\n      text \"Open dialog\"\n    button [ref=6]\n      text \"OK\"\n  alertdialog \"Alert dialog\"\n    button [ref=7]\n      text \"Dismiss\"\n  container\n  dialog_modal \"Modal one\" [ref=8]\n    button [ref=9]\n      text \"Modal button\"\n",
+   "refs": [
+    {
+     "refId": 1,
+     "backendNodeId": 7,
+     "role": "anchor",
+     "name": ""
+    },
+    {
+     "refId": 2,
+     "backendNodeId": 2,
+     "role": "textbox",
+     "name": "Shadow input"
+    },
+    {
+     "refId": 3,
+     "backendNodeId": 10,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 4,
+     "backendNodeId": 14,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 5,
+     "backendNodeId": 16,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 6,
+     "backendNodeId": 21,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 7,
+     "backendNodeId": 24,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 8,
+     "backendNodeId": 27,
+     "role": "dialog_modal",
+     "name": "Modal one"
+    },
+    {
+     "refId": 9,
+     "backendNodeId": 4,
+     "role": "button",
+     "name": ""
+    }
+   ]
+  },
+  "viewport": {
+   "opts": {
+    "scope": "only_within_viewport"
+   },
+   "content": "root\n  paragraph\n    text \"Open shadow\"\n    anchor [ref=1, url=http://127.0.0.1:__PORT__/sh]\n      text \"shadow link\"\n  textbox \"Shadow input\" [ref=2]\n  button [ref=3]\n    text \"Closed shadow button\"\n  heading\n    text \"Slotted title\"\n  button [ref=4]\n    text \"Light button\"\n  button [ref=5]\n    text \"Inner\"\n  dialog_modeless\n    paragraph\n      text \"Open dialog\"\n    button [ref=6]\n      text \"OK\"\n  alertdialog \"Alert dialog\"\n    button [ref=7]\n      text \"Dismiss\"\n  container\n  dialog_modal \"Modal one\" [ref=8]\n    button [ref=9]\n      text \"Modal button\"\n",
+   "refs": [
+    {
+     "refId": 1,
+     "backendNodeId": 7,
+     "role": "anchor",
+     "name": ""
+    },
+    {
+     "refId": 2,
+     "backendNodeId": 2,
+     "role": "textbox",
+     "name": "Shadow input"
+    },
+    {
+     "refId": 3,
+     "backendNodeId": 10,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 4,
+     "backendNodeId": 14,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 5,
+     "backendNodeId": 16,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 6,
+     "backendNodeId": 21,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 7,
+     "backendNodeId": 24,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 8,
+     "backendNodeId": 27,
+     "role": "dialog_modal",
+     "name": "Modal one"
+    },
+    {
+     "refId": 9,
+     "backendNodeId": 4,
+     "role": "button",
+     "name": ""
+    }
+   ]
+  },
+  "interactive": {
+   "opts": {
+    "interactiveOnly": true
+   },
+   "content": "root\n  anchor [ref=1, url=http://127.0.0.1:__PORT__/sh]\n  textbox \"Shadow input\" [ref=2]\n  button [ref=3]\n  button [ref=4]\n  button [ref=5]\n  button [ref=6]\n  button [ref=7]\n  dialog_modal \"Modal one\" [ref=8]\n    button [ref=9]\n",
+   "refs": [
+    {
+     "refId": 1,
+     "backendNodeId": 7,
+     "role": "anchor",
+     "name": ""
+    },
+    {
+     "refId": 2,
+     "backendNodeId": 2,
+     "role": "textbox",
+     "name": "Shadow input"
+    },
+    {
+     "refId": 3,
+     "backendNodeId": 10,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 4,
+     "backendNodeId": 14,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 5,
+     "backendNodeId": 16,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 6,
+     "backendNodeId": 21,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 7,
+     "backendNodeId": 24,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 8,
+     "backendNodeId": 27,
+     "role": "dialog_modal",
+     "name": "Modal one"
+    },
+    {
+     "refId": 9,
+     "backendNodeId": 4,
+     "role": "button",
+     "name": ""
+    }
+   ]
+  },
+  "loc": {
+   "opts": {
+    "includeStableLocator": true
+   },
+   "content": "root\n  paragraph\n    text \"Open shadow\"\n    anchor [ref=1, loc=href:/sh, url=http://127.0.0.1:__PORT__/sh]\n      text \"shadow link\"\n  textbox \"Shadow input\" [ref=2, loc=css:input[aria-label=\"Shadow input\"]]\n  button [ref=3, loc=unstable]\n    text \"Closed shadow button\"\n  heading\n    text \"Slotted title\"\n  button [ref=4, loc=unstable]\n    text \"Light button\"\n  button [ref=5, loc=unstable]\n    text \"Inner\"\n  dialog_modeless\n    paragraph\n      text \"Open dialog\"\n    button [ref=6, loc=unstable]\n      text \"OK\"\n  alertdialog \"Alert dialog\"\n    button [ref=7, loc=unstable]\n      text \"Dismiss\"\n  container\n  dialog_modal \"Modal one\" [ref=8, loc=unstable]\n    button [ref=9, loc=unstable]\n      text \"Modal button\"\n",
+   "refs": [
+    {
+     "refId": 1,
+     "backendNodeId": 7,
+     "role": "anchor",
+     "name": "",
+     "loc": "href:/sh"
+    },
+    {
+     "refId": 2,
+     "backendNodeId": 2,
+     "role": "textbox",
+     "name": "Shadow input",
+     "loc": "css:input[aria-label=\"Shadow input\"]"
+    },
+    {
+     "refId": 3,
+     "backendNodeId": 10,
+     "role": "button",
+     "name": "",
+     "loc": "unstable"
+    },
+    {
+     "refId": 4,
+     "backendNodeId": 14,
+     "role": "button",
+     "name": "",
+     "loc": "unstable"
+    },
+    {
+     "refId": 5,
+     "backendNodeId": 16,
+     "role": "button",
+     "name": "",
+     "loc": "unstable"
+    },
+    {
+     "refId": 6,
+     "backendNodeId": 21,
+     "role": "button",
+     "name": "",
+     "loc": "unstable"
+    },
+    {
+     "refId": 7,
+     "backendNodeId": 24,
+     "role": "button",
+     "name": "",
+     "loc": "unstable"
+    },
+    {
+     "refId": 8,
+     "backendNodeId": 27,
+     "role": "dialog_modal",
+     "name": "Modal one",
+     "loc": "unstable"
+    },
+    {
+     "refId": 9,
+     "backendNodeId": 4,
+     "role": "button",
+     "name": "",
+     "loc": "unstable"
+    }
+   ]
+  },
+  "maxlen200": {
+   "opts": {
+    "maxResultLength": 200
+   },
+   "content": "root\n  paragraph\n    text \"Open shadow\"\n    anchor [ref=1, url=http://127.0.0.1:__PORT__/sh]\n      text \"shadow link\"\n  textbox \"Shadow input\" [ref=2]\n  button [ref=3]\n    text \"Closed shadow button\"\n  heading\n    text \"Slotted title\"\n  button [ref=4]\n    text \"Light button\"\n  button [ref=5]\n    text \"Inner\"\n  dialog_modeless\n    paragraph\n      text \"Open dialog\"\n    button [ref=6]\n      text \"OK\"\n  alertdialog \"Alert dialog\"\n    button [ref=7]\n      text \"Dismiss\"\n  container\n  dialog_modal \"Modal one\" [ref=8]\n    button [ref=9]\n      text \"Modal button\"\n",
+   "refs": [
+    {
+     "refId": 1,
+     "backendNodeId": 7,
+     "role": "anchor",
+     "name": ""
+    },
+    {
+     "refId": 2,
+     "backendNodeId": 2,
+     "role": "textbox",
+     "name": "Shadow input"
+    },
+    {
+     "refId": 3,
+     "backendNodeId": 10,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 4,
+     "backendNodeId": 14,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 5,
+     "backendNodeId": 16,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 6,
+     "backendNodeId": 21,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 7,
+     "backendNodeId": 24,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 8,
+     "backendNodeId": 27,
+     "role": "dialog_modal",
+     "name": "Modal one"
+    },
+    {
+     "refId": 9,
+     "backendNodeId": 4,
+     "role": "button",
+     "name": ""
+    }
+   ]
+  },
+  "subtree_1": {
+   "opts": {
+    "scope": "subtree",
+    "root": 7
+   },
+   "content": "anchor [ref=1, url=http://127.0.0.1:__PORT__/sh]\n  text \"shadow link\"\n",
+   "refs": [
+    {
+     "refId": 1,
+     "backendNodeId": 7,
+     "role": "anchor",
+     "name": ""
+    }
+   ]
+  }
+ }
+}

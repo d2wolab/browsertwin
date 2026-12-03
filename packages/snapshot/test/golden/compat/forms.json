@@ -1,0 +1,1138 @@
+{
+ "title": "1908x1030",
+ "url": "http://127.0.0.1:__PORT__/forms.html",
+ "snaps": {
+  "full": {
+   "opts": {},
+   "content": "root\n  form\n    heading\n      text \"Sign up\"\n    text \"Email\"\n    textbox [ref=1]\n    container\n      text \"Password\"\n      textbox [ref=2]\n    spinbutton [ref=3]\n      text \"3\"\n    textbox [ref=4]\n      spinbutton \"연도\" [ref=5]\n        text \"연도\"\n      text \"-\"\n      spinbutton \"월\" [ref=6]\n        text \"월\"\n      text \"-\"\n      spinbutton \"일\" [ref=7]\n        text \"일\"\n    spinbutton [ref=8]\n    searchbox [ref=9]\n      text \"Find\"\n      container\n    textbox [ref=10]\n    textbox [ref=11]\n    radio [ref=12]\n    text \"A\"\n    radio [ref=13]\n    text \"B\"\n    checkbox [ref=14]\n    text \"Agree\"\n    textbox [ref=15]\n      button [ref=16]\n        text \"파일 선택\"\n      text \"선택된 파일 없음\"\n    button [ref=17]\n      text \"Plain\"\n    button [ref=18]\n      text \"Send\"\n    button [ref=19]\n      text \"초기화\"\n    button [ref=20]\n      text \"Disabled\"\n    textbox [ref=21]\n      text \"read only\"\n    listbox [ref=22]\n      text \"M1\"\n      text \"M2\"\n    combobox [ref=23]\n      text \"G1\"\n    textbox [ref=24]\n      text \"Hello\"\n      text\n      text \"world\"\n    container [ref=25]\n      text \"Editable area\"\n    group [ref=26]\n      text \"Choice\"\n      checkbox \"Opt in\" [ref=27]\n  form\n    textbox \"Second search\" [ref=28]\n    button [ref=29]\n      text \"Go\"\n",
+   "refs": [
+    {
+     "refId": 1,
+     "backendNodeId": 31,
+     "role": "textbox",
+     "name": ""
+    },
+    {
+     "refId": 2,
+     "backendNodeId": 32,
+     "role": "textbox",
+     "name": ""
+    },
+    {
+     "refId": 3,
+     "backendNodeId": 33,
+     "role": "spinbutton",
+     "name": ""
+    },
+    {
+     "refId": 4,
+     "backendNodeId": 34,
+     "role": "textbox",
+     "name": ""
+    },
+    {
+     "refId": 5,
+     "backendNodeId": 74,
+     "role": "spinbutton",
+     "name": "연도"
+    },
+    {
+     "refId": 6,
+     "backendNodeId": 78,
+     "role": "spinbutton",
+     "name": "월"
+    },
+    {
+     "refId": 7,
+     "backendNodeId": 82,
+     "role": "spinbutton",
+     "name": "일"
+    },
+    {
+     "refId": 8,
+     "backendNodeId": 43,
+     "role": "spinbutton",
+     "name": ""
+    },
+    {
+     "refId": 9,
+     "backendNodeId": 35,
+     "role": "searchbox",
+     "name": ""
+    },
+    {
+     "refId": 10,
+     "backendNodeId": 36,
+     "role": "textbox",
+     "name": ""
+    },
+    {
+     "refId": 11,
+     "backendNodeId": 37,
+     "role": "textbox",
+     "name": ""
+    },
+    {
+     "refId": 12,
+     "backendNodeId": 44,
+     "role": "radio",
+     "name": ""
+    },
+    {
+     "refId": 13,
+     "backendNodeId": 45,
+     "role": "radio",
+     "name": ""
+    },
+    {
+     "refId": 14,
+     "backendNodeId": 46,
+     "role": "checkbox",
+     "name": ""
+    },
+    {
+     "refId": 15,
+     "backendNodeId": 47,
+     "role": "textbox",
+     "name": ""
+    },
+    {
+     "refId": 16,
+     "backendNodeId": 96,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 17,
+     "backendNodeId": 49,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 18,
+     "backendNodeId": 50,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 19,
+     "backendNodeId": 51,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 20,
+     "backendNodeId": 52,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 21,
+     "backendNodeId": 38,
+     "role": "textbox",
+     "name": ""
+    },
+    {
+     "refId": 22,
+     "backendNodeId": 53,
+     "role": "listbox",
+     "name": ""
+    },
+    {
+     "refId": 23,
+     "backendNodeId": 39,
+     "role": "combobox",
+     "name": ""
+    },
+    {
+     "refId": 24,
+     "backendNodeId": 40,
+     "role": "textbox",
+     "name": ""
+    },
+    {
+     "refId": 25,
+     "backendNodeId": 116,
+     "role": "container",
+     "name": ""
+    },
+    {
+     "refId": 26,
+     "backendNodeId": 54,
+     "role": "group",
+     "name": ""
+    },
+    {
+     "refId": 27,
+     "backendNodeId": 55,
+     "role": "checkbox",
+     "name": "Opt in"
+    },
+    {
+     "refId": 28,
+     "backendNodeId": 42,
+     "role": "textbox",
+     "name": "Second search"
+    },
+    {
+     "refId": 29,
+     "backendNodeId": 56,
+     "role": "button",
+     "name": ""
+    }
+   ]
+  },
+  "full2": {
+   "opts": {},
+   "content": "root\n  form\n    heading\n      text \"Sign up\"\n    text \"Email\"\n    textbox [ref=1]\n    container\n      text \"Password\"\n      textbox [ref=2]\n    spinbutton [ref=3]\n      text \"3\"\n    textbox [ref=4]\n      spinbutton \"연도\" [ref=5]\n        text \"연도\"\n      text \"-\"\n      spinbutton \"월\" [ref=6]\n        text \"월\"\n      text \"-\"\n      spinbutton \"일\" [ref=7]\n        text \"일\"\n    spinbutton [ref=8]\n    searchbox [ref=9]\n      text \"Find\"\n      container\n    textbox [ref=10]\n    textbox [ref=11]\n    radio [ref=12]\n    text \"A\"\n    radio [ref=13]\n    text \"B\"\n    checkbox [ref=14]\n    text \"Agree\"\n    textbox [ref=15]\n      button [ref=16]\n        text \"파일 선택\"\n      text \"선택된 파일 없음\"\n    button [ref=17]\n      text \"Plain\"\n    button [ref=18]\n      text \"Send\"\n    button [ref=19]\n      text \"초기화\"\n    button [ref=20]\n      text \"Disabled\"\n    textbox [ref=21]\n      text \"read only\"\n    listbox [ref=22]\n      text \"M1\"\n      text \"M2\"\n    combobox [ref=23]\n      text \"G1\"\n    textbox [ref=24]\n      text \"Hello\"\n      text\n      text \"world\"\n    container [ref=25]\n      text \"Editable area\"\n    group [ref=26]\n      text \"Choice\"\n      checkbox \"Opt in\" [ref=27]\n  form\n    textbox \"Second search\" [ref=28]\n    button [ref=29]\n      text \"Go\"\n",
+   "refs": [
+    {
+     "refId": 1,
+     "backendNodeId": 31,
+     "role": "textbox",
+     "name": ""
+    },
+    {
+     "refId": 2,
+     "backendNodeId": 32,
+     "role": "textbox",
+     "name": ""
+    },
+    {
+     "refId": 3,
+     "backendNodeId": 33,
+     "role": "spinbutton",
+     "name": ""
+    },
+    {
+     "refId": 4,
+     "backendNodeId": 34,
+     "role": "textbox",
+     "name": ""
+    },
+    {
+     "refId": 5,
+     "backendNodeId": 74,
+     "role": "spinbutton",
+     "name": "연도"
+    },
+    {
+     "refId": 6,
+     "backendNodeId": 78,
+     "role": "spinbutton",
+     "name": "월"
+    },
+    {
+     "refId": 7,
+     "backendNodeId": 82,
+     "role": "spinbutton",
+     "name": "일"
+    },
+    {
+     "refId": 8,
+     "backendNodeId": 43,
+     "role": "spinbutton",
+     "name": ""
+    },
+    {
+     "refId": 9,
+     "backendNodeId": 35,
+     "role": "searchbox",
+     "name": ""
+    },
+    {
+     "refId": 10,
+     "backendNodeId": 36,
+     "role": "textbox",
+     "name": ""
+    },
+    {
+     "refId": 11,
+     "backendNodeId": 37,
+     "role": "textbox",
+     "name": ""
+    },
+    {
+     "refId": 12,
+     "backendNodeId": 44,
+     "role": "radio",
+     "name": ""
+    },
+    {
+     "refId": 13,
+     "backendNodeId": 45,
+     "role": "radio",
+     "name": ""
+    },
+    {
+     "refId": 14,
+     "backendNodeId": 46,
+     "role": "checkbox",
+     "name": ""
+    },
+    {
+     "refId": 15,
+     "backendNodeId": 47,
+     "role": "textbox",
+     "name": ""
+    },
+    {
+     "refId": 16,
+     "backendNodeId": 96,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 17,
+     "backendNodeId": 49,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 18,
+     "backendNodeId": 50,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 19,
+     "backendNodeId": 51,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 20,
+     "backendNodeId": 52,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 21,
+     "backendNodeId": 38,
+     "role": "textbox",
+     "name": ""
+    },
+    {
+     "refId": 22,
+     "backendNodeId": 53,
+     "role": "listbox",
+     "name": ""
+    },
+    {
+     "refId": 23,
+     "backendNodeId": 39,
+     "role": "combobox",
+     "name": ""
+    },
+    {
+     "refId": 24,
+     "backendNodeId": 40,
+     "role": "textbox",
+     "name": ""
+    },
+    {
+     "refId": 25,
+     "backendNodeId": 116,
+     "role": "container",
+     "name": ""
+    },
+    {
+     "refId": 26,
+     "backendNodeId": 54,
+     "role": "group",
+     "name": ""
+    },
+    {
+     "refId": 27,
+     "backendNodeId": 55,
+     "role": "checkbox",
+     "name": "Opt in"
+    },
+    {
+     "refId": 28,
+     "backendNodeId": 42,
+     "role": "textbox",
+     "name": "Second search"
+    },
+    {
+     "refId": 29,
+     "backendNodeId": 56,
+     "role": "button",
+     "name": ""
+    }
+   ]
+  },
+  "viewport": {
+   "opts": {
+    "scope": "only_within_viewport"
+   },
+   "content": "root\n  form\n    heading\n      text \"Sign up\"\n    text \"Email\"\n    textbox [ref=1]\n    container\n      text \"Password\"\n      textbox [ref=2]\n    spinbutton [ref=3]\n      text \"3\"\n    textbox [ref=4]\n      spinbutton \"연도\" [ref=5]\n        text \"연도\"\n      text \"-\"\n      spinbutton \"월\" [ref=6]\n        text \"월\"\n      text \"-\"\n      spinbutton \"일\" [ref=7]\n        text \"일\"\n    spinbutton [ref=8]\n    searchbox [ref=9]\n      text \"Find\"\n      container\n    textbox [ref=10]\n    textbox [ref=11]\n    radio [ref=12]\n    text \"A\"\n    radio [ref=13]\n    text \"B\"\n    checkbox [ref=14]\n    text \"Agree\"\n    textbox [ref=15]\n      button [ref=16]\n        text \"파일 선택\"\n      text \"선택된 파일 없음\"\n    button [ref=17]\n      text \"Plain\"\n    button [ref=18]\n      text \"Send\"\n    button [ref=19]\n      text \"초기화\"\n    button [ref=20]\n      text \"Disabled\"\n    textbox [ref=21]\n      text \"read only\"\n    listbox [ref=22]\n      text \"M1\"\n      text \"M2\"\n    combobox [ref=23]\n      text \"G1\"\n    textbox [ref=24]\n      text \"Hello\"\n      text \"world\"\n    container [ref=25]\n      text \"Editable area\"\n    group [ref=26]\n      text \"Choice\"\n      checkbox \"Opt in\" [ref=27]\n  form\n    textbox \"Second search\" [ref=28]\n    button [ref=29]\n      text \"Go\"\n",
+   "refs": [
+    {
+     "refId": 1,
+     "backendNodeId": 31,
+     "role": "textbox",
+     "name": ""
+    },
+    {
+     "refId": 2,
+     "backendNodeId": 32,
+     "role": "textbox",
+     "name": ""
+    },
+    {
+     "refId": 3,
+     "backendNodeId": 33,
+     "role": "spinbutton",
+     "name": ""
+    },
+    {
+     "refId": 4,
+     "backendNodeId": 34,
+     "role": "textbox",
+     "name": ""
+    },
+    {
+     "refId": 5,
+     "backendNodeId": 74,
+     "role": "spinbutton",
+     "name": "연도"
+    },
+    {
+     "refId": 6,
+     "backendNodeId": 78,
+     "role": "spinbutton",
+     "name": "월"
+    },
+    {
+     "refId": 7,
+     "backendNodeId": 82,
+     "role": "spinbutton",
+     "name": "일"
+    },
+    {
+     "refId": 8,
+     "backendNodeId": 43,
+     "role": "spinbutton",
+     "name": ""
+    },
+    {
+     "refId": 9,
+     "backendNodeId": 35,
+     "role": "searchbox",
+     "name": ""
+    },
+    {
+     "refId": 10,
+     "backendNodeId": 36,
+     "role": "textbox",
+     "name": ""
+    },
+    {
+     "refId": 11,
+     "backendNodeId": 37,
+     "role": "textbox",
+     "name": ""
+    },
+    {
+     "refId": 12,
+     "backendNodeId": 44,
+     "role": "radio",
+     "name": ""
+    },
+    {
+     "refId": 13,
+     "backendNodeId": 45,
+     "role": "radio",
+     "name": ""
+    },
+    {
+     "refId": 14,
+     "backendNodeId": 46,
+     "role": "checkbox",
+     "name": ""
+    },
+    {
+     "refId": 15,
+     "backendNodeId": 47,
+     "role": "textbox",
+     "name": ""
+    },
+    {
+     "refId": 16,
+     "backendNodeId": 96,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 17,
+     "backendNodeId": 49,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 18,
+     "backendNodeId": 50,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 19,
+     "backendNodeId": 51,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 20,
+     "backendNodeId": 52,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 21,
+     "backendNodeId": 38,
+     "role": "textbox",
+     "name": ""
+    },
+    {
+     "refId": 22,
+     "backendNodeId": 53,
+     "role": "listbox",
+     "name": ""
+    },
+    {
+     "refId": 23,
+     "backendNodeId": 39,
+     "role": "combobox",
+     "name": ""
+    },
+    {
+     "refId": 24,
+     "backendNodeId": 40,
+     "role": "textbox",
+     "name": ""
+    },
+    {
+     "refId": 25,
+     "backendNodeId": 116,
+     "role": "container",
+     "name": ""
+    },
+    {
+     "refId": 26,
+     "backendNodeId": 54,
+     "role": "group",
+     "name": ""
+    },
+    {
+     "refId": 27,
+     "backendNodeId": 55,
+     "role": "checkbox",
+     "name": "Opt in"
+    },
+    {
+     "refId": 28,
+     "backendNodeId": 42,
+     "role": "textbox",
+     "name": "Second search"
+    },
+    {
+     "refId": 29,
+     "backendNodeId": 56,
+     "role": "button",
+     "name": ""
+    }
+   ]
+  },
+  "interactive": {
+   "opts": {
+    "interactiveOnly": true
+   },
+   "content": "root\n  textbox [ref=1]\n  textbox [ref=2]\n  spinbutton [ref=3]\n  textbox [ref=4]\n    spinbutton \"연도\" [ref=5]\n    spinbutton \"월\" [ref=6]\n    spinbutton \"일\" [ref=7]\n  spinbutton [ref=8]\n  searchbox [ref=9]\n  textbox [ref=10]\n  textbox [ref=11]\n  radio [ref=12]\n  radio [ref=13]\n  checkbox [ref=14]\n  textbox [ref=15]\n    button [ref=16]\n  button [ref=17]\n  button [ref=18]\n  button [ref=19]\n  button [ref=20]\n  textbox [ref=21]\n  listbox [ref=22]\n  combobox [ref=23]\n  textbox [ref=24]\n  container [ref=25]\n  group [ref=26]\n    checkbox \"Opt in\" [ref=27]\n  textbox \"Second search\" [ref=28]\n  button [ref=29]\n",
+   "refs": [
+    {
+     "refId": 1,
+     "backendNodeId": 31,
+     "role": "textbox",
+     "name": ""
+    },
+    {
+     "refId": 2,
+     "backendNodeId": 32,
+     "role": "textbox",
+     "name": ""
+    },
+    {
+     "refId": 3,
+     "backendNodeId": 33,
+     "role": "spinbutton",
+     "name": ""
+    },
+    {
+     "refId": 4,
+     "backendNodeId": 34,
+     "role": "textbox",
+     "name": ""
+    },
+    {
+     "refId": 5,
+     "backendNodeId": 74,
+     "role": "spinbutton",
+     "name": "연도"
+    },
+    {
+     "refId": 6,
+     "backendNodeId": 78,
+     "role": "spinbutton",
+     "name": "월"
+    },
+    {
+     "refId": 7,
+     "backendNodeId": 82,
+     "role": "spinbutton",
+     "name": "일"
+    },
+    {
+     "refId": 8,
+     "backendNodeId": 43,
+     "role": "spinbutton",
+     "name": ""
+    },
+    {
+     "refId": 9,
+     "backendNodeId": 35,
+     "role": "searchbox",
+     "name": ""
+    },
+    {
+     "refId": 10,
+     "backendNodeId": 36,
+     "role": "textbox",
+     "name": ""
+    },
+    {
+     "refId": 11,
+     "backendNodeId": 37,
+     "role": "textbox",
+     "name": ""
+    },
+    {
+     "refId": 12,
+     "backendNodeId": 44,
+     "role": "radio",
+     "name": ""
+    },
+    {
+     "refId": 13,
+     "backendNodeId": 45,
+     "role": "radio",
+     "name": ""
+    },
+    {
+     "refId": 14,
+     "backendNodeId": 46,
+     "role": "checkbox",
+     "name": ""
+    },
+    {
+     "refId": 15,
+     "backendNodeId": 47,
+     "role": "textbox",
+     "name": ""
+    },
+    {
+     "refId": 16,
+     "backendNodeId": 96,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 17,
+     "backendNodeId": 49,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 18,
+     "backendNodeId": 50,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 19,
+     "backendNodeId": 51,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 20,
+     "backendNodeId": 52,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 21,
+     "backendNodeId": 38,
+     "role": "textbox",
+     "name": ""
+    },
+    {
+     "refId": 22,
+     "backendNodeId": 53,
+     "role": "listbox",
+     "name": ""
+    },
+    {
+     "refId": 23,
+     "backendNodeId": 39,
+     "role": "combobox",
+     "name": ""
+    },
+    {
+     "refId": 24,
+     "backendNodeId": 40,
+     "role": "textbox",
+     "name": ""
+    },
+    {
+     "refId": 25,
+     "backendNodeId": 116,
+     "role": "container",
+     "name": ""
+    },
+    {
+     "refId": 26,
+     "backendNodeId": 54,
+     "role": "group",
+     "name": ""
+    },
+    {
+     "refId": 27,
+     "backendNodeId": 55,
+     "role": "checkbox",
+     "name": "Opt in"
+    },
+    {
+     "refId": 28,
+     "backendNodeId": 42,
+     "role": "textbox",
+     "name": "Second search"
+    },
+    {
+     "refId": 29,
+     "backendNodeId": 56,
+     "role": "button",
+     "name": ""
+    }
+   ]
+  },
+  "loc": {
+   "opts": {
+    "includeStableLocator": true
+   },
+   "content": "root\n  form\n    heading\n      text \"Sign up\"\n    text \"Email\"\n    textbox [ref=1, loc=css:input[name=\"email\"]]\n    container\n      text \"Password\"\n      textbox [ref=2, loc=css:input[name=\"pw\"]]\n    spinbutton [ref=3, loc=css:input[name=\"age\"]]\n      text \"3\"\n    textbox [ref=4, loc=css:input[name=\"d\"]]\n      spinbutton \"연도\" [ref=5, loc=role:spinbutton[name=\"연도\"]]\n        text \"연도\"\n      text \"-\"\n      spinbutton \"월\" [ref=6, loc=role:spinbutton[name=\"월\"]]\n        text \"월\"\n      text \"-\"\n      spinbutton \"일\" [ref=7, loc=role:spinbutton[name=\"일\"]]\n        text \"일\"\n    spinbutton [ref=8, loc=css:input[name=\"vol\"]]\n    searchbox [ref=9, loc=css:input[name=\"s\"]]\n      text \"Find\"\n      container\n    textbox [ref=10, loc=css:input[name=\"tel\"]]\n    textbox [ref=11, loc=css:input[name=\"site\"]]\n    radio [ref=12, loc=unstable]\n    text \"A\"\n    radio [ref=13, loc=unstable]\n    text \"B\"\n    checkbox [ref=14, loc=css:input[name=\"agree\"]]\n    text \"Agree\"\n    textbox [ref=15, loc=css:input[name=\"up\"]]\n      button [ref=16, loc=unstable]\n        text \"파일 선택\"\n      text \"선택된 파일 없음\"\n    button [ref=17, loc=unstable]\n      text \"Plain\"\n    button [ref=18, loc=unstable]\n      text \"Send\"\n    button [ref=19, loc=unstable]\n      text \"초기화\"\n    button [ref=20, loc=unstable]\n      text \"Disabled\"\n    textbox [ref=21, loc=css:input[name=\"ro\"]]\n      text \"read only\"\n    listbox [ref=22, loc=css:select[name=\"multi\"]]\n      text \"M1\"\n      text \"M2\"\n    combobox [ref=23, loc=css:select[name=\"grp\"]]\n      text \"G1\"\n    textbox [ref=24, loc=css:textarea[name=\"bio\"]]\n      text \"Hello\"\n      text\n      text \"world\"\n    container [ref=25, loc=unstable]\n      text \"Editable area\"\n    group [ref=26, loc=unstable]\n      text \"Choice\"\n      checkbox \"Opt in\" [ref=27, loc=css:input[aria-label=\"Opt in\"]]\n  form\n    textbox \"Second search\" [ref=28, loc=css:input[name=\"q2\"]]\n    button [ref=29, loc=unstable]\n      text \"Go\"\n",
+   "refs": [
+    {
+     "refId": 1,
+     "backendNodeId": 31,
+     "role": "textbox",
+     "name": "",
+     "loc": "css:input[name=\"email\"]"
+    },
+    {
+     "refId": 2,
+     "backendNodeId": 32,
+     "role": "textbox",
+     "name": "",
+     "loc": "css:input[name=\"pw\"]"
+    },
+    {
+     "refId": 3,
+     "backendNodeId": 33,
+     "role": "spinbutton",
+     "name": "",
+     "loc": "css:input[name=\"age\"]"
+    },
+    {
+     "refId": 4,
+     "backendNodeId": 34,
+     "role": "textbox",
+     "name": "",
+     "loc": "css:input[name=\"d\"]"
+    },
+    {
+     "refId": 5,
+     "backendNodeId": 74,
+     "role": "spinbutton",
+     "name": "연도",
+     "loc": "role:spinbutton[name=\"연도\"]"
+    },
+    {
+     "refId": 6,
+     "backendNodeId": 78,
+     "role": "spinbutton",
+     "name": "월",
+     "loc": "role:spinbutton[name=\"월\"]"
+    },
+    {
+     "refId": 7,
+     "backendNodeId": 82,
+     "role": "spinbutton",
+     "name": "일",
+     "loc": "role:spinbutton[name=\"일\"]"
+    },
+    {
+     "refId": 8,
+     "backendNodeId": 43,
+     "role": "spinbutton",
+     "name": "",
+     "loc": "css:input[name=\"vol\"]"
+    },
+    {
+     "refId": 9,
+     "backendNodeId": 35,
+     "role": "searchbox",
+     "name": "",
+     "loc": "css:input[name=\"s\"]"
+    },
+    {
+     "refId": 10,
+     "backendNodeId": 36,
+     "role": "textbox",
+     "name": "",
+     "loc": "css:input[name=\"tel\"]"
+    },
+    {
+     "refId": 11,
+     "backendNodeId": 37,
+     "role": "textbox",
+     "name": "",
+     "loc": "css:input[name=\"site\"]"
+    },
+    {
+     "refId": 12,
+     "backendNodeId": 44,
+     "role": "radio",
+     "name": "",
+     "loc": "unstable"
+    },
+    {
+     "refId": 13,
+     "backendNodeId": 45,
+     "role": "radio",
+     "name": "",
+     "loc": "unstable"
+    },
+    {
+     "refId": 14,
+     "backendNodeId": 46,
+     "role": "checkbox",
+     "name": "",
+     "loc": "css:input[name=\"agree\"]"
+    },
+    {
+     "refId": 15,
+     "backendNodeId": 47,
+     "role": "textbox",
+     "name": "",
+     "loc": "css:input[name=\"up\"]"
+    },
+    {
+     "refId": 16,
+     "backendNodeId": 96,
+     "role": "button",
+     "name": "",
+     "loc": "unstable"
+    },
+    {
+     "refId": 17,
+     "backendNodeId": 49,
+     "role": "button",
+     "name": "",
+     "loc": "unstable"
+    },
+    {
+     "refId": 18,
+     "backendNodeId": 50,
+     "role": "button",
+     "name": "",
+     "loc": "unstable"
+    },
+    {
+     "refId": 19,
+     "backendNodeId": 51,
+     "role": "button",
+     "name": "",
+     "loc": "unstable"
+    },
+    {
+     "refId": 20,
+     "backendNodeId": 52,
+     "role": "button",
+     "name": "",
+     "loc": "unstable"
+    },
+    {
+     "refId": 21,
+     "backendNodeId": 38,
+     "role": "textbox",
+     "name": "",
+     "loc": "css:input[name=\"ro\"]"
+    },
+    {
+     "refId": 22,
+     "backendNodeId": 53,
+     "role": "listbox",
+     "name": "",
+     "loc": "css:select[name=\"multi\"]"
+    },
+    {
+     "refId": 23,
+     "backendNodeId": 39,
+     "role": "combobox",
+     "name": "",
+     "loc": "css:select[name=\"grp\"]"
+    },
+    {
+     "refId": 24,
+     "backendNodeId": 40,
+     "role": "textbox",
+     "name": "",
+     "loc": "css:textarea[name=\"bio\"]"
+    },
+    {
+     "refId": 25,
+     "backendNodeId": 116,
+     "role": "container",
+     "name": "",
+     "loc": "unstable"
+    },
+    {
+     "refId": 26,
+     "backendNodeId": 54,
+     "role": "group",
+     "name": "",
+     "loc": "unstable"
+    },
+    {
+     "refId": 27,
+     "backendNodeId": 55,
+     "role": "checkbox",
+     "name": "Opt in",
+     "loc": "css:input[aria-label=\"Opt in\"]"
+    },
+    {
+     "refId": 28,
+     "backendNodeId": 42,
+     "role": "textbox",
+     "name": "Second search",
+     "loc": "css:input[name=\"q2\"]"
+    },
+    {
+     "refId": 29,
+     "backendNodeId": 56,
+     "role": "button",
+     "name": "",
+     "loc": "unstable"
+    }
+   ]
+  },
+  "maxlen200": {
+   "opts": {
+    "maxResultLength": 200
+   },
+   "content": "root\n  form\n    heading\n      text \"Sign up\"\n    text \"Email\"\n    textbox [ref=1]\n    container\n      text \"Password\"\n      textbox [ref=2]\n    spinbutton [ref=3]\n      text \"3\"\n    textbox [ref=4]\n      spinbutton \"연도\" [ref=5]\n        text \"연도\"\n      text \"-\"\n      spinbutton \"월\" [ref=6]\n        text \"월\"\n      text \"-\"\n      spinbutton \"일\" [ref=7]\n        text \"일\"\n    spinbutton [ref=8]\n    searchbox [ref=9]\n      text \"Find\"\n      container\n    textbox [ref=10]\n    textbox [ref=11]\n    radio [ref=12]\n    text \"A\"\n    radio [ref=13]\n    text \"B\"\n    checkbox [ref=14]\n    text \"Agree\"\n    textbox [ref=15]\n      button [ref=16]\n        text \"파일 선택\"\n      text \"선택된 파일 없음\"\n    button [ref=17]\n      text \"Plain\"\n    button [ref=18]\n      text \"Send\"\n    button [ref=19]\n      text \"초기화\"\n    button [ref=20]\n      text \"Disabled\"\n    textbox [ref=21]\n      text \"read only\"\n    listbox [ref=22]\n      text \"M1\"\n      text \"M2\"\n    combobox [ref=23]\n      text \"G1\"\n    textbox [ref=24]\n      text \"Hello\"\n      text\n      text \"world\"\n    container [ref=25]\n      text \"Editable area\"\n    group [ref=26]\n      text \"Choice\"\n      checkbox \"Opt in\" [ref=27]\n  form\n    textbox \"Second search\" [ref=28]\n    button [ref=29]\n      text \"Go\"\n",
+   "refs": [
+    {
+     "refId": 1,
+     "backendNodeId": 31,
+     "role": "textbox",
+     "name": ""
+    },
+    {
+     "refId": 2,
+     "backendNodeId": 32,
+     "role": "textbox",
+     "name": ""
+    },
+    {
+     "refId": 3,
+     "backendNodeId": 33,
+     "role": "spinbutton",
+     "name": ""
+    },
+    {
+     "refId": 4,
+     "backendNodeId": 34,
+     "role": "textbox",
+     "name": ""
+    },
+    {
+     "refId": 5,
+     "backendNodeId": 74,
+     "role": "spinbutton",
+     "name": "연도"
+    },
+    {
+     "refId": 6,
+     "backendNodeId": 78,
+     "role": "spinbutton",
+     "name": "월"
+    },
+    {
+     "refId": 7,
+     "backendNodeId": 82,
+     "role": "spinbutton",
+     "name": "일"
+    },
+    {
+     "refId": 8,
+     "backendNodeId": 43,
+     "role": "spinbutton",
+     "name": ""
+    },
+    {
+     "refId": 9,
+     "backendNodeId": 35,
+     "role": "searchbox",
+     "name": ""
+    },
+    {
+     "refId": 10,
+     "backendNodeId": 36,
+     "role": "textbox",
+     "name": ""
+    },
+    {
+     "refId": 11,
+     "backendNodeId": 37,
+     "role": "textbox",
+     "name": ""
+    },
+    {
+     "refId": 12,
+     "backendNodeId": 44,
+     "role": "radio",
+     "name": ""
+    },
+    {
+     "refId": 13,
+     "backendNodeId": 45,
+     "role": "radio",
+     "name": ""
+    },
+    {
+     "refId": 14,
+     "backendNodeId": 46,
+     "role": "checkbox",
+     "name": ""
+    },
+    {
+     "refId": 15,
+     "backendNodeId": 47,
+     "role": "textbox",
+     "name": ""
+    },
+    {
+     "refId": 16,
+     "backendNodeId": 96,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 17,
+     "backendNodeId": 49,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 18,
+     "backendNodeId": 50,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 19,
+     "backendNodeId": 51,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 20,
+     "backendNodeId": 52,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 21,
+     "backendNodeId": 38,
+     "role": "textbox",
+     "name": ""
+    },
+    {
+     "refId": 22,
+     "backendNodeId": 53,
+     "role": "listbox",
+     "name": ""
+    },
+    {
+     "refId": 23,
+     "backendNodeId": 39,
+     "role": "combobox",
+     "name": ""
+    },
+    {
+     "refId": 24,
+     "backendNodeId": 40,
+     "role": "textbox",
+     "name": ""
+    },
+    {
+     "refId": 25,
+     "backendNodeId": 116,
+     "role": "container",
+     "name": ""
+    },
+    {
+     "refId": 26,
+     "backendNodeId": 54,
+     "role": "group",
+     "name": ""
+    },
+    {
+     "refId": 27,
+     "backendNodeId": 55,
+     "role": "checkbox",
+     "name": "Opt in"
+    },
+    {
+     "refId": 28,
+     "backendNodeId": 42,
+     "role": "textbox",
+     "name": "Second search"
+    },
+    {
+     "refId": 29,
+     "backendNodeId": 56,
+     "role": "button",
+     "name": ""
+    }
+   ]
+  },
+  "subtree_1": {
+   "opts": {
+    "scope": "subtree",
+    "root": 31
+   },
+   "content": "textbox [ref=1]\n",
+   "refs": [
+    {
+     "refId": 1,
+     "backendNodeId": 31,
+     "role": "textbox",
+     "name": ""
+    }
+   ]
+  }
+ }
+}

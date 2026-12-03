@@ -1,0 +1,620 @@
+{
+ "title": "1908x1030",
+ "url": "http://127.0.0.1:__PORT__/aria.html",
+ "snaps": {
+  "full": {
+   "opts": {},
+   "content": "root\n  container\n    navigation \"Main nav\"\n      link [ref=1]\n        text \"Fake link\"\n  container\n    button [ref=2]\n      text \"Div button\"\n    text \"Click handler div\"\n    checkbox [ref=3]\n      text \"Fake check\"\n    textfield \"Rich\" [ref=4]\n    comboboxgrouping [ref=5]\n      text \"Pick\"\n    tablist\n      tab [ref=6]\n        text \"Tab 1\"\n      tab [ref=7]\n        text \"Tab 2\"\n    menu\n      menuitem [ref=8]\n        text \"Item\"\n    button [ref=9]\n      text \"Hidden by aria\"\n    button [ref=10]\n      text \"Transparent\"\n    button \"Icon only\" [ref=11]\n      svg_root\n    button \"Labelled by\" [ref=12]\n      text \"x\"\n    text \"Labelled by\"\n    button [ref=13]\n      text \"T\"\n    alert\n      text \"Alert text\"\n    heading\n      text \"Role heading\"\n    list\n      listitem\n        text \"Role item\"\n    button [ref=14, url=http://127.0.0.1:__PORT__/x]\n      text \"Link as button\"\n    textbox [ref=15]\n    text \"Description\"\n  container\n    text \"Footer\"\n",
+   "refs": [
+    {
+     "refId": 1,
+     "backendNodeId": 9,
+     "role": "link",
+     "name": ""
+    },
+    {
+     "refId": 2,
+     "backendNodeId": 12,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 3,
+     "backendNodeId": 16,
+     "role": "checkbox",
+     "name": ""
+    },
+    {
+     "refId": 4,
+     "backendNodeId": 18,
+     "role": "textfield",
+     "name": "Rich"
+    },
+    {
+     "refId": 5,
+     "backendNodeId": 19,
+     "role": "comboboxgrouping",
+     "name": ""
+    },
+    {
+     "refId": 6,
+     "backendNodeId": 22,
+     "role": "tab",
+     "name": ""
+    },
+    {
+     "refId": 7,
+     "backendNodeId": 24,
+     "role": "tab",
+     "name": ""
+    },
+    {
+     "refId": 8,
+     "backendNodeId": 27,
+     "role": "menuitem",
+     "name": ""
+    },
+    {
+     "refId": 9,
+     "backendNodeId": 30,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 10,
+     "backendNodeId": 34,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 11,
+     "backendNodeId": 36,
+     "role": "button",
+     "name": "Icon only"
+    },
+    {
+     "refId": 12,
+     "backendNodeId": 39,
+     "role": "button",
+     "name": "Labelled by"
+    },
+    {
+     "refId": 13,
+     "backendNodeId": 43,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 14,
+     "backendNodeId": 52,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 15,
+     "backendNodeId": 3,
+     "role": "textbox",
+     "name": ""
+    }
+   ]
+  },
+  "full2": {
+   "opts": {},
+   "content": "root\n  container\n    navigation \"Main nav\"\n      link [ref=1]\n        text \"Fake link\"\n  container\n    button [ref=2]\n      text \"Div button\"\n    text \"Click handler div\"\n    checkbox [ref=3]\n      text \"Fake check\"\n    textfield \"Rich\" [ref=4]\n    comboboxgrouping [ref=5]\n      text \"Pick\"\n    tablist\n      tab [ref=6]\n        text \"Tab 1\"\n      tab [ref=7]\n        text \"Tab 2\"\n    menu\n      menuitem [ref=8]\n        text \"Item\"\n    button [ref=9]\n      text \"Hidden by aria\"\n    button [ref=10]\n      text \"Transparent\"\n    button \"Icon only\" [ref=11]\n      svg_root\n    button \"Labelled by\" [ref=12]\n      text \"x\"\n    text \"Labelled by\"\n    button [ref=13]\n      text \"T\"\n    alert\n      text \"Alert text\"\n    heading\n      text \"Role heading\"\n    list\n      listitem\n        text \"Role item\"\n    button [ref=14, url=http://127.0.0.1:__PORT__/x]\n      text \"Link as button\"\n    textbox [ref=15]\n    text \"Description\"\n  container\n    text \"Footer\"\n",
+   "refs": [
+    {
+     "refId": 1,
+     "backendNodeId": 9,
+     "role": "link",
+     "name": ""
+    },
+    {
+     "refId": 2,
+     "backendNodeId": 12,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 3,
+     "backendNodeId": 16,
+     "role": "checkbox",
+     "name": ""
+    },
+    {
+     "refId": 4,
+     "backendNodeId": 18,
+     "role": "textfield",
+     "name": "Rich"
+    },
+    {
+     "refId": 5,
+     "backendNodeId": 19,
+     "role": "comboboxgrouping",
+     "name": ""
+    },
+    {
+     "refId": 6,
+     "backendNodeId": 22,
+     "role": "tab",
+     "name": ""
+    },
+    {
+     "refId": 7,
+     "backendNodeId": 24,
+     "role": "tab",
+     "name": ""
+    },
+    {
+     "refId": 8,
+     "backendNodeId": 27,
+     "role": "menuitem",
+     "name": ""
+    },
+    {
+     "refId": 9,
+     "backendNodeId": 30,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 10,
+     "backendNodeId": 34,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 11,
+     "backendNodeId": 36,
+     "role": "button",
+     "name": "Icon only"
+    },
+    {
+     "refId": 12,
+     "backendNodeId": 39,
+     "role": "button",
+     "name": "Labelled by"
+    },
+    {
+     "refId": 13,
+     "backendNodeId": 43,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 14,
+     "backendNodeId": 52,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 15,
+     "backendNodeId": 3,
+     "role": "textbox",
+     "name": ""
+    }
+   ]
+  },
+  "viewport": {
+   "opts": {
+    "scope": "only_within_viewport"
+   },
+   "content": "root\n  container\n    navigation \"Main nav\"\n      link [ref=1]\n        text \"Fake link\"\n  container\n    button [ref=2]\n      text \"Div button\"\n    text \"Click handler div\"\n    checkbox [ref=3]\n      text \"Fake check\"\n    textfield \"Rich\" [ref=4]\n    comboboxgrouping [ref=5]\n      text \"Pick\"\n    tablist\n      tab [ref=6]\n        text \"Tab 1\"\n      tab [ref=7]\n        text \"Tab 2\"\n    menu\n      menuitem [ref=8]\n        text \"Item\"\n    button [ref=9]\n      text \"Hidden by aria\"\n    button [ref=10]\n      text \"Transparent\"\n    button \"Icon only\" [ref=11]\n      svg_root\n    button \"Labelled by\" [ref=12]\n      text \"x\"\n    text \"Labelled by\"\n    button [ref=13]\n      text \"T\"\n    alert\n      text \"Alert text\"\n    heading\n      text \"Role heading\"\n    list\n      listitem\n        text \"Role item\"\n    button [ref=14, url=http://127.0.0.1:__PORT__/x]\n      text \"Link as button\"\n    textbox [ref=15]\n    text \"Description\"\n  container\n    text \"Footer\"\n",
+   "refs": [
+    {
+     "refId": 1,
+     "backendNodeId": 9,
+     "role": "link",
+     "name": ""
+    },
+    {
+     "refId": 2,
+     "backendNodeId": 12,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 3,
+     "backendNodeId": 16,
+     "role": "checkbox",
+     "name": ""
+    },
+    {
+     "refId": 4,
+     "backendNodeId": 18,
+     "role": "textfield",
+     "name": "Rich"
+    },
+    {
+     "refId": 5,
+     "backendNodeId": 19,
+     "role": "comboboxgrouping",
+     "name": ""
+    },
+    {
+     "refId": 6,
+     "backendNodeId": 22,
+     "role": "tab",
+     "name": ""
+    },
+    {
+     "refId": 7,
+     "backendNodeId": 24,
+     "role": "tab",
+     "name": ""
+    },
+    {
+     "refId": 8,
+     "backendNodeId": 27,
+     "role": "menuitem",
+     "name": ""
+    },
+    {
+     "refId": 9,
+     "backendNodeId": 30,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 10,
+     "backendNodeId": 34,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 11,
+     "backendNodeId": 36,
+     "role": "button",
+     "name": "Icon only"
+    },
+    {
+     "refId": 12,
+     "backendNodeId": 39,
+     "role": "button",
+     "name": "Labelled by"
+    },
+    {
+     "refId": 13,
+     "backendNodeId": 43,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 14,
+     "backendNodeId": 52,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 15,
+     "backendNodeId": 3,
+     "role": "textbox",
+     "name": ""
+    }
+   ]
+  },
+  "interactive": {
+   "opts": {
+    "interactiveOnly": true
+   },
+   "content": "root\n  link [ref=1]\n  button [ref=2]\n  checkbox [ref=3]\n  textfield \"Rich\" [ref=4]\n  comboboxgrouping [ref=5]\n  tab [ref=6]\n  tab [ref=7]\n  menuitem [ref=8]\n  button [ref=9]\n  button [ref=10]\n  button \"Icon only\" [ref=11]\n  button \"Labelled by\" [ref=12]\n  button [ref=13]\n  button [ref=14, url=http://127.0.0.1:__PORT__/x]\n  textbox [ref=15]\n",
+   "refs": [
+    {
+     "refId": 1,
+     "backendNodeId": 9,
+     "role": "link",
+     "name": ""
+    },
+    {
+     "refId": 2,
+     "backendNodeId": 12,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 3,
+     "backendNodeId": 16,
+     "role": "checkbox",
+     "name": ""
+    },
+    {
+     "refId": 4,
+     "backendNodeId": 18,
+     "role": "textfield",
+     "name": "Rich"
+    },
+    {
+     "refId": 5,
+     "backendNodeId": 19,
+     "role": "comboboxgrouping",
+     "name": ""
+    },
+    {
+     "refId": 6,
+     "backendNodeId": 22,
+     "role": "tab",
+     "name": ""
+    },
+    {
+     "refId": 7,
+     "backendNodeId": 24,
+     "role": "tab",
+     "name": ""
+    },
+    {
+     "refId": 8,
+     "backendNodeId": 27,
+     "role": "menuitem",
+     "name": ""
+    },
+    {
+     "refId": 9,
+     "backendNodeId": 30,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 10,
+     "backendNodeId": 34,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 11,
+     "backendNodeId": 36,
+     "role": "button",
+     "name": "Icon only"
+    },
+    {
+     "refId": 12,
+     "backendNodeId": 39,
+     "role": "button",
+     "name": "Labelled by"
+    },
+    {
+     "refId": 13,
+     "backendNodeId": 43,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 14,
+     "backendNodeId": 52,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 15,
+     "backendNodeId": 3,
+     "role": "textbox",
+     "name": ""
+    }
+   ]
+  },
+  "loc": {
+   "opts": {
+    "includeStableLocator": true
+   },
+   "content": "root\n  container\n    navigation \"Main nav\"\n      link [ref=1, loc=unstable]\n        text \"Fake link\"\n  container\n    button [ref=2, loc=unstable]\n      text \"Div button\"\n    text \"Click handler div\"\n    checkbox [ref=3, loc=unstable]\n      text \"Fake check\"\n    textfield \"Rich\" [ref=4, loc=css:input[aria-label=\"Rich\"]]\n    comboboxgrouping [ref=5, loc=unstable]\n      text \"Pick\"\n    tablist\n      tab [ref=6, loc=unstable]\n        text \"Tab 1\"\n      tab [ref=7, loc=unstable]\n        text \"Tab 2\"\n    menu\n      menuitem [ref=8, loc=unstable]\n        text \"Item\"\n    button [ref=9, loc=unstable]\n      text \"Hidden by aria\"\n    button [ref=10, loc=unstable]\n      text \"Transparent\"\n    button \"Icon only\" [ref=11, loc=css:button[aria-label=\"Icon only\"]]\n      svg_root\n    button \"Labelled by\" [ref=12, loc=css:button[aria-label=\"Labelled by\"]]\n      text \"x\"\n    text \"Labelled by\"\n    button [ref=13, loc=unstable]\n      text \"T\"\n    alert\n      text \"Alert text\"\n    heading\n      text \"Role heading\"\n    list\n      listitem\n        text \"Role item\"\n    button [ref=14, loc=href:/x, url=http://127.0.0.1:__PORT__/x]\n      text \"Link as button\"\n    textbox [ref=15, loc=unstable]\n    text \"Description\"\n  container\n    text \"Footer\"\n",
+   "refs": [
+    {
+     "refId": 1,
+     "backendNodeId": 9,
+     "role": "link",
+     "name": "",
+     "loc": "unstable"
+    },
+    {
+     "refId": 2,
+     "backendNodeId": 12,
+     "role": "button",
+     "name": "",
+     "loc": "unstable"
+    },
+    {
+     "refId": 3,
+     "backendNodeId": 16,
+     "role": "checkbox",
+     "name": "",
+     "loc": "unstable"
+    },
+    {
+     "refId": 4,
+     "backendNodeId": 18,
+     "role": "textfield",
+     "name": "Rich",
+     "loc": "css:input[aria-label=\"Rich\"]"
+    },
+    {
+     "refId": 5,
+     "backendNodeId": 19,
+     "role": "comboboxgrouping",
+     "name": "",
+     "loc": "unstable"
+    },
+    {
+     "refId": 6,
+     "backendNodeId": 22,
+     "role": "tab",
+     "name": "",
+     "loc": "unstable"
+    },
+    {
+     "refId": 7,
+     "backendNodeId": 24,
+     "role": "tab",
+     "name": "",
+     "loc": "unstable"
+    },
+    {
+     "refId": 8,
+     "backendNodeId": 27,
+     "role": "menuitem",
+     "name": "",
+     "loc": "unstable"
+    },
+    {
+     "refId": 9,
+     "backendNodeId": 30,
+     "role": "button",
+     "name": "",
+     "loc": "unstable"
+    },
+    {
+     "refId": 10,
+     "backendNodeId": 34,
+     "role": "button",
+     "name": "",
+     "loc": "unstable"
+    },
+    {
+     "refId": 11,
+     "backendNodeId": 36,
+     "role": "button",
+     "name": "Icon only",
+     "loc": "css:button[aria-label=\"Icon only\"]"
+    },
+    {
+     "refId": 12,
+     "backendNodeId": 39,
+     "role": "button",
+     "name": "Labelled by",
+     "loc": "css:button[aria-label=\"Labelled by\"]"
+    },
+    {
+     "refId": 13,
+     "backendNodeId": 43,
+     "role": "button",
+     "name": "",
+     "loc": "unstable"
+    },
+    {
+     "refId": 14,
+     "backendNodeId": 52,
+     "role": "button",
+     "name": "",
+     "loc": "href:/x"
+    },
+    {
+     "refId": 15,
+     "backendNodeId": 3,
+     "role": "textbox",
+     "name": "",
+     "loc": "unstable"
+    }
+   ]
+  },
+  "maxlen200": {
+   "opts": {
+    "maxResultLength": 200
+   },
+   "content": "root\n  container\n    navigation \"Main nav\"\n      link [ref=1]\n        text \"Fake link\"\n  container\n    button [ref=2]\n      text \"Div button\"\n    text \"Click handler div\"\n    checkbox [ref=3]\n      text \"Fake check\"\n    textfield \"Rich\" [ref=4]\n    comboboxgrouping [ref=5]\n      text \"Pick\"\n    tablist\n      tab [ref=6]\n        text \"Tab 1\"\n      tab [ref=7]\n        text \"Tab 2\"\n    menu\n      menuitem [ref=8]\n        text \"Item\"\n    button [ref=9]\n      text \"Hidden by aria\"\n    button [ref=10]\n      text \"Transparent\"\n    button \"Icon only\" [ref=11]\n      svg_root\n    button \"Labelled by\" [ref=12]\n      text \"x\"\n    text \"Labelled by\"\n    button [ref=13]\n      text \"T\"\n    alert\n      text \"Alert text\"\n    heading\n      text \"Role heading\"\n    list\n      listitem\n        text \"Role item\"\n    button [ref=14, url=http://127.0.0.1:__PORT__/x]\n      text \"Link as button\"\n    textbox [ref=15]\n    text \"Description\"\n  container\n    text \"Footer\"\n",
+   "refs": [
+    {
+     "refId": 1,
+     "backendNodeId": 9,
+     "role": "link",
+     "name": ""
+    },
+    {
+     "refId": 2,
+     "backendNodeId": 12,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 3,
+     "backendNodeId": 16,
+     "role": "checkbox",
+     "name": ""
+    },
+    {
+     "refId": 4,
+     "backendNodeId": 18,
+     "role": "textfield",
+     "name": "Rich"
+    },
+    {
+     "refId": 5,
+     "backendNodeId": 19,
+     "role": "comboboxgrouping",
+     "name": ""
+    },
+    {
+     "refId": 6,
+     "backendNodeId": 22,
+     "role": "tab",
+     "name": ""
+    },
+    {
+     "refId": 7,
+     "backendNodeId": 24,
+     "role": "tab",
+     "name": ""
+    },
+    {
+     "refId": 8,
+     "backendNodeId": 27,
+     "role": "menuitem",
+     "name": ""
+    },
+    {
+     "refId": 9,
+     "backendNodeId": 30,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 10,
+     "backendNodeId": 34,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 11,
+     "backendNodeId": 36,
+     "role": "button",
+     "name": "Icon only"
+    },
+    {
+     "refId": 12,
+     "backendNodeId": 39,
+     "role": "button",
+     "name": "Labelled by"
+    },
+    {
+     "refId": 13,
+     "backendNodeId": 43,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 14,
+     "backendNodeId": 52,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 15,
+     "backendNodeId": 3,
+     "role": "textbox",
+     "name": ""
+    }
+   ]
+  },
+  "subtree_1": {
+   "opts": {
+    "scope": "subtree",
+    "root": 9
+   },
+   "content": "link [ref=1]\n  text \"Fake link\"\n",
+   "refs": [
+    {
+     "refId": 1,
+     "backendNodeId": 9,
+     "role": "link",
+     "name": ""
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,826 @@
+{
+ "title": "1908x1030",
+ "url": "http://127.0.0.1:__PORT__/frames.html",
+ "snaps": {
+  "full": {
+   "opts": {},
+   "content": "root\n  button [ref=1]\n    text \"Top button\"\n  iframe [ref=2]\n    root\n      button [ref=3]\n        text \"Frame action\"\n      textbox \"Frame input\" [ref=4]\n  iframe [ref=5]\n    root\n      button [ref=6]\n        text \"Frame action\"\n      textbox \"Frame input\" [ref=7]\n  iframe [ref=8]\n    root\n      anchor [ref=9, url=http://127.0.0.1:__PORT__/n]\n        text \"Nested link\"\n      iframe [ref=10]\n        root\n          button [ref=11]\n            text \"Frame action\"\n          textbox \"Frame input\" [ref=12]\n  iframe [ref=13]\n    root\n      button [ref=14]\n        text \"Srcdoc button\"\n  iframe [ref=15]\n    root\n  iframe \"Labelled frame\" [ref=16]\n    root\n      heading\n        text \"Second frame\"\n      combobox [ref=17]\n        text \"S1\"\n      anchor [ref=18, url=http://localhost:__PORT__/f2]\n        text \"F2 link\"\n",
+   "refs": [
+    {
+     "refId": 1,
+     "backendNodeId": 22,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 2,
+     "backendNodeId": 29,
+     "role": "iframe",
+     "name": ""
+    },
+    {
+     "refId": 3,
+     "backendNodeId": 26,
+     "role": "button",
+     "name": "",
+     "frameId": "7D1C6F5A9566B55BD5C3A40C62C6953C"
+    },
+    {
+     "refId": 4,
+     "backendNodeId": 16,
+     "role": "textbox",
+     "name": "Frame input",
+     "frameId": "7D1C6F5A9566B55BD5C3A40C62C6953C"
+    },
+    {
+     "refId": 5,
+     "backendNodeId": 30,
+     "role": "iframe",
+     "name": ""
+    },
+    {
+     "refId": 6,
+     "backendNodeId": 19,
+     "role": "button",
+     "name": "",
+     "frameId": "6F23C7E5BF16DBB9664C195D3AD3630A"
+    },
+    {
+     "refId": 7,
+     "backendNodeId": 11,
+     "role": "textbox",
+     "name": "Frame input",
+     "frameId": "6F23C7E5BF16DBB9664C195D3AD3630A"
+    },
+    {
+     "refId": 8,
+     "backendNodeId": 36,
+     "role": "iframe",
+     "name": ""
+    },
+    {
+     "refId": 9,
+     "backendNodeId": 33,
+     "role": "anchor",
+     "name": "",
+     "frameId": "DD510747B656294257E94018B14C81F4"
+    },
+    {
+     "refId": 10,
+     "backendNodeId": 35,
+     "role": "iframe",
+     "name": "",
+     "frameId": "DD510747B656294257E94018B14C81F4"
+    },
+    {
+     "refId": 11,
+     "backendNodeId": 32,
+     "role": "button",
+     "name": "",
+     "frameId": "755672F541D008DF8C6817CD429C3031"
+    },
+    {
+     "refId": 12,
+     "backendNodeId": 14,
+     "role": "textbox",
+     "name": "Frame input",
+     "frameId": "755672F541D008DF8C6817CD429C3031"
+    },
+    {
+     "refId": 13,
+     "backendNodeId": 41,
+     "role": "iframe",
+     "name": ""
+    },
+    {
+     "refId": 14,
+     "backendNodeId": 39,
+     "role": "button",
+     "name": "",
+     "frameId": "A3DDB5F78B1BD1A1CBE9B16DEFC503F5"
+    },
+    {
+     "refId": 15,
+     "backendNodeId": 44,
+     "role": "iframe",
+     "name": ""
+    },
+    {
+     "refId": 16,
+     "backendNodeId": 45,
+     "role": "iframe",
+     "name": "Labelled frame"
+    },
+    {
+     "refId": 17,
+     "backendNodeId": 12,
+     "role": "combobox",
+     "name": "",
+     "frameId": "925DE5A7DE91AF92565DDF411DD42D1C"
+    },
+    {
+     "refId": 18,
+     "backendNodeId": 28,
+     "role": "anchor",
+     "name": "",
+     "frameId": "925DE5A7DE91AF92565DDF411DD42D1C"
+    }
+   ]
+  },
+  "full2": {
+   "opts": {},
+   "content": "root\n  button [ref=1]\n    text \"Top button\"\n  iframe [ref=2]\n    root\n      button [ref=3]\n        text \"Frame action\"\n      textbox \"Frame input\" [ref=4]\n  iframe [ref=5]\n    root\n      button [ref=6]\n        text \"Frame action\"\n      textbox \"Frame input\" [ref=7]\n  iframe [ref=8]\n    root\n      anchor [ref=9, url=http://127.0.0.1:__PORT__/n]\n        text \"Nested link\"\n      iframe [ref=10]\n        root\n          button [ref=11]\n            text \"Frame action\"\n          textbox \"Frame input\" [ref=12]\n  iframe [ref=13]\n    root\n      button [ref=14]\n        text \"Srcdoc button\"\n  iframe [ref=15]\n    root\n  iframe \"Labelled frame\" [ref=16]\n    root\n      heading\n        text \"Second frame\"\n      combobox [ref=17]\n        text \"S1\"\n      anchor [ref=18, url=http://localhost:__PORT__/f2]\n        text \"F2 link\"\n",
+   "refs": [
+    {
+     "refId": 1,
+     "backendNodeId": 22,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 2,
+     "backendNodeId": 29,
+     "role": "iframe",
+     "name": ""
+    },
+    {
+     "refId": 3,
+     "backendNodeId": 26,
+     "role": "button",
+     "name": "",
+     "frameId": "7D1C6F5A9566B55BD5C3A40C62C6953C"
+    },
+    {
+     "refId": 4,
+     "backendNodeId": 16,
+     "role": "textbox",
+     "name": "Frame input",
+     "frameId": "7D1C6F5A9566B55BD5C3A40C62C6953C"
+    },
+    {
+     "refId": 5,
+     "backendNodeId": 30,
+     "role": "iframe",
+     "name": ""
+    },
+    {
+     "refId": 6,
+     "backendNodeId": 19,
+     "role": "button",
+     "name": "",
+     "frameId": "6F23C7E5BF16DBB9664C195D3AD3630A"
+    },
+    {
+     "refId": 7,
+     "backendNodeId": 11,
+     "role": "textbox",
+     "name": "Frame input",
+     "frameId": "6F23C7E5BF16DBB9664C195D3AD3630A"
+    },
+    {
+     "refId": 8,
+     "backendNodeId": 36,
+     "role": "iframe",
+     "name": ""
+    },
+    {
+     "refId": 9,
+     "backendNodeId": 33,
+     "role": "anchor",
+     "name": "",
+     "frameId": "DD510747B656294257E94018B14C81F4"
+    },
+    {
+     "refId": 10,
+     "backendNodeId": 35,
+     "role": "iframe",
+     "name": "",
+     "frameId": "DD510747B656294257E94018B14C81F4"
+    },
+    {
+     "refId": 11,
+     "backendNodeId": 32,
+     "role": "button",
+     "name": "",
+     "frameId": "755672F541D008DF8C6817CD429C3031"
+    },
+    {
+     "refId": 12,
+     "backendNodeId": 14,
+     "role": "textbox",
+     "name": "Frame input",
+     "frameId": "755672F541D008DF8C6817CD429C3031"
+    },
+    {
+     "refId": 13,
+     "backendNodeId": 41,
+     "role": "iframe",
+     "name": ""
+    },
+    {
+     "refId": 14,
+     "backendNodeId": 39,
+     "role": "button",
+     "name": "",
+     "frameId": "A3DDB5F78B1BD1A1CBE9B16DEFC503F5"
+    },
+    {
+     "refId": 15,
+     "backendNodeId": 44,
+     "role": "iframe",
+     "name": ""
+    },
+    {
+     "refId": 16,
+     "backendNodeId": 45,
+     "role": "iframe",
+     "name": "Labelled frame"
+    },
+    {
+     "refId": 17,
+     "backendNodeId": 12,
+     "role": "combobox",
+     "name": "",
+     "frameId": "925DE5A7DE91AF92565DDF411DD42D1C"
+    },
+    {
+     "refId": 18,
+     "backendNodeId": 28,
+     "role": "anchor",
+     "name": "",
+     "frameId": "925DE5A7DE91AF92565DDF411DD42D1C"
+    }
+   ]
+  },
+  "viewport": {
+   "opts": {
+    "scope": "only_within_viewport"
+   },
+   "content": "root\n  button [ref=1]\n    text \"Top button\"\n  iframe [ref=2]\n    root\n      button [ref=3]\n        text \"Frame action\"\n      textbox \"Frame input\" [ref=4]\n  iframe [ref=5]\n    root\n      button [ref=6]\n        text \"Frame action\"\n      textbox \"Frame input\" [ref=7]\n  iframe [ref=8]\n    root\n      anchor [ref=9, url=http://127.0.0.1:__PORT__/n]\n        text \"Nested link\"\n      iframe [ref=10]\n        root\n          button [ref=11]\n            text \"Frame action\"\n          textbox \"Frame input\" [ref=12]\n  iframe [ref=13]\n    root\n      button [ref=14]\n        text \"Srcdoc button\"\n  iframe [ref=15]\n    root\n  iframe \"Labelled frame\" [ref=16]\n    root\n      heading\n        text \"Second frame\"\n      combobox [ref=17]\n        text \"S1\"\n      anchor [ref=18, url=http://localhost:__PORT__/f2]\n        text \"F2 link\"\n",
+   "refs": [
+    {
+     "refId": 1,
+     "backendNodeId": 22,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 2,
+     "backendNodeId": 29,
+     "role": "iframe",
+     "name": ""
+    },
+    {
+     "refId": 3,
+     "backendNodeId": 26,
+     "role": "button",
+     "name": "",
+     "frameId": "7D1C6F5A9566B55BD5C3A40C62C6953C"
+    },
+    {
+     "refId": 4,
+     "backendNodeId": 16,
+     "role": "textbox",
+     "name": "Frame input",
+     "frameId": "7D1C6F5A9566B55BD5C3A40C62C6953C"
+    },
+    {
+     "refId": 5,
+     "backendNodeId": 30,
+     "role": "iframe",
+     "name": ""
+    },
+    {
+     "refId": 6,
+     "backendNodeId": 19,
+     "role": "button",
+     "name": "",
+     "frameId": "6F23C7E5BF16DBB9664C195D3AD3630A"
+    },
+    {
+     "refId": 7,
+     "backendNodeId": 11,
+     "role": "textbox",
+     "name": "Frame input",
+     "frameId": "6F23C7E5BF16DBB9664C195D3AD3630A"
+    },
+    {
+     "refId": 8,
+     "backendNodeId": 36,
+     "role": "iframe",
+     "name": ""
+    },
+    {
+     "refId": 9,
+     "backendNodeId": 33,
+     "role": "anchor",
+     "name": "",
+     "frameId": "DD510747B656294257E94018B14C81F4"
+    },
+    {
+     "refId": 10,
+     "backendNodeId": 35,
+     "role": "iframe",
+     "name": "",
+     "frameId": "DD510747B656294257E94018B14C81F4"
+    },
+    {
+     "refId": 11,
+     "backendNodeId": 32,
+     "role": "button",
+     "name": "",
+     "frameId": "755672F541D008DF8C6817CD429C3031"
+    },
+    {
+     "refId": 12,
+     "backendNodeId": 14,
+     "role": "textbox",
+     "name": "Frame input",
+     "frameId": "755672F541D008DF8C6817CD429C3031"
+    },
+    {
+     "refId": 13,
+     "backendNodeId": 41,
+     "role": "iframe",
+     "name": ""
+    },
+    {
+     "refId": 14,
+     "backendNodeId": 39,
+     "role": "button",
+     "name": "",
+     "frameId": "A3DDB5F78B1BD1A1CBE9B16DEFC503F5"
+    },
+    {
+     "refId": 15,
+     "backendNodeId": 44,
+     "role": "iframe",
+     "name": ""
+    },
+    {
+     "refId": 16,
+     "backendNodeId": 45,
+     "role": "iframe",
+     "name": "Labelled frame"
+    },
+    {
+     "refId": 17,
+     "backendNodeId": 12,
+     "role": "combobox",
+     "name": "",
+     "frameId": "925DE5A7DE91AF92565DDF411DD42D1C"
+    },
+    {
+     "refId": 18,
+     "backendNodeId": 28,
+     "role": "anchor",
+     "name": "",
+     "frameId": "925DE5A7DE91AF92565DDF411DD42D1C"
+    }
+   ]
+  },
+  "interactive": {
+   "opts": {
+    "interactiveOnly": true
+   },
+   "content": "root\n  button [ref=1]\n  iframe [ref=2]\n    button [ref=3]\n    textbox \"Frame input\" [ref=4]\n  iframe [ref=5]\n    button [ref=6]\n    textbox \"Frame input\" [ref=7]\n  iframe [ref=8]\n    anchor [ref=9, url=http://127.0.0.1:__PORT__/n]\n    iframe [ref=10]\n      button [ref=11]\n      textbox \"Frame input\" [ref=12]\n  iframe [ref=13]\n    button [ref=14]\n  iframe [ref=15]\n  iframe \"Labelled frame\" [ref=16]\n    combobox [ref=17]\n    anchor [ref=18, url=http://localhost:__PORT__/f2]\n",
+   "refs": [
+    {
+     "refId": 1,
+     "backendNodeId": 22,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 2,
+     "backendNodeId": 29,
+     "role": "iframe",
+     "name": ""
+    },
+    {
+     "refId": 3,
+     "backendNodeId": 26,
+     "role": "button",
+     "name": "",
+     "frameId": "7D1C6F5A9566B55BD5C3A40C62C6953C"
+    },
+    {
+     "refId": 4,
+     "backendNodeId": 16,
+     "role": "textbox",
+     "name": "Frame input",
+     "frameId": "7D1C6F5A9566B55BD5C3A40C62C6953C"
+    },
+    {
+     "refId": 5,
+     "backendNodeId": 30,
+     "role": "iframe",
+     "name": ""
+    },
+    {
+     "refId": 6,
+     "backendNodeId": 19,
+     "role": "button",
+     "name": "",
+     "frameId": "6F23C7E5BF16DBB9664C195D3AD3630A"
+    },
+    {
+     "refId": 7,
+     "backendNodeId": 11,
+     "role": "textbox",
+     "name": "Frame input",
+     "frameId": "6F23C7E5BF16DBB9664C195D3AD3630A"
+    },
+    {
+     "refId": 8,
+     "backendNodeId": 36,
+     "role": "iframe",
+     "name": ""
+    },
+    {
+     "refId": 9,
+     "backendNodeId": 33,
+     "role": "anchor",
+     "name": "",
+     "frameId": "DD510747B656294257E94018B14C81F4"
+    },
+    {
+     "refId": 10,
+     "backendNodeId": 35,
+     "role": "iframe",
+     "name": "",
+     "frameId": "DD510747B656294257E94018B14C81F4"
+    },
+    {
+     "refId": 11,
+     "backendNodeId": 32,
+     "role": "button",
+     "name": "",
+     "frameId": "755672F541D008DF8C6817CD429C3031"
+    },
+    {
+     "refId": 12,
+     "backendNodeId": 14,
+     "role": "textbox",
+     "name": "Frame input",
+     "frameId": "755672F541D008DF8C6817CD429C3031"
+    },
+    {
+     "refId": 13,
+     "backendNodeId": 41,
+     "role": "iframe",
+     "name": ""
+    },
+    {
+     "refId": 14,
+     "backendNodeId": 39,
+     "role": "button",
+     "name": "",
+     "frameId": "A3DDB5F78B1BD1A1CBE9B16DEFC503F5"
+    },
+    {
+     "refId": 15,
+     "backendNodeId": 44,
+     "role": "iframe",
+     "name": ""
+    },
+    {
+     "refId": 16,
+     "backendNodeId": 45,
+     "role": "iframe",
+     "name": "Labelled frame"
+    },
+    {
+     "refId": 17,
+     "backendNodeId": 12,
+     "role": "combobox",
+     "name": "",
+     "frameId": "925DE5A7DE91AF92565DDF411DD42D1C"
+    },
+    {
+     "refId": 18,
+     "backendNodeId": 28,
+     "role": "anchor",
+     "name": "",
+     "frameId": "925DE5A7DE91AF92565DDF411DD42D1C"
+    }
+   ]
+  },
+  "loc": {
+   "opts": {
+    "includeStableLocator": true
+   },
+   "content": "root\n  button [ref=1, loc=unstable]\n    text \"Top button\"\n  iframe [ref=2, loc=unstable]\n    root\n      button [ref=3, loc=unstable]\n        text \"Frame action\"\n      textbox \"Frame input\" [ref=4, loc=ambiguous]\n  iframe [ref=5, loc=unstable]\n    root\n      button [ref=6, loc=unstable]\n        text \"Frame action\"\n      textbox \"Frame input\" [ref=7, loc=ambiguous]\n  iframe [ref=8, loc=unstable]\n    root\n      anchor [ref=9, loc=href:/n, url=http://127.0.0.1:__PORT__/n]\n        text \"Nested link\"\n      iframe [ref=10, loc=unstable]\n        root\n          button [ref=11, loc=unstable]\n            text \"Frame action\"\n          textbox \"Frame input\" [ref=12, loc=ambiguous]\n  iframe [ref=13, loc=unstable]\n    root\n      button [ref=14, loc=unstable]\n        text \"Srcdoc button\"\n  iframe [ref=15, loc=unstable]\n    root\n  iframe \"Labelled frame\" [ref=16, loc=unstable]\n    root\n      heading\n        text \"Second frame\"\n      combobox [ref=17, loc=unstable]\n        text \"S1\"\n      anchor [ref=18, loc=href:http://localhost:__PORT__/f2, url=http://localhost:__PORT__/f2]\n        text \"F2 link\"\n",
+   "refs": [
+    {
+     "refId": 1,
+     "backendNodeId": 22,
+     "role": "button",
+     "name": "",
+     "loc": "unstable"
+    },
+    {
+     "refId": 2,
+     "backendNodeId": 29,
+     "role": "iframe",
+     "name": "",
+     "loc": "unstable"
+    },
+    {
+     "refId": 3,
+     "backendNodeId": 26,
+     "role": "button",
+     "name": "",
+     "loc": "unstable",
+     "frameId": "7D1C6F5A9566B55BD5C3A40C62C6953C"
+    },
+    {
+     "refId": 4,
+     "backendNodeId": 16,
+     "role": "textbox",
+     "name": "Frame input",
+     "loc": "ambiguous",
+     "frameId": "7D1C6F5A9566B55BD5C3A40C62C6953C"
+    },
+    {
+     "refId": 5,
+     "backendNodeId": 30,
+     "role": "iframe",
+     "name": "",
+     "loc": "unstable"
+    },
+    {
+     "refId": 6,
+     "backendNodeId": 19,
+     "role": "button",
+     "name": "",
+     "loc": "unstable",
+     "frameId": "6F23C7E5BF16DBB9664C195D3AD3630A"
+    },
+    {
+     "refId": 7,
+     "backendNodeId": 11,
+     "role": "textbox",
+     "name": "Frame input",
+     "loc": "ambiguous",
+     "frameId": "6F23C7E5BF16DBB9664C195D3AD3630A"
+    },
+    {
+     "refId": 8,
+     "backendNodeId": 36,
+     "role": "iframe",
+     "name": "",
+     "loc": "unstable"
+    },
+    {
+     "refId": 9,
+     "backendNodeId": 33,
+     "role": "anchor",
+     "name": "",
+     "loc": "href:/n",
+     "frameId": "DD510747B656294257E94018B14C81F4"
+    },
+    {
+     "refId": 10,
+     "backendNodeId": 35,
+     "role": "iframe",
+     "name": "",
+     "loc": "unstable",
+     "frameId": "DD510747B656294257E94018B14C81F4"
+    },
+    {
+     "refId": 11,
+     "backendNodeId": 32,
+     "role": "button",
+     "name": "",
+     "loc": "unstable",
+     "frameId": "755672F541D008DF8C6817CD429C3031"
+    },
+    {
+     "refId": 12,
+     "backendNodeId": 14,
+     "role": "textbox",
+     "name": "Frame input",
+     "loc": "ambiguous",
+     "frameId": "755672F541D008DF8C6817CD429C3031"
+    },
+    {
+     "refId": 13,
+     "backendNodeId": 41,
+     "role": "iframe",
+     "name": "",
+     "loc": "unstable"
+    },
+    {
+     "refId": 14,
+     "backendNodeId": 39,
+     "role": "button",
+     "name": "",
+     "loc": "unstable",
+     "frameId": "A3DDB5F78B1BD1A1CBE9B16DEFC503F5"
+    },
+    {
+     "refId": 15,
+     "backendNodeId": 44,
+     "role": "iframe",
+     "name": "",
+     "loc": "unstable"
+    },
+    {
+     "refId": 16,
+     "backendNodeId": 45,
+     "role": "iframe",
+     "name": "Labelled frame",
+     "loc": "unstable"
+    },
+    {
+     "refId": 17,
+     "backendNodeId": 12,
+     "role": "combobox",
+     "name": "",
+     "loc": "unstable",
+     "frameId": "925DE5A7DE91AF92565DDF411DD42D1C"
+    },
+    {
+     "refId": 18,
+     "backendNodeId": 28,
+     "role": "anchor",
+     "name": "",
+     "loc": "href:http://localhost:__PORT__/f2",
+     "frameId": "925DE5A7DE91AF92565DDF411DD42D1C"
+    }
+   ]
+  },
+  "maxlen200": {
+   "opts": {
+    "maxResultLength": 200
+   },
+   "content": "root\n  button [ref=1]\n    text \"Top button\"\n  iframe [ref=2]\n    root\n      button [ref=3]\n        text \"Frame action\"\n      textbox \"Frame input\" [ref=4]\n  iframe [ref=5]\n    root\n      button [ref=6]\n        text \"Frame action\"\n      textbox \"Frame input\" [ref=7]\n  iframe [ref=8]\n    root\n      anchor [ref=9, url=http://127.0.0.1:__PORT__/n]\n        text \"Nested link\"\n      iframe [ref=10]\n        root\n          button [ref=11]\n            text \"Frame action\"\n          textbox \"Frame input\" [ref=12]\n  iframe [ref=13]\n    root\n      button [ref=14]\n        text \"Srcdoc button\"\n  iframe [ref=15]\n    root\n  iframe \"Labelled frame\" [ref=16]\n    root\n      heading\n        text \"Second frame\"\n      combobox [ref=17]\n        text \"S1\"\n      anchor [ref=18, url=http://localhost:__PORT__/f2]\n        text \"F2 link\"\n",
+   "refs": [
+    {
+     "refId": 1,
+     "backendNodeId": 22,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 2,
+     "backendNodeId": 29,
+     "role": "iframe",
+     "name": ""
+    },
+    {
+     "refId": 3,
+     "backendNodeId": 26,
+     "role": "button",
+     "name": "",
+     "frameId": "7D1C6F5A9566B55BD5C3A40C62C6953C"
+    },
+    {
+     "refId": 4,
+     "backendNodeId": 16,
+     "role": "textbox",
+     "name": "Frame input",
+     "frameId": "7D1C6F5A9566B55BD5C3A40C62C6953C"
+    },
+    {
+     "refId": 5,
+     "backendNodeId": 30,
+     "role": "iframe",
+     "name": ""
+    },
+    {
+     "refId": 6,
+     "backendNodeId": 19,
+     "role": "button",
+     "name": "",
+     "frameId": "6F23C7E5BF16DBB9664C195D3AD3630A"
+    },
+    {
+     "refId": 7,
+     "backendNodeId": 11,
+     "role": "textbox",
+     "name": "Frame input",
+     "frameId": "6F23C7E5BF16DBB9664C195D3AD3630A"
+    },
+    {
+     "refId": 8,
+     "backendNodeId": 36,
+     "role": "iframe",
+     "name": ""
+    },
+    {
+     "refId": 9,
+     "backendNodeId": 33,
+     "role": "anchor",
+     "name": "",
+     "frameId": "DD510747B656294257E94018B14C81F4"
+    },
+    {
+     "refId": 10,
+     "backendNodeId": 35,
+     "role": "iframe",
+     "name": "",
+     "frameId": "DD510747B656294257E94018B14C81F4"
+    },
+    {
+     "refId": 11,
+     "backendNodeId": 32,
+     "role": "button",
+     "name": "",
+     "frameId": "755672F541D008DF8C6817CD429C3031"
+    },
+    {
+     "refId": 12,
+     "backendNodeId": 14,
+     "role": "textbox",
+     "name": "Frame input",
+     "frameId": "755672F541D008DF8C6817CD429C3031"
+    },
+    {
+     "refId": 13,
+     "backendNodeId": 41,
+     "role": "iframe",
+     "name": ""
+    },
+    {
+     "refId": 14,
+     "backendNodeId": 39,
+     "role": "button",
+     "name": "",
+     "frameId": "A3DDB5F78B1BD1A1CBE9B16DEFC503F5"
+    },
+    {
+     "refId": 15,
+     "backendNodeId": 44,
+     "role": "iframe",
+     "name": ""
+    },
+    {
+     "refId": 16,
+     "backendNodeId": 45,
+     "role": "iframe",
+     "name": "Labelled frame"
+    },
+    {
+     "refId": 17,
+     "backendNodeId": 12,
+     "role": "combobox",
+     "name": "",
+     "frameId": "925DE5A7DE91AF92565DDF411DD42D1C"
+    },
+    {
+     "refId": 18,
+     "backendNodeId": 28,
+     "role": "anchor",
+     "name": "",
+     "frameId": "925DE5A7DE91AF92565DDF411DD42D1C"
+    }
+   ]
+  },
+  "subtree_1": {
+   "opts": {
+    "scope": "subtree",
+    "root": 22
+   },
+   "content": "button [ref=1]\n  text \"Top button\"\n",
+   "refs": [
+    {
+     "refId": 1,
+     "backendNodeId": 22,
+     "role": "button",
+     "name": ""
+    }
+   ]
+  },
+  "subtree_2": {
+   "opts": {
+    "scope": "subtree",
+    "root": 29
+   },
+   "content": "iframe [ref=1]\n  root\n    button [ref=2]\n      text \"Frame action\"\n    textbox \"Frame input\" [ref=3]\n",
+   "refs": [
+    {
+     "refId": 1,
+     "backendNodeId": 29,
+     "role": "iframe",
+     "name": ""
+    },
+    {
+     "refId": 2,
+     "backendNodeId": 26,
+     "role": "button",
+     "name": "",
+     "frameId": "7D1C6F5A9566B55BD5C3A40C62C6953C"
+    },
+    {
+     "refId": 3,
+     "backendNodeId": 16,
+     "role": "textbox",
+     "name": "Frame input",
+     "frameId": "7D1C6F5A9566B55BD5C3A40C62C6953C"
+    }
+   ]
+  }
+ }
+}

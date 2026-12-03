@@ -1,0 +1,300 @@
+{
+ "title": "1908x1030",
+ "url": "http://127.0.0.1:__PORT__/viewport.html",
+ "snaps": {
+  "full": {
+   "opts": {},
+   "content": "root\n  container\n    button [ref=1]\n      text \"Fixed header button\"\n  container\n  container\n    text \"Sticky bar\"\n    anchor [ref=2, url=http://127.0.0.1:__PORT__/st]\n      text \"sticky link\"\n  paragraph\n    text \"Visible top text\"\n  container [ref=3]\n    paragraph\n      text \"Scroll 1\"\n    paragraph\n      text \"Scroll 2\"\n    paragraph\n      text \"Scroll 3\"\n    paragraph\n      text \"Scroll 4\"\n    button [ref=4]\n      text \"Inside scroller\"\n  container\n    text \"wide\"\n    button [ref=5]\n      text \"Far right\"\n  container\n  paragraph\n    text \"Below fold\"\n  button [ref=6]\n    text \"Below fold button\"\n  anchor [ref=7, url=http://127.0.0.1:__PORT__/end]\n    text \"End link\"\n",
+   "refs": [
+    {
+     "refId": 1,
+     "backendNodeId": 6,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 2,
+     "backendNodeId": 11,
+     "role": "anchor",
+     "name": ""
+    },
+    {
+     "refId": 3,
+     "backendNodeId": 15,
+     "role": "container",
+     "name": ""
+    },
+    {
+     "refId": 4,
+     "backendNodeId": 24,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 5,
+     "backendNodeId": 29,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 6,
+     "backendNodeId": 34,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 7,
+     "backendNodeId": 36,
+     "role": "anchor",
+     "name": ""
+    }
+   ]
+  },
+  "full2": {
+   "opts": {},
+   "content": "root\n  container\n    button [ref=1]\n      text \"Fixed header button\"\n  container\n  container\n    text \"Sticky bar\"\n    anchor [ref=2, url=http://127.0.0.1:__PORT__/st]\n      text \"sticky link\"\n  paragraph\n    text \"Visible top text\"\n  container [ref=3]\n    paragraph\n      text \"Scroll 1\"\n    paragraph\n      text \"Scroll 2\"\n    paragraph\n      text \"Scroll 3\"\n    paragraph\n      text \"Scroll 4\"\n    button [ref=4]\n      text \"Inside scroller\"\n  container\n    text \"wide\"\n    button [ref=5]\n      text \"Far right\"\n  container\n  paragraph\n    text \"Below fold\"\n  button [ref=6]\n    text \"Below fold button\"\n  anchor [ref=7, url=http://127.0.0.1:__PORT__/end]\n    text \"End link\"\n",
+   "refs": [
+    {
+     "refId": 1,
+     "backendNodeId": 6,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 2,
+     "backendNodeId": 11,
+     "role": "anchor",
+     "name": ""
+    },
+    {
+     "refId": 3,
+     "backendNodeId": 15,
+     "role": "container",
+     "name": ""
+    },
+    {
+     "refId": 4,
+     "backendNodeId": 24,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 5,
+     "backendNodeId": 29,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 6,
+     "backendNodeId": 34,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 7,
+     "backendNodeId": 36,
+     "role": "anchor",
+     "name": ""
+    }
+   ]
+  },
+  "viewport": {
+   "opts": {
+    "scope": "only_within_viewport"
+   },
+   "content": "root\n  container\n    button [ref=1]\n      text \"Fixed header button\"\n  container\n  container\n    text \"Sticky bar\"\n    anchor [ref=2, url=http://127.0.0.1:__PORT__/st]\n      text \"sticky link\"\n  paragraph\n    text \"Visible top text\"\n  container [ref=3]\n    paragraph\n      text \"Scroll 1\"\n    paragraph\n      text \"Scroll 2\"\n  container\n    text \"wide\"\n  container\n",
+   "refs": [
+    {
+     "refId": 1,
+     "backendNodeId": 6,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 2,
+     "backendNodeId": 11,
+     "role": "anchor",
+     "name": ""
+    },
+    {
+     "refId": 3,
+     "backendNodeId": 15,
+     "role": "container",
+     "name": ""
+    }
+   ]
+  },
+  "interactive": {
+   "opts": {
+    "interactiveOnly": true
+   },
+   "content": "root\n  button [ref=1]\n  anchor [ref=2, url=http://127.0.0.1:__PORT__/st]\n  container [ref=3]\n    button [ref=4]\n  button [ref=5]\n  button [ref=6]\n  anchor [ref=7, url=http://127.0.0.1:__PORT__/end]\n",
+   "refs": [
+    {
+     "refId": 1,
+     "backendNodeId": 6,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 2,
+     "backendNodeId": 11,
+     "role": "anchor",
+     "name": ""
+    },
+    {
+     "refId": 3,
+     "backendNodeId": 15,
+     "role": "container",
+     "name": ""
+    },
+    {
+     "refId": 4,
+     "backendNodeId": 24,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 5,
+     "backendNodeId": 29,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 6,
+     "backendNodeId": 34,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 7,
+     "backendNodeId": 36,
+     "role": "anchor",
+     "name": ""
+    }
+   ]
+  },
+  "loc": {
+   "opts": {
+    "includeStableLocator": true
+   },
+   "content": "root\n  container\n    button [ref=1, loc=unstable]\n      text \"Fixed header button\"\n  container\n  container\n    text \"Sticky bar\"\n    anchor [ref=2, loc=href:/st, url=http://127.0.0.1:__PORT__/st]\n      text \"sticky link\"\n  paragraph\n    text \"Visible top text\"\n  container [ref=3, loc=unstable]\n    paragraph\n      text \"Scroll 1\"\n    paragraph\n      text \"Scroll 2\"\n    paragraph\n      text \"Scroll 3\"\n    paragraph\n      text \"Scroll 4\"\n    button [ref=4, loc=unstable]\n      text \"Inside scroller\"\n  container\n    text \"wide\"\n    button [ref=5, loc=unstable]\n      text \"Far right\"\n  container\n  paragraph\n    text \"Below fold\"\n  button [ref=6, loc=unstable]\n    text \"Below fold button\"\n  anchor [ref=7, loc=href:/end, url=http://127.0.0.1:__PORT__/end]\n    text \"End link\"\n",
+   "refs": [
+    {
+     "refId": 1,
+     "backendNodeId": 6,
+     "role": "button",
+     "name": "",
+     "loc": "unstable"
+    },
+    {
+     "refId": 2,
+     "backendNodeId": 11,
+     "role": "anchor",
+     "name": "",
+     "loc": "href:/st"
+    },
+    {
+     "refId": 3,
+     "backendNodeId": 15,
+     "role": "container",
+     "name": "",
+     "loc": "unstable"
+    },
+    {
+     "refId": 4,
+     "backendNodeId": 24,
+     "role": "button",
+     "name": "",
+     "loc": "unstable"
+    },
+    {
+     "refId": 5,
+     "backendNodeId": 29,
+     "role": "button",
+     "name": "",
+     "loc": "unstable"
+    },
+    {
+     "refId": 6,
+     "backendNodeId": 34,
+     "role": "button",
+     "name": "",
+     "loc": "unstable"
+    },
+    {
+     "refId": 7,
+     "backendNodeId": 36,
+     "role": "anchor",
+     "name": "",
+     "loc": "href:/end"
+    }
+   ]
+  },
+  "maxlen200": {
+   "opts": {
+    "maxResultLength": 200
+   },
+   "content": "root\n  container\n    button [ref=1]\n      text \"Fixed header button\"\n  container\n  container\n    text \"Sticky bar\"\n    anchor [ref=2, url=http://127.0.0.1:__PORT__/st]\n      text \"sticky link\"\n  paragraph\n    text \"Visible top text\"\n  container [ref=3]\n    paragraph\n      text \"Scroll 1\"\n    paragraph\n      text \"Scroll 2\"\n    paragraph\n      text \"Scroll 3\"\n    paragraph\n      text \"Scroll 4\"\n    button [ref=4]\n      text \"Inside scroller\"\n  container\n    text \"wide\"\n    button [ref=5]\n      text \"Far right\"\n  container\n  paragraph\n    text \"Below fold\"\n  button [ref=6]\n    text \"Below fold button\"\n  anchor [ref=7, url=http://127.0.0.1:__PORT__/end]\n    text \"End link\"\n",
+   "refs": [
+    {
+     "refId": 1,
+     "backendNodeId": 6,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 2,
+     "backendNodeId": 11,
+     "role": "anchor",
+     "name": ""
+    },
+    {
+     "refId": 3,
+     "backendNodeId": 15,
+     "role": "container",
+     "name": ""
+    },
+    {
+     "refId": 4,
+     "backendNodeId": 24,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 5,
+     "backendNodeId": 29,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 6,
+     "backendNodeId": 34,
+     "role": "button",
+     "name": ""
+    },
+    {
+     "refId": 7,
+     "backendNodeId": 36,
+     "role": "anchor",
+     "name": ""
+    }
+   ]
+  },
+  "subtree_1": {
+   "opts": {
+    "scope": "subtree",
+    "root": 6
+   },
+   "content": "button [ref=1]\n  text \"Fixed header button\"\n",
+   "refs": [
+    {
+     "refId": 1,
+     "backendNodeId": 6,
+     "role": "button",
+     "name": ""
+    }
+   ]
+  }
+ }
+}

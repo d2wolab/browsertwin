@@ -1,0 +1,6 @@
+{
+  "identifier": "default",
+  "description": "What the menu bar panel may do (the app's own commands are always allowed)",
+  "windows": ["panel"],
+  "permissions": ["core:default"]
+}

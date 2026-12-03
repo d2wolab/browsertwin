@@ -1,0 +1,38 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>BrowserTwin</title>
+<style>
+  body { margin: 0; font: 14px/1.4 system-ui, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; color: #e2e8f0; background: #0f172a; }
+  .wrap { padding: 16px 18px; }
+  h1 { margin: 0 0 4px; font-size: 15px; color: #fbbf24; }
+  .sub { color: #94a3b8; font-size: 12px; margin-bottom: 12px; }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; margin: 0 0 14px; }
+  dt { color: #94a3b8; }
+  dd { margin: 0; color: #f8fafc; word-break: break-word; }
+  .btns { display: flex; gap: 10px; }
+  button { all: unset; cursor: pointer; flex: 1; text-align: center; padding: 9px 10px; border-radius: 9px; font-weight: 600; }
+  #deny { color: #0f172a; background: #e2e8f0; }
+  #approve { color: #052e2b; background: #2dd4bf; }
+  button.wait { opacity: .45; cursor: default; pointer-events: none; }
+  button:focus-visible { outline: 2px solid #38bdf8; outline-offset: 2px; }
+  .left { margin-top: 10px; color: #94a3b8; font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 id="title"></h1>
+  <div class="sub" id="sub"></div>
+  <dl>
+    <dt id="lSite"></dt><dd id="site"></dd>
+    <dt id="lAction"></dt><dd id="action"></dd>
+    <dt id="lTarget"></dt><dd id="target"></dd>
+    <dt id="lReason"></dt><dd id="reason"></dd>
+  </dl>
+  <div class="btns"><button id="deny" type="button"></button><button id="approve" type="button" class="wait" aria-disabled="true"></button></div>
+  <div class="left" id="left"></div>
+</div>
+<script src="confirm.js"></script>
+</body>
+</html>

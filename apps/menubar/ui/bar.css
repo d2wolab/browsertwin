@@ -1,0 +1,320 @@
+/* Floating bar window: tokens and the window's compact layout. The bar's look (pill, ring,
+   buttons) is shared with the in-page layer: bar-ui.css (generated from packages/extension/bar-ui/bar.css by
+   scripts/make-bar-ui.mjs); this file only lays it out for the window and adds what only the window has (the notice
+   line, the message list, the folded ring). */
+:root {
+  /* the layer's default palette (packages/extension/ext/palette.js) */
+  /* the window's bar is a little see-through 60 % instead of the layer's 84 % */
+  --wwt-bar: rgba(26,26,26,0.60); --card-alpha: .88; --wwt-card: rgba(26,26,26,var(--card-alpha)); --wwt-panel: var(--wwt-card); --wwt-status: #8cb2f6; --wwt-status-dim: rgba(140,178,246,.35); --wwt-focus: #6fa0f4;
+  /* state border colours (one step darker on a light page, see below) */
+  --work: #6fe0a0; --need: #ffab5c; --rest: rgba(170,175,182,.6); --dot: #6db3ff;
+  --line-shadow: 0 0 1px rgba(0,0,0,.9), 0 0 2px rgba(0,0,0,.85), 0 0 5px rgba(0,0,0,.55), 0 1px 3px rgba(0,0,0,.6);
+  --font: system-ui, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+html, body { margin: 0; padding: 0; background: transparent; overflow: hidden; user-select: none; -webkit-user-select: none; }
+* { box-sizing: border-box; }
+.wrap { position: fixed; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 8px; padding: 4px; }
+.hidden { display: none !important; }
+
+/* Compact bar: about 300 px; the whole bar drags (no grip); title and status on two short lines. */
+.card { display: flex; flex-direction: column; align-items: center; max-width: 100%; }
+.bar { position: relative; isolation: isolate; width: max-content; min-width: 290px; max-width: 460px; gap: 7px; padding: 5px 10px 5px 12px; cursor: default; touch-action: none; }
+/* the logo, small and still (no ring: the border says the state) */
+.bar .lead { width: 22px; height: 22px; }
+.bar .lead .ringdots { display: none !important; }
+.bar .icon { width: 18px; height: 18px; }
+/* two fixed lines: the task, then what it does now; never wrapped, never taller; the text takes what the buttons leave (it's never what makes the bar wider) */
+.bar .txt { flex-direction: column; align-items: stretch; gap: 1px; flex: 1 1 0; width: 0; min-width: 80px; height: 31px; justify-content: center; }
+.bar .title, .bar .status { display: block; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bar .title { font-size: 12.5px; line-height: 15px; }
+.bar .status { font-size: 11.5px; line-height: 14px; }
+/* One line only the task's name; the status line is hidden (its words stay in the tooltip and the log).
+   The line never changes: a stop question or a lost connection is in the tooltip. */
+.bar .txt { height: auto; }
+.bar .status { display: none; }
+.bar .acts { gap: 4px; margin-left: auto; }
+.bar .acts button:not(.stop):not(.cancel) { padding: 6px 10px; white-space: nowrap; text-align: center; box-sizing: border-box; }
+.bar .acts button:not(.stop):not(.cancel):not(.yes) { min-width: var(--act-w, 0); }
+.bar button.fold { position: relative; }
+.unread { position: absolute; top: 2px; right: 2px; width: 7px; height: 7px; border-radius: 50%; background: var(--dot); box-shadow: 0 0 0 2px rgba(0,0,0,.78); pointer-events: none; }
+
+/* Messages open: the bar grows upwards into one card (bottom edge stays): tabs, a flat list (newest at the bottom), the
+   input right above the bar row. */
+/* Opening keeps the bar where it is and as wide as it is (it must not move or widen): the card is the
+   bar's width, the box never widens it (width 0 + min-width 100 %), and the card is uncovered upwards from the bar row
+   (clip-path, which does not change the measured size, so the window is sized once, to the open size). */
+.card.open { border-radius: 18px; background: var(--wwt-card); box-shadow: 0 0 0 1px rgba(255,255,255,.14) inset, 0 8px 28px rgba(0,0,0,.32);
+  animation: open-up .2s cubic-bezier(.2,.8,.2,1); }
+.card.open .box { width: 0; min-width: 100%; }
+@keyframes open-up { from { clip-path: inset(calc(100% - var(--rowh, 52px) + 8px) 0 0 0 round 18px); } to { clip-path: inset(0 0 0 0 round 18px); } }
+@media (prefers-reduced-motion: reduce) { .card.open { animation: none; } }
+/* Not room enough above the bar (ui/bar-open.js): everything opens downwards instead. The bar
+   row stays at the window's top (the window keeps its top edge), the card, the notice and the hand-off note are below it
+   and the card is uncovered downwards. */
+.wrap.down { flex-direction: column-reverse; }
+/* Canvas mode (Windows): the window is one fixed size; the bar row's top is --up from its top, the bar in the middle. */
+html.canvas .wrap { inset: auto; left: 0; right: 0; top: 0; height: calc(var(--up) + var(--rowh, 52px)); }
+html.canvas .wrap.down { top: var(--up); bottom: 0; height: auto; }
+.wrap.down .card { flex-direction: column-reverse; }
+.wrap.down .card.open { animation-name: open-down; }
+@keyframes open-down { from { clip-path: inset(0 0 calc(100% - var(--rowh, 52px) + 8px) 0 round 18px); } to { clip-path: inset(0 0 0 0 round 18px); } }
+.card.open .bar { width: 100%; min-width: 290px; max-width: 460px; background: transparent; box-shadow: none; border-top: 1px solid rgba(255,255,255,.1); border-radius: 0 0 18px 18px; }
+.wrap.down .card.open .bar { border-top: 0; border-bottom: 1px solid rgba(255,255,255,.1); border-radius: 18px 18px 0 0; }
+.box { width: 100%; display: flex; flex-direction: column; padding: 8px 8px 6px; font: 13px/1.35 var(--font); color: #f2f2f2; }
+/* One list the box is as tall as bar.js says (about 45 % of
+   the Chrome window, or what the person dragged it to); the list takes what the top line and the input leave. */
+.box { min-height: 0; }
+.box .list { flex: 1 1 auto; min-height: 0; }
+/* the height handle: a 36×4 px bar on the edge away from the bar row (top when upwards, bottom when downwards) */
+.sizer { order: -1; flex: none; height: 12px; margin: -6px 0 0; display: grid; place-items: center; cursor: ns-resize; touch-action: none; }
+.sizer span { width: 36px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.28); transition: background .12s ease; }
+.sizer:hover span, html.sizing .sizer span { background: rgba(255,255,255,.6); }
+html.sizing, html.sizing * { cursor: ns-resize !important; user-select: none !important; }
+.wrap.down .sizer { order: 9; margin: 2px 0 -4px; }
+/* the top line: the task's name on the left, "all / talk only" on the right */
+.head { display: flex; align-items: center; gap: 8px; padding: 0 2px 6px 4px; flex: none; }
+.head .task { flex: 1 1 auto; min-width: 0; font: 600 12px/1.3 var(--font); color: rgba(255,255,255,.85); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.view { flex: none; display: flex; padding: 2px; border-radius: 999px; background: rgba(255,255,255,.07); }
+.vbtn { all: unset; cursor: pointer; padding: 3px 9px; border-radius: 999px; font: 600 11px/1.2 var(--font); color: rgba(255,255,255,.6); white-space: nowrap; }
+.vbtn:hover { color: #fff; }
+.vbtn.on { color: #fff; background: rgba(255,255,255,.16); }
+.list { overflow-y: auto; display: flex; flex-direction: column; gap: 4px; padding: 0 2px; user-select: text; -webkit-user-select: text;
+  scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.25) transparent; }
+/* talk: the agent's words on the left (pale bubble), the person's on the right (white bubble, black words) */
+.row.msg { display: flex; flex-direction: column; max-width: 84%; flex: none; }
+.row.msg.agent { align-self: flex-start; align-items: flex-start; }
+.row.msg.me { align-self: flex-end; align-items: flex-end; }
+.bub { padding: 6px 10px; border-radius: 14px; font: 500 12.5px/1.4 var(--font); white-space: pre-line; overflow-wrap: anywhere; }
+.row.msg.agent .bub { background: rgba(255,255,255,.12); color: #fff; border-bottom-left-radius: 5px; }
+.row.msg.me .bub { background: #fff; color: #111; border-bottom-right-radius: 5px; }
+.row.msg .foot { display: flex; gap: 6px; padding: 1px 4px 0; font: 500 10.5px/1.3 var(--font); color: rgba(255,255,255,.4); }
+/* 38 will fill .rcpt ("read", "listening"); nothing shows until then */
+.row.msg .rcpt:empty { display: none; }
+/* an action: one small grey line between the talk */
+.row.act { flex: none; padding: 0 6px; font: 500 11px/1.45 var(--font); color: rgba(255,255,255,.5); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* a folded run of actions: "▸ 6 actions (click 4, scroll 2)", pressed to unfold */
+.row.acts { all: unset; flex: none; cursor: pointer; padding: 1px 6px; border-radius: 6px; font: 500 11px/1.45 var(--font); color: rgba(255,255,255,.55);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row.acts:hover { color: #fff; background: rgba(255,255,255,.07); }
+.row.acts .tri { display: inline-block; width: 1.1em; }
+.row.acts:focus-visible { outline: 2px solid var(--wwt-focus); outline-offset: 1px; }
+/* what the agent asked the person to do: a bordered card, brighter while it is still open */
+.row.req { flex: none; margin: 2px 0; padding: 7px 10px; border-radius: 10px; box-shadow: 0 0 0 1px rgba(255,255,255,.28) inset; }
+.row.req.now { box-shadow: 0 0 0 1.5px rgba(255,255,255,.85) inset; background: rgba(255,255,255,.06); }
+.row.req .rh { font: 600 10.5px/1.3 var(--font); letter-spacing: .02em; color: rgba(255,255,255,.6); margin-bottom: 2px; }
+.row.req .rm { font: 600 12.5px/1.4 var(--font); color: #fff; white-space: pre-line; overflow-wrap: anywhere; }
+.empty { padding: 10px 8px; font: 500 12px/1.4 var(--font); color: rgba(255,255,255,.5); }
+.say { display: flex; gap: 6px; margin-top: 6px; flex: none; }
+.say input { all: unset; flex: 1; min-width: 0; padding: 7px 10px; border-radius: 9px; background: rgba(255,255,255,.08); color: #fff;
+  font: 500 13px/1.3 var(--font); user-select: text; -webkit-user-select: text; }
+.say input::placeholder { color: rgba(255,255,255,.45); }
+.say input:focus-visible { box-shadow: 0 0 0 2px var(--wwt-focus); }
+.say .send { all: unset; cursor: pointer; padding: 7px 12px; border-radius: 999px; font: 600 12px/1 var(--font); color: #111; background: #fff; }
+.say .send[aria-disabled="true"], .say input[readonly] { opacity: .55; cursor: default; }
+/* one short line above the field: "sent" (dim) or "couldn't send" (warm) with a try-again button */
+.saynote { flex: none; display: flex; align-items: center; gap: 8px; margin-top: 6px; padding: 0 4px; min-width: 0; font: 500 11.5px/1.4 var(--font); color: rgba(255,255,255,.6); }
+.saynote .sn { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.saynote.fail { color: #ffb4a8; }
+.saynote .retry { all: unset; flex: none; cursor: pointer; padding: 3px 9px; border-radius: 999px; font: 600 11px/1.2 var(--font); color: #fff; box-shadow: 0 0 0 1px rgba(255,255,255,.45) inset; }
+.saynote .retry:hover { background: rgba(255,255,255,.1); }
+.saynote .retry:focus-visible { outline: 2px solid var(--wwt-focus); outline-offset: 2px; }
+.say .send:focus-visible, .vbtn:focus-visible, .notice:focus-visible { outline: 2px solid var(--wwt-focus); outline-offset: 2px; }
+
+/* A new message from the agent: one flat line above the bar for a few seconds (then a dot on the messages button). */
+.notice { all: unset; box-sizing: border-box; cursor: pointer; display: flex; gap: 6px; align-items: baseline; max-width: 340px; padding: 7px 12px; border-radius: 12px;
+  background: var(--wwt-card); box-shadow: 0 0 0 1px rgba(255,255,255,.14) inset, 0 4px 16px rgba(0,0,0,.24); font: 500 12.5px/1.3 var(--font); color: #fff; white-space: nowrap; }
+.notice .who { font-weight: 600; color: #c9cdd3; flex: none; }
+.notice .dotsep { color: rgba(255,255,255,.4); flex: none; }
+.notice .what { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.notice.in { animation: rise .16s ease-out; }
+@keyframes rise { from { opacity: 0; transform: translateY(4px); } }
+
+/* What the person must do (hand-off): stays above the bar until clicked. */
+.handoff { width: 100%; max-width: 340px; user-select: text; -webkit-user-select: text; cursor: pointer; }
+
+/* State border: a short soft arc of light runs round the bar's (and the folded chip's) rounded edge. One big
+   conic-gradient square turns with transform (compositor only); the edge layer is masked to a 2 px ring, so only the
+   border shows. Agent working: green, 2.8 s a turn. Person needed (a hand-off not yet read, a question): orange, 1.6 s.
+   Person's turn, done: a still grey border. Stopped while hidden, covered (html.paused) or folded away (display none). */
+.edge { position: absolute; inset: 0; border-radius: inherit; padding: 2.5px; overflow: hidden; pointer-events: none; z-index: -1;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+.edge .sweep { position: absolute; left: 50%; top: 50%; width: 460px; height: 460px; margin: -230px 0 0 -230px; display: none; will-change: transform;
+  background: conic-gradient(from 0deg, transparent 0deg 200deg, color-mix(in srgb, var(--c) 55%, transparent) 300deg, var(--c) 352deg, #fff 360deg); }
+/* the whole ring keeps a faint state tint under the turning light, so the state reads at a glance */
+.st-work .edge, .st-need .edge { background: color-mix(in srgb, var(--c) 28%, transparent); }
+/* the see-through bar: words keep a soft shadow so they read on any page */
+.bar .title, .bar .status, .notice { text-shadow: 0 1px 2px rgba(0,0,0,.55); }
+/* Outer shadows stay inside the window's 4 px margin (.wrap). A wider one (0 4px 16px) was cut at the window's edge and
+   the cut showed as a faint square a little bigger than the bar (more visible once the bar was see-through). */
+.bar, .chip, .notice, .handoff, .card.open { box-shadow: 0 0 0 1px rgba(255,255,255,.14) inset, 0 1px 3px rgba(0,0,0,.28); }
+.card.open .bar { box-shadow: none; }
+.st-work { --c: var(--work); --turn-s: 2.8s; }
+.st-need { --c: var(--need); --turn-s: 1.6s; }
+.st-work .edge .sweep, .st-need .edge .sweep { display: block; animation: spin var(--turn-s) linear infinite; }
+.st-rest .edge { background: var(--rest); }
+/* Folded: the logo alone in a small round chip; its round border turns in the state's colour. */
+.chip { position: relative; isolation: isolate; border: 0; padding: 0; }
+.chip .ring { display: none !important; }
+.chip .cicon { width: 18px; height: 18px; }
+.chip .edge .sweep { width: 60px; height: 60px; margin: -30px 0 0 -30px; }
+/* a light page (light system look): the colours one step darker */
+@media (prefers-color-scheme: light) {
+  :root { --work: #4fd18a; --need: #ff9c3f; --rest: rgba(120,126,134,.6); }
+}
+
+/* Off screen: no animation runs (the page is told with bar:visible). */
+.paused *, .paused *::before, .paused *::after { animation-play-state: paused !important; }
+/* reduced motion: no turning, the border in the state's colour */
+@media (prefers-reduced-motion: reduce) {
+  .notice.in { animation: none !important; }
+  .st-work .edge .sweep, .st-need .edge .sweep { display: none; }
+  .st-work .edge, .st-need .edge { background: var(--c); }
+}
+.card.open .bar .edge { display: none; }
+
+/* No state border the bar is plain; the page's own edge light shows the agent
+   at work. The .edge element and st-* classes stay so the border can come back by deleting this rule. */
+.edge { display: none !important; }
+
+/* Stop question: "cancel" is an icon next to the one worded button ("end the task") */
+.bar button.cancel { padding: 7px; color: rgba(255,255,255,.78); background: transparent; box-shadow: none; }
+.bar button.cancel:hover { background: rgba(255,255,255,.12); color: #fff; }
+.bar button.cancel svg { width: 12px; height: 12px; display: block; }
+
+/* Unread messages no blue, no dot.
+   The talk icon is filled white; the folded chip alone is inverted (white chip, black logo). */
+.bar #unread, .chip #cunread { display: none !important; }
+.bar button.talk.unread-fill { color: #fff; }
+.bar button.talk.unread-fill svg path { fill: currentColor; }
+.chip.unread-fill { background: #fff; }
+.chip.unread-fill .cicon { filter: invert(1); }
+
+/* "End task" looks like the other buttons, a secondary button, not a red one */
+.bar button.yes { color: #fff; background: rgba(255,255,255,.1); box-shadow: 0 0 0 1px rgba(255,255,255,.18) inset; }
+.bar button.yes:hover { background: rgba(255,255,255,.18); }
+
+/* Stop icon: a clear red (the pale #f0a0a0 read as "neither red nor orange") */
+.bar button.stop { color: #ff5a52; }
+.bar button.stop:hover { background: rgba(255,90,82,.16); }
+
+/* The task's name the name takes its own width, up to 240 px, so the bar grows
+   with it (the bar is 290..460 px) and a usual name shows whole. A name too long for one line 
+   goes on two lines in a slightly smaller font (bar.js adds .two), and past two lines ends with an ellipsis.
+   Side padding a little wider. Buttons still never wrap. */
+.bar .txt { flex: 0 1 auto; width: auto; max-width: 240px; }
+.bar .title.two { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2;
+  font-size: 11.5px; line-height: 14px; word-break: keep-all; overflow-wrap: anywhere; }
+
+/* Worded buttons (take over, hand back, end task): no border, a darker fill than the see-through bar */
+.bar .acts button:not(.stop):not(.cancel) { box-shadow: none; background: rgba(0,0,0,.40); }
+.bar .acts button:not(.stop):not(.cancel):hover { background: rgba(0,0,0,.58); }
+
+/* The bar can be dragged anywhere but its buttons: an open hand
+   over the bar and the folded chip, a closed one while held (bar.js adds html.grabbing on press). Buttons keep the
+   pointing hand; the message card (list, input) keeps the usual cursors. */
+.bar, .bar .txt, .bar .lead, .chip { cursor: grab; }
+.bar button { cursor: pointer; }
+html.grabbing .bar, html.grabbing .bar *, html.grabbing .chip, html.grabbing .chip * { cursor: grabbing !important; }
+
+/* "Give back" looks like the other worded buttons: white words on the darker fill (it was black on white,
+   unreadable on the darker fill) */
+.bar .acts button.give { color: #fff; background: rgba(0,0,0,.40); box-shadow: none; }
+.bar .acts button.give:hover { background: rgba(0,0,0,.58); }
+
+/* The agent's request (hand-off): a card like the bar (same see-through ground, 290..420 px),
+   a white dot and the request alone in 12.5 px, at most three lines. No title line, no hint line: the shortcut is in
+   the give-back button's tooltip. The "you seem signed in" note (.l) stays, small, under the request. */
+.handoff { width: fit-content; min-width: 290px; max-width: 420px; align-self: center; padding: 9px 12px; border-radius: 12px;
+  background: var(--wwt-card); display: grid; grid-template-columns: 7px 1fr; column-gap: 9px; }
+.handoff::before { content: ""; width: 7px; height: 7px; margin-top: 6px; border-radius: 50%; background: #fff; grid-row: 1; }
+.handoff .h, .handoff .b { display: none; }
+.handoff .m { grid-column: 2; font-size: 12.5px; font-weight: 500; line-height: 1.45; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.55);
+  white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+.handoff .l { grid-column: 2; margin-top: 3px; font-size: 11.5px; }
+/* Reading panels (messages card, one-line notice, request card, stop question) are 88 % opaque ; the bar row stays 60 %. */
+.bar.asking { background: var(--wwt-card); }
+.card.open .bar.asking { background: transparent; }
+
+/* The vanishing chat (html.overlay; no band behind each line): no card ground, the lines right above the bar, plain words
+   with a soft shadow only, gone after a while (ui/bar-fade.js). --g is the person's ground choice 0..1 (default .3):
+   while the pointer is on it or the input is open (html.dark) the whole list area takes one plain ground (no
+   gradient), 40 points over the person's choice (100 % = the card's 88 %). */
+.bub .who { display: none; }
+html.overlay .card.open { background: transparent; box-shadow: none; animation: none; }
+html.overlay .card.open .bar, html.overlay .wrap.down .card.open .bar { background: var(--wwt-bar); border: 0; border-radius: 999px;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.14) inset, 0 1px 3px rgba(0,0,0,.28); }
+html.overlay .card.open .box { padding: 0 2px 6px; justify-content: flex-end; }
+html.overlay .box .list { flex: 0 1 auto; gap: 3px; padding: 4px; border-radius: 12px; scrollbar-width: none; }
+html.overlay.hot .box .list { flex: 1 1 auto; scrollbar-width: thin; }
+html.overlay.dark .box .list { background: rgba(16,18,22, calc(.88 * min(1, var(--g) + .4))); }
+html.overlay .row.msg, html.overlay .row.msg.agent, html.overlay .row.msg.me { max-width: 100%; align-self: flex-start; align-items: flex-start; }
+html.overlay .row.msg .foot { display: none; }
+html.overlay .bub, html.overlay .row.msg.agent .bub, html.overlay .row.msg.me .bub { background: transparent; color: #fff;
+  padding: 2px 8px; border-radius: 7px; font: 500 13px/1.45 var(--font); word-break: keep-all; text-shadow: var(--line-shadow); }
+html.overlay .bub .who { display: inline; font-weight: 700; margin-right: 6px; color: #fff; }
+html.overlay .row.msg.agent .bub .who { color: #d9dde3; }
+html.overlay .row.act, html.overlay .row.acts { align-self: flex-start; max-width: 100%; padding: 1px 8px; border-radius: 6px;
+  background: transparent; color: rgba(255,255,255,.86); text-shadow: var(--line-shadow); }
+/* the bands stay on the darker ground: on a busy page the lines still read */
+html.overlay .row.req { background: rgba(16,18,22,.82); }
+/* a new line comes up from the bottom; an old one fades out by its own opacity (no gradient), then it is gone */
+html.overlay .list > .in { animation: line-in .18s ease-out; }
+html.overlay .list > .ending { animation: line-out 1.2s ease forwards; }
+@keyframes line-in { from { opacity: 0; transform: translateY(6px); } }
+@keyframes line-out { to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { html.overlay .list > .in { animation: none; } html.overlay .list > .ending { animation: none; opacity: 0; } }
+/* no top line here (no task name, no "all / talk only"); the height handle only while the recent lines show */
+html.overlay .head { display: none; }
+html.overlay:not(.hot) .sizer { display: none !important; }
+/* The ground control one faint icon in the list's
+   top-right corner (the lines leave its 30 px free), pressed: a 2 px line down from it with a dot (lower = darker),
+   the number only while it is dragged. No pill, no border. --gtop: the list's top in the box (bar.js). */
+.box { position: relative; }
+.ground { display: none; }
+html.overlay.hot .ground:not(.hidden) { display: block; position: absolute; top: calc(var(--gtop, 0px) + 4px); right: 6px; width: 22px; z-index: 2; }
+html.overlay.hot .box .list { padding-right: 30px; }
+.gico { all: unset; cursor: pointer; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; color: rgba(255,255,255,.45); }
+.gico svg { width: 13px; height: 13px; }
+.gico:hover, .gico[aria-expanded="true"] { color: #fff; }
+.gico:focus-visible, .gline:focus-visible { outline: 2px solid var(--wwt-focus); outline-offset: 2px; }
+.gico[disabled] { cursor: default; opacity: .4; }
+.gline { position: relative; width: 22px; height: 76px; margin-top: 2px; cursor: ns-resize; touch-action: none; }
+.gline::before { content: ""; position: absolute; left: 10px; top: 6px; width: 2px; height: 64px; border-radius: 1px; background: rgba(255,255,255,.28); }
+.gfill { position: absolute; left: 10px; top: 6px; width: 2px; height: calc(64px * var(--g)); border-radius: 1px; background: rgba(255,255,255,.85); }
+.gdot { position: absolute; left: 6.5px; top: calc(6px + 64px * var(--g) - 4.5px); width: 9px; height: 9px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px rgba(0,0,0,.25); }
+.gnum { display: none; position: absolute; right: 22px; top: calc(6px + 64px * var(--g) - 6px); font: 600 10px/12px var(--font); color: #fff; white-space: nowrap;
+  font-variant-numeric: tabular-nums; text-shadow: var(--line-shadow); }
+html.gdrag .gnum { display: block; }
+html.gdrag, html.gdrag * { cursor: ns-resize !important; user-select: none !important; }
+html.overlay .say input { background: rgba(16,18,22,.6); box-shadow: 0 0 0 1px rgba(255,255,255,.16) inset; }
+html.overlay .saynote { text-shadow: 0 1px 2px rgba(0,0,0,.8); }
+
+/* Approval options (bar-ask.js; off by default). Plain grounds only, no
+   gradient; the minute line is one plain line that gets shorter (transform only). */
+/* 4. the engine's question before a risky step: pinned above the bar like the request card, an orange dot */
+.handoff.ask { cursor: default; }
+.handoff.ask::before { background: var(--need); }
+.handoff.ask .q { grid-column: 2; font: 600 13.5px/1.45 var(--font); color: #fff; word-break: keep-all; text-shadow: 0 1px 2px rgba(0,0,0,.55); }
+.handoff.ask .v { grid-column: 2; margin-top: 2px; font-size: 12.5px; color: rgba(255,255,255,.78); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.handoff.ask .timer { grid-column: 2; margin-top: 6px; height: 2px; border-radius: 1px; background: rgba(255,255,255,.16); overflow: hidden; }
+.handoff.ask .timer i { display: block; height: 100%; background: var(--need); transform-origin: left; }
+@keyframes ask-tick { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) { .handoff.ask .timer i { animation: none !important; } }
+.handoff.ask .w { grid-column: 2; margin-top: 6px; font-size: 11.5px; color: rgba(255,255,255,.6); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* "approve": the bar's worded button (same fill as the others); not pressable for its first 0.3 s */
+.bar .acts button.approve[aria-disabled="true"] { opacity: .4; cursor: default; }
+/* 3. closed pop-ups: an action line; "turn off on this site" only under the pointer */
+.row.act.pop { display: flex; align-items: baseline; gap: 10px; }
+.row.act .popoff { all: unset; flex: none; cursor: pointer; color: rgba(255,255,255,.86); text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
+.row.act .popoff:focus-visible { outline: 2px solid var(--wwt-focus); outline-offset: 2px; }
+.row.act .popoff:disabled { opacity: .5; cursor: default; }
+/* 5. another window waits for the person: one pinned line, "go there" is the bar row's worded button */
+.there { width: fit-content; min-width: 290px; max-width: 420px; align-self: center; box-sizing: border-box; padding: 8px 14px; border-radius: 12px;
+  background: var(--wwt-card); color: #fff; font: 500 12.5px/1.4 var(--font); display: flex; align-items: center; gap: 10px; white-space: nowrap;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.14) inset, 0 1px 3px rgba(0,0,0,.28); }
+.there::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: #fff; }
+/* both may shrink with an ellipsis (wider system fonts, Windows: "· what" ran out of the box); what the window
+   waits for gives way first, "another window needs you" last */
+.there .tt { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 2px rgba(0,0,0,.55); }
+.there .tw { color: rgba(255,255,255,.6); flex: 0 6 auto; min-width: 2.5em; overflow: hidden; text-overflow: ellipsis; }
+html.overlay .handoff.ask, html.overlay .there { background: rgba(16,18,22,.82); box-shadow: none; }

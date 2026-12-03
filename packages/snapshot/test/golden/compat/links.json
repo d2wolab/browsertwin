@@ -1,0 +1,583 @@
+{
+ "title": "1908x1030",
+ "url": "http://127.0.0.1:__PORT__/links.html",
+ "snaps": {
+  "full": {
+   "opts": {},
+   "content": "root\n  container\n    anchor [ref=1, url=http://127.0.0.1:__PORT__/]\n      text \"Home\"\n    text \"|\"\n    anchor [ref=2, url=http://127.0.0.1:__PORT__/about]\n      text \"About\"\n    text \"|\"\n    anchor [ref=3, url=https://example.com/x?y=1#z]\n      text \"External\"\n  paragraph\n    anchor [ref=4, url=http://127.0.0.1:__PORT__/links.html#section]\n      text \"Hash link\"\n    anchor [ref=5, url=mailto:a@example.com]\n      text \"Mail\"\n    anchor [ref=6, url=javascript:void(0)]\n      text \"JS link\"\n  paragraph\n    anchor [ref=7, url=http://127.0.0.1:__PORT__/img]\n      image\n      text \"Logo\"\n  paragraph\n    anchor \"Labelled link\" [ref=8, url=http://127.0.0.1:__PORT__/labelled]\n      text \"icon\"\n    anchor [ref=9, url=http://127.0.0.1:__PORT__/t]\n      text \"Titled\"\n  paragraph\n    anchor [ref=10]\n      text \"No href anchor\"\n    anchor [ref=11, url=http://127.0.0.1:__PORT__/dup]\n      text \"Dup\"\n    anchor [ref=12, url=http://127.0.0.1:__PORT__/dup]\n      text \"Dup\"\n  paragraph\n    anchor [ref=13, url=http://127.0.0.1:__PORT__/long]\n      text \"A rather long link text that goes on and on for a while to test wrapping\"\n  anchor [ref=14, url=http://127.0.0.1:__PORT__/block]\n    text \"Block link\"\n    text \"inner\"\n  heading\n    text \"Section\"\n",
+   "refs": [
+    {
+     "refId": 1,
+     "backendNodeId": 7,
+     "role": "anchor",
+     "name": ""
+    },
+    {
+     "refId": 2,
+     "backendNodeId": 10,
+     "role": "anchor",
+     "name": ""
+    },
+    {
+     "refId": 3,
+     "backendNodeId": 13,
+     "role": "anchor",
+     "name": ""
+    },
+    {
+     "refId": 4,
+     "backendNodeId": 16,
+     "role": "anchor",
+     "name": ""
+    },
+    {
+     "refId": 5,
+     "backendNodeId": 18,
+     "role": "anchor",
+     "name": ""
+    },
+    {
+     "refId": 6,
+     "backendNodeId": 20,
+     "role": "anchor",
+     "name": ""
+    },
+    {
+     "refId": 7,
+     "backendNodeId": 23,
+     "role": "anchor",
+     "name": ""
+    },
+    {
+     "refId": 8,
+     "backendNodeId": 30,
+     "role": "anchor",
+     "name": "Labelled link"
+    },
+    {
+     "refId": 9,
+     "backendNodeId": 32,
+     "role": "anchor",
+     "name": ""
+    },
+    {
+     "refId": 10,
+     "backendNodeId": 35,
+     "role": "anchor",
+     "name": ""
+    },
+    {
+     "refId": 11,
+     "backendNodeId": 37,
+     "role": "anchor",
+     "name": ""
+    },
+    {
+     "refId": 12,
+     "backendNodeId": 39,
+     "role": "anchor",
+     "name": ""
+    },
+    {
+     "refId": 13,
+     "backendNodeId": 42,
+     "role": "anchor",
+     "name": ""
+    },
+    {
+     "refId": 14,
+     "backendNodeId": 44,
+     "role": "anchor",
+     "name": ""
+    }
+   ]
+  },
+  "full2": {
+   "opts": {},
+   "content": "root\n  container\n    anchor [ref=1, url=http://127.0.0.1:__PORT__/]\n      text \"Home\"\n    text \"|\"\n    anchor [ref=2, url=http://127.0.0.1:__PORT__/about]\n      text \"About\"\n    text \"|\"\n    anchor [ref=3, url=https://example.com/x?y=1#z]\n      text \"External\"\n  paragraph\n    anchor [ref=4, url=http://127.0.0.1:__PORT__/links.html#section]\n      text \"Hash link\"\n    anchor [ref=5, url=mailto:a@example.com]\n      text \"Mail\"\n    anchor [ref=6, url=javascript:void(0)]\n      text \"JS link\"\n  paragraph\n    anchor [ref=7, url=http://127.0.0.1:__PORT__/img]\n      image\n      text \"Logo\"\n  paragraph\n    anchor \"Labelled link\" [ref=8, url=http://127.0.0.1:__PORT__/labelled]\n      text \"icon\"\n    anchor [ref=9, url=http://127.0.0.1:__PORT__/t]\n      text \"Titled\"\n  paragraph\n    anchor [ref=10]\n      text \"No href anchor\"\n    anchor [ref=11, url=http://127.0.0.1:__PORT__/dup]\n      text \"Dup\"\n    anchor [ref=12, url=http://127.0.0.1:__PORT__/dup]\n      text \"Dup\"\n  paragraph\n    anchor [ref=13, url=http://127.0.0.1:__PORT__/long]\n      text \"A rather long link text that goes on and on for a while to test wrapping\"\n  anchor [ref=14, url=http://127.0.0.1:__PORT__/block]\n    text \"Block link\"\n    text \"inner\"\n  heading\n    text \"Section\"\n",
+   "refs": [
+    {
+     "refId": 1,
+     "backendNodeId": 7,
+     "role": "anchor",
+     "name": ""
+    },
+    {
+     "refId": 2,
+     "backendNodeId": 10,
+     "role": "anchor",
+     "name": ""
+    },
+    {
+     "refId": 3,
+     "backendNodeId": 13,
+     "role": "anchor",
+     "name": ""
+    },
+    {
+     "refId": 4,
+     "backendNodeId": 16,
+     "role": "anchor",
+     "name": ""
+    },
+    {
+     "refId": 5,
+     "backendNodeId": 18,
+     "role": "anchor",
+     "name": ""
+    },
+    {
+     "refId": 6,
+     "backendNodeId": 20,
+     "role": "anchor",
+     "name": ""
+    },
+    {
+     "refId": 7,
+     "backendNodeId": 23,
+     "role": "anchor",
+     "name": ""
+    },
+    {
+     "refId": 8,
+     "backendNodeId": 30,
+     "role": "anchor",
+     "name": "Labelled link"
+    },
+    {
+     "refId": 9,
+     "backendNodeId": 32,
+     "role": "anchor",
+     "name": ""
+    },
+    {
+     "refId": 10,
+     "backendNodeId": 35,
+     "role": "anchor",
+     "name": ""
+    },
+    {
+     "refId": 11,
+     "backendNodeId": 37,
+     "role": "anchor",
+     "name": ""
+    },
+    {
+     "refId": 12,
+     "backendNodeId": 39,
+     "role": "anchor",
+     "name": ""
+    },
+    {
+     "refId": 13,
+     "backendNodeId": 42,
+     "role": "anchor",
+     "name": ""
+    },
+    {
+     "refId": 14,
+     "backendNodeId": 44,
+     "role": "anchor",
+     "name": ""
+    }
+   ]
+  },
+  "viewport": {
+   "opts": {
+    "scope": "only_within_viewport"
+   },
+   "content": "root\n  container\n    anchor [ref=1, url=http://127.0.0.1:__PORT__/]\n      text \"Home\"\n    text \"|\"\n    anchor [ref=2, url=http://127.0.0.1:__PORT__/about]\n      text \"About\"\n    text \"|\"\n    anchor [ref=3, url=https://example.com/x?y=1#z]\n      text \"External\"\n  paragraph\n    anchor [ref=4, url=http://127.0.0.1:__PORT__/links.html#section]\n      text \"Hash link\"\n    anchor [ref=5, url=mailto:a@example.com]\n      text \"Mail\"\n    anchor [ref=6, url=javascript:void(0)]\n      text \"JS link\"\n  paragraph\n    anchor [ref=7, url=http://127.0.0.1:__PORT__/img]\n      image\n      text \"Logo\"\n  paragraph\n    anchor \"Labelled link\" [ref=8, url=http://127.0.0.1:__PORT__/labelled]\n      text \"icon\"\n    anchor [ref=9, url=http://127.0.0.1:__PORT__/t]\n      text \"Titled\"\n  paragraph\n    anchor [ref=10]\n      text \"No href anchor\"\n    anchor [ref=11, url=http://127.0.0.1:__PORT__/dup]\n      text \"Dup\"\n    anchor [ref=12, url=http://127.0.0.1:__PORT__/dup]\n      text \"Dup\"\n  paragraph\n    anchor [ref=13, url=http://127.0.0.1:__PORT__/long]\n      text \"A rather long link text that goes on and on for a while to test wrapping\"\n  anchor [ref=14, url=http://127.0.0.1:__PORT__/block]\n    text \"Block link\"\n    text \"inner\"\n  heading\n    text \"Section\"\n",
+   "refs": [
+    {
+     "refId": 1,
+     "backendNodeId": 7,
+     "role": "anchor",
+     "name": ""
+    },
+    {
+     "refId": 2,
+     "backendNodeId": 10,
+     "role": "anchor",
+     "name": ""
+    },
+    {
+     "refId": 3,
+     "backendNodeId": 13,
+     "role": "anchor",
+     "name": ""
+    },
+    {
+     "refId": 4,
+     "backendNodeId": 16,
+     "role": "anchor",
+     "name": ""
+    },
+    {
+     "refId": 5,
+     "backendNodeId": 18,
+     "role": "anchor",
+     "name": ""
+    },
+    {
+     "refId": 6,
+     "backendNodeId": 20,
+     "role": "anchor",
+     "name": ""
+    },
+    {
+     "refId": 7,
+     "backendNodeId": 23,
+     "role": "anchor",
+     "name": ""
+    },
+    {
+     "refId": 8,
+     "backendNodeId": 30,
+     "role": "anchor",
+     "name": "Labelled link"
+    },
+    {
+     "refId": 9,
+     "backendNodeId": 32,
+     "role": "anchor",
+     "name": ""
+    },
+    {
+     "refId": 10,
+     "backendNodeId": 35,
+     "role": "anchor",
+     "name": ""
+    },
+    {
+     "refId": 11,
+     "backendNodeId": 37,
+     "role": "anchor",
+     "name": ""
+    },
+    {
+     "refId": 12,
+     "backendNodeId": 39,
+     "role": "anchor",
+     "name": ""
+    },
+    {
+     "refId": 13,
+     "backendNodeId": 42,
+     "role": "anchor",
+     "name": ""
+    },
+    {
+     "refId": 14,
+     "backendNodeId": 44,
+     "role": "anchor",
+     "name": ""
+    }
+   ]
+  },
+  "interactive": {
+   "opts": {
+    "interactiveOnly": true
+   },
+   "content": "root\n  anchor [ref=1, url=http://127.0.0.1:__PORT__/]\n  anchor [ref=2, url=http://127.0.0.1:__PORT__/about]\n  anchor [ref=3, url=https://example.com/x?y=1#z]\n  anchor [ref=4, url=http://127.0.0.1:__PORT__/links.html#section]\n  anchor [ref=5, url=mailto:a@example.com]\n  anchor [ref=6, url=javascript:void(0)]\n  anchor [ref=7, url=http://127.0.0.1:__PORT__/img]\n  anchor \"Labelled link\" [ref=8, url=http://127.0.0.1:__PORT__/labelled]\n  anchor [ref=9, url=http://127.0.0.1:__PORT__/t]\n  anchor [ref=10]\n  anchor [ref=11, url=http://127.0.0.1:__PORT__/dup]\n  anchor [ref=12, url=http://127.0.0.1:__PORT__/dup]\n  anchor [ref=13, url=http://127.0.0.1:__PORT__/long]\n  anchor [ref=14, url=http://127.0.0.1:__PORT__/block]\n",
+   "refs": [
+    {
+     "refId": 1,
+     "backendNodeId": 7,
+     "role": "anchor",
+     "name": ""
+    },
+    {
+     "refId": 2,
+     "backendNodeId": 10,
+     "role": "anchor",
+     "name": ""
+    },
+    {
+     "refId": 3,
+     "backendNodeId": 13,
+     "role": "anchor",
+     "name": ""
+    },
+    {
+     "refId": 4,
+     "backendNodeId": 16,
+     "role": "anchor",
+     "name": ""
+    },
+    {
+     "refId": 5,
+     "backendNodeId": 18,
+     "role": "anchor",
+     "name": ""
+    },
+    {
+     "refId": 6,
+     "backendNodeId": 20,
+     "role": "anchor",
+     "name": ""
+    },
+    {
+     "refId": 7,
+     "backendNodeId": 23,
+     "role": "anchor",
+     "name": ""
+    },
+    {
+     "refId": 8,
+     "backendNodeId": 30,
+     "role": "anchor",
+     "name": "Labelled link"
+    },
+    {
+     "refId": 9,
+     "backendNodeId": 32,
+     "role": "anchor",
+     "name": ""
+    },
+    {
+     "refId": 10,
+     "backendNodeId": 35,
+     "role": "anchor",
+     "name": ""
+    },
+    {
+     "refId": 11,
+     "backendNodeId": 37,
+     "role": "anchor",
+     "name": ""
+    },
+    {
+     "refId": 12,
+     "backendNodeId": 39,
+     "role": "anchor",
+     "name": ""
+    },
+    {
+     "refId": 13,
+     "backendNodeId": 42,
+     "role": "anchor",
+     "name": ""
+    },
+    {
+     "refId": 14,
+     "backendNodeId": 44,
+     "role": "anchor",
+     "name": ""
+    }
+   ]
+  },
+  "loc": {
+   "opts": {
+    "includeStableLocator": true
+   },
+   "content": "root\n  container\n    anchor [ref=1, loc=href:/, url=http://127.0.0.1:__PORT__/]\n      text \"Home\"\n    text \"|\"\n    anchor [ref=2, loc=href:/about, url=http://127.0.0.1:__PORT__/about]\n      text \"About\"\n    text \"|\"\n    anchor [ref=3, loc=href:https://example.com/x?y=1#z, url=https://example.com/x?y=1#z]\n      text \"External\"\n  paragraph\n    anchor [ref=4, loc=href:/links.html#section, url=http://127.0.0.1:__PORT__/links.html#section]\n      text \"Hash link\"\n    anchor [ref=5, loc=href:mailto:a@example.com, url=mailto:a@example.com]\n      text \"Mail\"\n    anchor [ref=6, loc=href:javascript:void(0), url=javascript:void(0)]\n      text \"JS link\"\n  paragraph\n    anchor [ref=7, loc=href:/img, url=http://127.0.0.1:__PORT__/img]\n      image\n      text \"Logo\"\n  paragraph\n    anchor \"Labelled link\" [ref=8, loc=css:a[aria-label=\"Labelled link\"], url=http://127.0.0.1:__PORT__/labelled]\n      text \"icon\"\n    anchor [ref=9, loc=href:/t, url=http://127.0.0.1:__PORT__/t]\n      text \"Titled\"\n  paragraph\n    anchor [ref=10, loc=unstable]\n      text \"No href anchor\"\n    anchor [ref=11, loc=unstable, url=http://127.0.0.1:__PORT__/dup]\n      text \"Dup\"\n    anchor [ref=12, loc=unstable, url=http://127.0.0.1:__PORT__/dup]\n      text \"Dup\"\n  paragraph\n    anchor [ref=13, loc=href:/long, url=http://127.0.0.1:__PORT__/long]\n      text \"A rather long link text that goes on and on for a while to test wrapping\"\n  anchor [ref=14, loc=href:/block, url=http://127.0.0.1:__PORT__/block]\n    text \"Block link\"\n    text \"inner\"\n  heading\n    text \"Section\"\n",
+   "refs": [
+    {
+     "refId": 1,
+     "backendNodeId": 7,
+     "role": "anchor",
+     "name": "",
+     "loc": "href:/"
+    },
+    {
+     "refId": 2,
+     "backendNodeId": 10,
+     "role": "anchor",
+     "name": "",
+     "loc": "href:/about"
+    },
+    {
+     "refId": 3,
+     "backendNodeId": 13,
+     "role": "anchor",
+     "name": "",
+     "loc": "href:https://example.com/x?y=1#z"
+    },
+    {
+     "refId": 4,
+     "backendNodeId": 16,
+     "role": "anchor",
+     "name": "",
+     "loc": "href:/links.html#section"
+    },
+    {
+     "refId": 5,
+     "backendNodeId": 18,
+     "role": "anchor",
+     "name": "",
+     "loc": "href:mailto:a@example.com"
+    },
+    {
+     "refId": 6,
+     "backendNodeId": 20,
+     "role": "anchor",
+     "name": "",
+     "loc": "href:javascript:void(0)"
+    },
+    {
+     "refId": 7,
+     "backendNodeId": 23,
+     "role": "anchor",
+     "name": "",
+     "loc": "href:/img"
+    },
+    {
+     "refId": 8,
+     "backendNodeId": 30,
+     "role": "anchor",
+     "name": "Labelled link",
+     "loc": "css:a[aria-label=\"Labelled link\"]"
+    },
+    {
+     "refId": 9,
+     "backendNodeId": 32,
+     "role": "anchor",
+     "name": "",
+     "loc": "href:/t"
+    },
+    {
+     "refId": 10,
+     "backendNodeId": 35,
+     "role": "anchor",
+     "name": "",
+     "loc": "unstable"
+    },
+    {
+     "refId": 11,
+     "backendNodeId": 37,
+     "role": "anchor",
+     "name": "",
+     "loc": "unstable"
+    },
+    {
+     "refId": 12,
+     "backendNodeId": 39,
+     "role": "anchor",
+     "name": "",
+     "loc": "unstable"
+    },
+    {
+     "refId": 13,
+     "backendNodeId": 42,
+     "role": "anchor",
+     "name": "",
+     "loc": "href:/long"
+    },
+    {
+     "refId": 14,
+     "backendNodeId": 44,
+     "role": "anchor",
+     "name": "",
+     "loc": "href:/block"
+    }
+   ]
+  },
+  "maxlen200": {
+   "opts": {
+    "maxResultLength": 200
+   },
+   "content": "root\n  container\n    anchor [ref=1, url=http://127.0.0.1:__PORT__/]\n      text \"Home\"\n    text \"|\"\n    anchor [ref=2, url=http://127.0.0.1:__PORT__/about]\n      text \"About\"\n    text \"|\"\n    anchor [ref=3, url=https://example.com/x?y=1#z]\n      text \"External\"\n  paragraph\n    anchor [ref=4, url=http://127.0.0.1:__PORT__/links.html#section]\n      text \"Hash link\"\n    anchor [ref=5, url=mailto:a@example.com]\n      text \"Mail\"\n    anchor [ref=6, url=javascript:void(0)]\n      text \"JS link\"\n  paragraph\n    anchor [ref=7, url=http://127.0.0.1:__PORT__/img]\n      image\n      text \"Logo\"\n  paragraph\n    anchor \"Labelled link\" [ref=8, url=http://127.0.0.1:__PORT__/labelled]\n      text \"icon\"\n    anchor [ref=9, url=http://127.0.0.1:__PORT__/t]\n      text \"Titled\"\n  paragraph\n    anchor [ref=10]\n      text \"No href anchor\"\n    anchor [ref=11, url=http://127.0.0.1:__PORT__/dup]\n      text \"Dup\"\n    anchor [ref=12, url=http://127.0.0.1:__PORT__/dup]\n      text \"Dup\"\n  paragraph\n    anchor [ref=13, url=http://127.0.0.1:__PORT__/long]\n      text \"A rather long link text that goes on and on for a while to test wrapping\"\n  anchor [ref=14, url=http://127.0.0.1:__PORT__/block]\n    text \"Block link\"\n    text \"inner\"\n  heading\n    text \"Section\"\n",
+   "refs": [
+    {
+     "refId": 1,
+     "backendNodeId": 7,
+     "role": "anchor",
+     "name": ""
+    },
+    {
+     "refId": 2,
+     "backendNodeId": 10,
+     "role": "anchor",
+     "name": ""
+    },
+    {
+     "refId": 3,
+     "backendNodeId": 13,
+     "role": "anchor",
+     "name": ""
+    },
+    {
+     "refId": 4,
+     "backendNodeId": 16,
+     "role": "anchor",
+     "name": ""
+    },
+    {
+     "refId": 5,
+     "backendNodeId": 18,
+     "role": "anchor",
+     "name": ""
+    },
+    {
+     "refId": 6,
+     "backendNodeId": 20,
+     "role": "anchor",
+     "name": ""
+    },
+    {
+     "refId": 7,
+     "backendNodeId": 23,
+     "role": "anchor",
+     "name": ""
+    },
+    {
+     "refId": 8,
+     "backendNodeId": 30,
+     "role": "anchor",
+     "name": "Labelled link"
+    },
+    {
+     "refId": 9,
+     "backendNodeId": 32,
+     "role": "anchor",
+     "name": ""
+    },
+    {
+     "refId": 10,
+     "backendNodeId": 35,
+     "role": "anchor",
+     "name": ""
+    },
+    {
+     "refId": 11,
+     "backendNodeId": 37,
+     "role": "anchor",
+     "name": ""
+    },
+    {
+     "refId": 12,
+     "backendNodeId": 39,
+     "role": "anchor",
+     "name": ""
+    },
+    {
+     "refId": 13,
+     "backendNodeId": 42,
+     "role": "anchor",
+     "name": ""
+    },
+    {
+     "refId": 14,
+     "backendNodeId": 44,
+     "role": "anchor",
+     "name": ""
+    }
+   ]
+  },
+  "subtree_1": {
+   "opts": {
+    "scope": "subtree",
+    "root": 7
+   },
+   "content": "anchor [ref=1, url=http://127.0.0.1:__PORT__/]\n  text \"Home\"\n",
+   "refs": [
+    {
+     "refId": 1,
+     "backendNodeId": 7,
+     "role": "anchor",
+     "name": ""
+    }
+   ]
+  }
+ }
+}

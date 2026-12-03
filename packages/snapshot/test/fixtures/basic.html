@@ -1,0 +1,26 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Fixture</title><script>addEventListener("load",()=>{document.title=innerWidth+"x"+innerHeight})</script></head>
+<body>
+<h1>Fixture Heading</h1>
+<p>Paragraph text with <a href="/next">a link</a>.</p>
+<button id="save">Save</button>
+<form>
+  <label>Query <input name="q" placeholder="Search here"></label>
+  <input type="checkbox" id="cb">
+  <select><option>One</option><option>Two</option></select>
+  <textarea aria-label="Notes"></textarea>
+</form>
+<ul><li>Item A</li></ul>
+<table><tr><td>c1</td><td></td></tr></table>
+<div><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="pixel" width="1" height="1"><span>pixel</span></div>
+<svg width="10" height="10"><rect width="10" height="10"/></svg>
+<canvas width="10" height="10"></canvas>
+<div role="dialog" aria-label="Fake dialog"><button aria-label="Close dialog">x</button></div>
+<div id="host"></div>
+<script>document.getElementById('host').attachShadow({mode:'open'}).innerHTML='<button>Shadow button</button>';</script>
+<iframe id="same" src="/frame.html" width="300" height="120"></iframe>
+<iframe id="cross" src="http://localhost:__PORT__/frame.html" width="300" height="120"></iframe>
+<div style="height:1500px"></div>
+<p>tall</p>
+<button id="below">Below</button>
+</body></html>

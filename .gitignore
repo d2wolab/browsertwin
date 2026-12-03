@@ -1,0 +1,14 @@
+# dependencies and build output
+node_modules/
+dist/
+*.tsbuildinfo
+coverage/
+target/
+
+# release build output: bundles, downloaded Node, SEA blobs
+.wwt-build/
+
+# local scratch
+.wwt-tmp/
+*.log
+.DS_Store

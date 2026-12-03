@@ -1,0 +1,14 @@
+# Normalize every text file to LF in the repository and in working trees, on
+# Windows and macOS alike. Build and test scripts must not depend on CRLF.
+* text=auto eol=lf
+
+# Binary assets
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.webp binary
+*.woff binary
+*.woff2 binary
+*.pb binary

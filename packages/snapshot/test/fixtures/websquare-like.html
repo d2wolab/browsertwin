@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>WebSquare-like</title>
+<style>
+  .w2checkbox { display: inline-block; cursor: pointer; padding: 2px 6px; }
+  .w2checkbox .box { display: inline-block; width: 12px; height: 12px; border: 1px solid #555; margin-right: 4px; }
+  .w2checkbox.on .box { background: #36c; }
+  .w2btn { display: inline-block; padding: 4px 10px; background: #eee; border: 1px solid #999; }
+  .w2btn:hover { background: #ddd; }
+  .card { cursor: pointer; border: 1px solid #ccc; padding: 8px; margin: 8px 0; width: 320px; }
+  #alertLayer { position: fixed; top: 80px; left: 120px; padding: 16px; background: #fff; border: 2px solid #333; }
+  #alertLayer[hidden] { display: none; }
+</style></head>
+<body>
+<!-- Local test fixture: div/span widgets with click handlers and no ARIA role, as on WebSquare pages. -->
+<h1>입찰공고 검색</h1>
+<div id="grp_bizType">
+  <div class="w2checkbox" id="chk_service"><span class="box"></span><span>일반용역</span></div>
+  <div class="w2checkbox" id="chk_goods"><span class="box"></span><span>물품</span></div>
+  <div class="w2checkbox" id="chk_const"><span class="box"></span><span>공사</span></div>
+</div>
+<label for="kw">공고명</label> <input id="kw" name="kw">
+<span class="w2btn" id="btn_search">검색</span>
+<span class="w2btn" id="btn_reset" onclick="document.getElementById('kw').value=''">초기화</span>
+<!-- A whole card is clickable and holds its own button: both are controls, the card's text is not. -->
+<div class="card" id="card1"><b>공고 2026-001</b> <span>청사 청소 용역</span> <span class="w2btn" id="btn_card_fav">관심</span></div>
+<div id="alertLayer" hidden>
+  <div id="alertMsg">검색 조건을 하나 이상 선택하세요.</div>
+  <span class="w2btn" id="btn_alert_ok">확인</span>
+</div>
+<p id="log"></p>
+<script>
+  for (const el of document.querySelectorAll(".w2checkbox")) el.addEventListener("click", () => el.classList.toggle("on"));
+  document.getElementById("btn_search").addEventListener("click", () => {
+    const on = [...document.querySelectorAll(".w2checkbox.on")].map((x) => x.textContent.trim());
+    if (!on.length) document.getElementById("alertLayer").hidden = false;
+    else document.getElementById("log").textContent = "검색: " + on.join(",");
+  });
+  document.getElementById("card1").addEventListener("click", () => (document.getElementById("log").textContent = "card1"));
+  document.getElementById("btn_card_fav").addEventListener("click", (e) => { e.stopPropagation(); document.getElementById("log").textContent = "fav"; });
+  document.getElementById("btn_alert_ok").addEventListener("click", () => (document.getElementById("alertLayer").hidden = true));
+</script>
+</body></html>

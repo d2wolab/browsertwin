@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body>
+<div id="f"></div>
+<script>
+const f = document.getElementById("f");
+const tag = location.hostname === "localhost" ? "x" : "s";
+for (let i = 0; i < 40; i++) f.insertAdjacentHTML("beforeend", '<button id="' + tag + i + '">F' + i + "</button>");
+</script>
+</body></html>

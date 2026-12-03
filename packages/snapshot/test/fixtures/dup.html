@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><title>dup</title></head><body>
+<div id="m"></div>
+<iframe src="http://localhost:__PORT__/dup-frame.html" width="400" height="300"></iframe>
+<iframe src="/dup-frame.html" width="400" height="300"></iframe>
+<script>
+// Many early elements so backendNodeIds of the main frame and the OOPIF overlap.
+const m = document.getElementById("m");
+for (let i = 0; i < 40; i++) m.insertAdjacentHTML("beforeend", '<button id="m' + i + '">M' + i + "</button>");
+</script>
+</body></html>

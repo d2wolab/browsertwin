@@ -1,0 +1,28 @@
+{
+  "name": "@wwt/worker",
+  "version": "0.1.0-beta.8",
+  "private": true,
+  "description": "Script process entry, SdkProxy, Page compatibility layer",
+  "type": "module",
+  "license": "AGPL-3.0-only",
+  "engines": {
+    "node": ">=24"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./entry": {
+      "default": "./dist/entry.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --test \"test/*.test.mjs\""
+  },
+  "dependencies": {
+    "@wwt/protocol": "0.1.0-beta.8"
+  }
+}

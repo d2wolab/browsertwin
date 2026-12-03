@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "note": "Public keys that sign SHA256SUMS of a release (SHA256SUMS.sig: RSA PKCS#1 v1.5 over SHA-256, raw bytes), and the Apple Team ID of the macOS builds. ONLY public data. Copied into the CLI (scripts/sync-version.mjs) and into install.sh / install.ps1 when a release is packaged (scripts/release/package.mjs). The private key is kept offline by the release maintainers and never committed.",
+  "keys": [
+    {
+      "pem": "-----BEGIN PUBLIC KEY-----\nMIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAp9fWo9JB50gjd6D/NmN7\nN/Q/uAQCKJIfBmYxsVOwMWLFmiGBH+en4pRYEpShHr9nctyjc6SrQ0w7kCRxZkE6\nKeDgS7SpdJtyKIy93Eh1EExcHttX2Mwsr0xly/2wOhOoNl2iXqwb4Iw6ZCNHnTBQ\n7OwylW6oaRHyKBruUoEFzHJiUkqX6dBOjCcyli9/T11DkWD179D7tTk76CgnaJrM\nwXfb3hAHCKjpbrpsKgNcoWrxA80HthCKesh0OrYDdlwdpDa4eLGyCW5mZXcAkvaX\ngLmaPCV5AhsJ+H1xov40d4Ue5VOVlDxckf6NPZn5X9mShQizL8olg3WxGB8ex+YS\nirlSAvlOU3S369/j+5JhbUsZ6GrjAykLpMJrP092tXlDHAU6T8X8hx8qkDQQCjIQ\nFR6fnktQdqlJe4qqWOK2riGfAO/JgnRBb+0xype7EVocNx7PFwSMuXioC1oG/Pvk\nLKoIsyWSU8r1kz+u9w4m6PsXT8vL7Jr2pM5QUQfSNLTXAgMBAAE=\n-----END PUBLIC KEY-----",
+      "added": "2026-11-23"
+    }
+  ],
+  "macTeamId": "5E7ZV4VT98"
+}

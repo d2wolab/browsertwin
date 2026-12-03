@@ -1,0 +1,4 @@
+interface:
+  display_name: "BrowserTwin (btwin)"
+  short_description: "Automate logged-in web tasks"
+  default_prompt: "Use $btwin to complete a browser automation task."

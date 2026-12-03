@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"><title>forms</title><script>addEventListener("load",()=>{document.title=innerWidth+"x"+innerHeight})</script></head><body>
+<form name="signup" action="/submit">
+  <h2>Sign up</h2>
+  <label for="em">Email</label> <input id="em" type="email" name="email" required>
+  <label>Password <input type="password" name="pw" value="secret"></label>
+  <input type="number" name="age" value="3">
+  <input type="date" name="d">
+  <input type="range" name="vol">
+  <input type="search" name="s" placeholder="Find">
+  <input type="tel" name="tel"> <input type="url" name="site">
+  <input type="radio" name="r" value="a" checked> A
+  <input type="radio" name="r" value="b"> B
+  <input type="checkbox" name="agree" checked> Agree
+  <input type="file" name="up">
+  <input type="hidden" name="h" value="x">
+  <input type="button" value="Plain">
+  <input type="submit" value="Send">
+  <input type="reset">
+  <button type="button" disabled>Disabled</button>
+  <input name="ro" readonly value="read only">
+  <select name="multi" multiple><option selected>M1</option><option>M2</option></select>
+  <select name="grp"><optgroup label="G"><option>G1</option></optgroup></select>
+  <textarea name="bio">Hello
+world</textarea>
+  <div contenteditable="true">Editable area</div>
+  <fieldset><legend>Choice</legend><input type="checkbox" aria-label="Opt in"></fieldset>
+</form>
+<form><input name="q2" aria-label="Second search"><button>Go</button></form>
+</body></html>

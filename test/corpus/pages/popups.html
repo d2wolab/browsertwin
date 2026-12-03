@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<title>Overlapping popups</title>
+<style>
+  body { margin: 0; font: 14px sans-serif; }
+  header { position: sticky; top: 0; background: #eee; height: 40px; z-index: 50; }
+  main { padding: 20px; height: 1500px; }
+  .dim { position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 900; }
+  .pop { position: fixed; background: #fff; border: 1px solid #999; padding: 12px; }
+  #evt { left: 10%; top: 12%; width: 50%; height: 50%; z-index: 1000; }
+  #notice { left: 30%; top: 30%; width: 40%; height: 30%; z-index: 2000; }
+  #login { left: 60%; top: 55%; width: 35%; height: 35%; z-index: 3000; }
+  #cookie { left: 0; right: 0; bottom: 0; height: 60px; z-index: 9999; }
+</style>
+<header><nav><a href="/">홈</a> <a href="/a">소개</a></nav></header>
+<main><label>이름 <input id="name"></label><button id="save">저장</button></main>
+<div class="dim"></div>
+<div id="evt" class="pop layer_popup"><h3>이벤트 안내</h3><p>11월 행사</p><label><input type="checkbox"> 오늘 하루 보지 않기</label> <button class="btn_close">닫기</button></div>
+<div id="notice" class="pop" role="dialog" aria-label="공지사항"><p>시스템 점검 안내</p><button>확인</button></div>
+<div id="login" class="pop"><strong>로그인</strong><input placeholder="아이디"><input type="password"><button>로그인</button></div>
+<div id="cookie" class="pop">이 사이트는 쿠키를 사용합니다. <button>모두 동의</button> <button>거부</button></div>
+</html>

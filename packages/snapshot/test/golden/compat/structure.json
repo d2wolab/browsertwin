@@ -1,0 +1,176 @@
+{
+ "title": "1908x1030",
+ "url": "http://127.0.0.1:__PORT__/structure.html",
+ "snaps": {
+  "full": {
+   "opts": {},
+   "content": "root\n  heading\n    text \"Top\"\n  heading\n    text \"Second\"\n  heading\n    text \"Third\"\n  heading\n    text \"Fourth\"\n  heading\n    text \"Fifth\"\n  heading\n    text \"Sixth\"\n  ordered_list\n    list_item\n      text \"One\"\n    list_item\n      text \"Two\"\n      unordered_list\n        list_item\n          text \"Nested a\"\n        list_item\n          text \"Nested b\"\n  unordered_list\n    list_item\n      text \"Term\"\n    list_item\n      text \"Definition\"\n  table\n    text \"Scores\"\n    table_row\n      table_cell\n        text \"Name\"\n      table_cell\n        text \"Score\"\n    table_row\n      table_cell\n        text \"Kim\"\n      table_cell\n        text \"10\"\n    table_row\n      table_cell\n        text \"Lee\"\n      table_cell\n        anchor [ref=1, url=http://127.0.0.1:__PORT__/lee]\n          text \"20\"\n  container\n    text \"Quoted\"\n    text \"text\"\n    text \"and\"\n    text \"bold\"\n    text \".\"\n  text \"pre formatted line\"\n  paragraph\n    text \"Line one\"\n    text \"Line two\"\n  container\n  container\n    container\n      heading\n        text \"Article\"\n      paragraph\n        text \"Body of\"\n        text \"code\"\n        text \".\"\n  container\n    container [ref=2]\n      text \"More\"\n    container\n      paragraph\n        text \"Hidden detail\"\n  container\n    container [ref=3]\n      text \"Open\"\n    paragraph\n      text \"Shown detail\"\n",
+   "refs": [
+    {
+     "refId": 1,
+     "backendNodeId": 49,
+     "role": "anchor",
+     "name": ""
+    },
+    {
+     "refId": 2,
+     "backendNodeId": 75,
+     "role": "container",
+     "name": ""
+    },
+    {
+     "refId": 3,
+     "backendNodeId": 81,
+     "role": "container",
+     "name": ""
+    }
+   ]
+  },
+  "full2": {
+   "opts": {},
+   "content": "root\n  heading\n    text \"Top\"\n  heading\n    text \"Second\"\n  heading\n    text \"Third\"\n  heading\n    text \"Fourth\"\n  heading\n    text \"Fifth\"\n  heading\n    text \"Sixth\"\n  ordered_list\n    list_item\n      text \"One\"\n    list_item\n      text \"Two\"\n      unordered_list\n        list_item\n          text \"Nested a\"\n        list_item\n          text \"Nested b\"\n  unordered_list\n    list_item\n      text \"Term\"\n    list_item\n      text \"Definition\"\n  table\n    text \"Scores\"\n    table_row\n      table_cell\n        text \"Name\"\n      table_cell\n        text \"Score\"\n    table_row\n      table_cell\n        text \"Kim\"\n      table_cell\n        text \"10\"\n    table_row\n      table_cell\n        text \"Lee\"\n      table_cell\n        anchor [ref=1, url=http://127.0.0.1:__PORT__/lee]\n          text \"20\"\n  container\n    text \"Quoted\"\n    text \"text\"\n    text \"and\"\n    text \"bold\"\n    text \".\"\n  text \"pre formatted line\"\n  paragraph\n    text \"Line one\"\n    text \"Line two\"\n  container\n  container\n    container\n      heading\n        text \"Article\"\n      paragraph\n        text \"Body of\"\n        text \"code\"\n        text \".\"\n  container\n    container [ref=2]\n      text \"More\"\n    container\n      paragraph\n        text \"Hidden detail\"\n  container\n    container [ref=3]\n      text \"Open\"\n    paragraph\n      text \"Shown detail\"\n",
+   "refs": [
+    {
+     "refId": 1,
+     "backendNodeId": 49,
+     "role": "anchor",
+     "name": ""
+    },
+    {
+     "refId": 2,
+     "backendNodeId": 75,
+     "role": "container",
+     "name": ""
+    },
+    {
+     "refId": 3,
+     "backendNodeId": 81,
+     "role": "container",
+     "name": ""
+    }
+   ]
+  },
+  "viewport": {
+   "opts": {
+    "scope": "only_within_viewport"
+   },
+   "content": "root\n  heading\n    text \"Top\"\n  heading\n    text \"Second\"\n  heading\n    text \"Third\"\n  heading\n    text \"Fourth\"\n  heading\n    text \"Fifth\"\n  heading\n    text \"Sixth\"\n  ordered_list\n    list_item\n      text \"One\"\n    list_item\n      text \"Two\"\n      unordered_list\n        list_item\n          text \"Nested a\"\n        list_item\n          text \"Nested b\"\n  unordered_list\n    list_item\n      text \"Term\"\n    list_item\n      text \"Definition\"\n  table\n    text \"Scores\"\n    table_row\n      table_cell\n        text \"Name\"\n      table_cell\n        text \"Score\"\n    table_row\n      table_cell\n        text \"Kim\"\n      table_cell\n        text \"10\"\n    table_row\n      table_cell\n        text \"Lee\"\n      table_cell\n        anchor [ref=1, url=http://127.0.0.1:__PORT__/lee]\n          text \"20\"\n  container\n    text \"Quoted\"\n    text \"text\"\n    text \"and\"\n    text \"bold\"\n    text \".\"\n  text \"pre formatted line\"\n  paragraph\n    text \"Line one\"\n    text \"Line two\"\n  container\n  container\n    container\n      heading\n        text \"Article\"\n      paragraph\n        text \"Body of\"\n        text \"code\"\n        text \".\"\n  container\n    container [ref=2]\n      text \"More\"\n  container\n    container [ref=3]\n      text \"Open\"\n    paragraph\n      text \"Shown detail\"\n",
+   "refs": [
+    {
+     "refId": 1,
+     "backendNodeId": 49,
+     "role": "anchor",
+     "name": ""
+    },
+    {
+     "refId": 2,
+     "backendNodeId": 75,
+     "role": "container",
+     "name": ""
+    },
+    {
+     "refId": 3,
+     "backendNodeId": 81,
+     "role": "container",
+     "name": ""
+    }
+   ]
+  },
+  "interactive": {
+   "opts": {
+    "interactiveOnly": true
+   },
+   "content": "root\n  anchor [ref=1, url=http://127.0.0.1:__PORT__/lee]\n  container [ref=2]\n  container [ref=3]\n",
+   "refs": [
+    {
+     "refId": 1,
+     "backendNodeId": 49,
+     "role": "anchor",
+     "name": ""
+    },
+    {
+     "refId": 2,
+     "backendNodeId": 75,
+     "role": "container",
+     "name": ""
+    },
+    {
+     "refId": 3,
+     "backendNodeId": 81,
+     "role": "container",
+     "name": ""
+    }
+   ]
+  },
+  "loc": {
+   "opts": {
+    "includeStableLocator": true
+   },
+   "content": "root\n  heading\n    text \"Top\"\n  heading\n    text \"Second\"\n  heading\n    text \"Third\"\n  heading\n    text \"Fourth\"\n  heading\n    text \"Fifth\"\n  heading\n    text \"Sixth\"\n  ordered_list\n    list_item\n      text \"One\"\n    list_item\n      text \"Two\"\n      unordered_list\n        list_item\n          text \"Nested a\"\n        list_item\n          text \"Nested b\"\n  unordered_list\n    list_item\n      text \"Term\"\n    list_item\n      text \"Definition\"\n  table\n    text \"Scores\"\n    table_row\n      table_cell\n        text \"Name\"\n      table_cell\n        text \"Score\"\n    table_row\n      table_cell\n        text \"Kim\"\n      table_cell\n        text \"10\"\n    table_row\n      table_cell\n        text \"Lee\"\n      table_cell\n        anchor [ref=1, loc=href:/lee, url=http://127.0.0.1:__PORT__/lee]\n          text \"20\"\n  container\n    text \"Quoted\"\n    text \"text\"\n    text \"and\"\n    text \"bold\"\n    text \".\"\n  text \"pre formatted line\"\n  paragraph\n    text \"Line one\"\n    text \"Line two\"\n  container\n  container\n    container\n      heading\n        text \"Article\"\n      paragraph\n        text \"Body of\"\n        text \"code\"\n        text \".\"\n  container\n    container [ref=2, loc=unstable]\n      text \"More\"\n    container\n      paragraph\n        text \"Hidden detail\"\n  container\n    container [ref=3, loc=unstable]\n      text \"Open\"\n    paragraph\n      text \"Shown detail\"\n",
+   "refs": [
+    {
+     "refId": 1,
+     "backendNodeId": 49,
+     "role": "anchor",
+     "name": "",
+     "loc": "href:/lee"
+    },
+    {
+     "refId": 2,
+     "backendNodeId": 75,
+     "role": "container",
+     "name": "",
+     "loc": "unstable"
+    },
+    {
+     "refId": 3,
+     "backendNodeId": 81,
+     "role": "container",
+     "name": "",
+     "loc": "unstable"
+    }
+   ]
+  },
+  "maxlen200": {
+   "opts": {
+    "maxResultLength": 200
+   },
+   "content": "root\n  heading\n    text \"Top\"\n  heading\n    text \"Second\"\n  heading\n    text \"Third\"\n  heading\n    text \"Fourth\"\n  heading\n    text \"Fifth\"\n  heading\n    text \"Sixth\"\n  ordered_list\n    list_item\n      text \"One\"\n    list_item\n      text \"Two\"\n      unordered_list\n        list_item\n          text \"Nested a\"\n        list_item\n          text \"Nested b\"\n  unordered_list\n    list_item\n      text \"Term\"\n    list_item\n      text \"Definition\"\n  table\n    text \"Scores\"\n    table_row\n      table_cell\n        text \"Name\"\n      table_cell\n        text \"Score\"\n    table_row\n      table_cell\n        text \"Kim\"\n      table_cell\n        text \"10\"\n    table_row\n      table_cell\n        text \"Lee\"\n      table_cell\n        anchor [ref=1, url=http://127.0.0.1:__PORT__/lee]\n          text \"20\"\n  container\n    text \"Quoted\"\n    text \"text\"\n    text \"and\"\n    text \"bold\"\n    text \".\"\n  text \"pre formatted line\"\n  paragraph\n    text \"Line one\"\n    text \"Line two\"\n  container\n  container\n    container\n      heading\n        text \"Article\"\n      paragraph\n        text \"Body of\"\n        text \"code\"\n        text \".\"\n  container\n    container [ref=2]\n      text \"More\"\n    container\n      paragraph\n        text \"Hidden detail\"\n  container\n    container [ref=3]\n      text \"Open\"\n    paragraph\n      text \"Shown detail\"\n",
+   "refs": [
+    {
+     "refId": 1,
+     "backendNodeId": 49,
+     "role": "anchor",
+     "name": ""
+    },
+    {
+     "refId": 2,
+     "backendNodeId": 75,
+     "role": "container",
+     "name": ""
+    },
+    {
+     "refId": 3,
+     "backendNodeId": 81,
+     "role": "container",
+     "name": ""
+    }
+   ]
+  },
+  "subtree_1": {
+   "opts": {
+    "scope": "subtree",
+    "root": 49
+   },
+   "content": "anchor [ref=1, url=http://127.0.0.1:__PORT__/lee]\n  text \"20\"\n",
+   "refs": [
+    {
+     "refId": 1,
+     "backendNodeId": 49,
+     "role": "anchor",
+     "name": ""
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,29 @@
+{
+  "name": "@wwt/extension",
+  "version": "0.1.0-beta.8",
+  "private": true,
+  "description": "Companion MV3 extension (toolbar take/give-back, badge, tab events)",
+  "type": "module",
+  "license": "AGPL-3.0-only",
+  "engines": {
+    "node": ">=24"
+  },
+  "files": [
+    "dist",
+    "ext"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --test \"test/*.test.mjs\""
+  },
+  "dependencies": {
+    "@wwt/protocol": "0.1.0-beta.8"
+  }
+}

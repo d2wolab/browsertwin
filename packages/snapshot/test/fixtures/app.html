@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><title>app</title><script>addEventListener("load",()=>{document.title=innerWidth+"x"+innerHeight})</script>
+<style>.card{border:1px solid #ccc;margin:4px;padding:4px;display:inline-block;width:180px}</style></head><body>
+<header><a href="/"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Brand" width="16" height="16"> Brand</a>
+<nav><ul><li><a href="/p">Products</a></li><li><a href="/pr">Pricing</a></li><li><a href="/d">Docs</a></li></ul></nav>
+<form role="search"><input type="search" name="q" aria-label="Search site"><button type="submit">Search</button></form>
+<button aria-label="Open menu" aria-expanded="false">☰</button></header>
+<main><h1>Dashboard</h1>
+<div id="cards"></div>
+<section aria-label="Settings"><h2>Settings</h2>
+<label><input type="checkbox" checked> Notifications</label>
+<label>Theme <select name="theme"><option>Light</option><option selected>Dark</option></select></label>
+<button>Save changes</button> <button>Cancel</button></section>
+</main>
+<footer><p>© 2026 Example</p><a href="/privacy">Privacy</a> <a href="/terms">Terms</a></footer>
+<script>
+const c=document.getElementById('cards');
+for(let i=1;i<=6;i++){c.insertAdjacentHTML('beforeend','<div class="card"><h3>Card '+i+'</h3><p>Value '+(i*7)+'</p><a href="/card/'+i+'">Open</a> <button>Edit</button></div>');}
+</script>
+</body></html>

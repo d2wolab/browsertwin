@@ -1,0 +1,305 @@
+/*
+ * Menu bar panel look. Tokens and parts follow a sibling app's design kit:
+ * the `--k-*` colour tokens (light and dark), type levels below,
+ * 28px rows and controls, 6px corners, and the .k-btn / .k-switch / .k-row / .k-dot / .k-section parts.
+ * Tailwind is not used here; the rules are copied by hand and trimmed to what the panel needs.
+ */
+/* Token names and values follow the sibling app's design system: copied by hand,
+ * no build step.
+ * Rules: grey steps + ink + one blue (switch on, link, focus only) + danger red. No decorative colour.
+ * State colours are used on text, dots and lines, not as filled areas.
+ * Type levels (tray = small window, PC values): title 16/22 600 · body 14/20 400 · label 12/16 600 muted · meta 12/16 400 muted.
+ * Weights 400 and 600 only. Spacing 2 4 8 12 16 24 32 (no 6 10 14 20). Radius 4 6 8 12. Hit area >= 28 px. */
+:root {
+  --k-bg: #ffffff;
+  --k-bg-2: #f9f9f9;
+  --k-hover: #efefef;
+  --k-selected: #e6e6e6;
+  --k-line: #ededed;
+  --k-edge-soft: #d0d0d0;
+  --k-edge-field: #8f8f8f;
+  --k-edge: var(--k-edge-field);
+  /* text, 4 steps, same values as the sibling app strong = titles, text = body,
+     muted = labels / meta / secondary (all 4.5:1 or more), subtle = placeholders and disabled only (3:1) */
+  --k-text-strong: #141414;
+  --k-text: #2e2e2e;
+  --k-text-muted: #666666;
+  --k-text-subtle: #8f8f8f;
+  --k-text-disabled: var(--k-text-subtle);
+  --k-fg: var(--k-text);
+  --k-fg-2: var(--k-text-muted);
+  --k-fg-3: var(--k-text-subtle);
+  /* ink: main button and main action */
+  --k-primary: #1a1a1a;
+  --k-primary-hover: #000000;
+  --k-primary-ink: #ffffff;
+  /* blue: switch on, link, focus only */
+  --k-blue: #2f67cc;
+  --k-link: #2f67cc;
+  --k-switch-on: #2f67cc;
+  --k-ring: #2f67cc;
+  --k-ok: #2e9a5d;
+  --k-warn: #c28a00;
+  --k-bad: #c23b2c;
+  --k-bad-hover: #a8301f;
+  --k-ok-text: #247e4c;
+  --k-warn-text: #7a5a00;
+  --k-bad-text: #9f2f22;
+  --k-thumb: #c0c0c0;
+  --k-ctl: 28px;
+  --k-row: 28px;
+  --k-radius-sm: 4px;
+  --k-radius: 6px;
+  --k-radius-lg: 8px;
+  --k-radius-xl: 12px;
+  --font-sans: "Pretendard Variable", Pretendard, Inter, system-ui, -apple-system, "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --k-bg: #242424;
+    --k-bg-2: #1e1e1e;
+    --k-hover: #303030;
+    --k-selected: #3a3a3a;
+    --k-line: #303030;
+    --k-edge-soft: #4a4a4a;
+    --k-edge-field: #7a7a7a;
+    --k-text-strong: #f5f5f5;
+    --k-text: #dcdcdc;
+    --k-text-muted: #a6a6a6;
+    --k-text-subtle: #7a7a7a;
+    --k-primary: #ffffff;
+    --k-primary-hover: #e6e6e6;
+    --k-primary-ink: #1a1a1a;
+    --k-blue: #3a82e6;
+    --k-link: #6fa0f4;
+    --k-switch-on: #3a82e6;
+    --k-ring: #6fa0f4;
+    --k-ok: #3fb56e;
+    --k-warn: #f5ba1e;
+    --k-ok-text: #9ddeb9;
+    --k-warn-text: #ffe083;
+    --k-bad-text: #f9a99a;
+    --k-thumb: #525252;
+  }
+}
+
+* { box-sizing: border-box; scrollbar-width: thin; scrollbar-color: var(--k-thumb) transparent; }
+html, body { height: 100%; margin: 0; }
+body {
+  overflow: hidden;
+  background: var(--k-bg);
+  color: var(--k-fg);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+  -webkit-font-smoothing: antialiased;
+  cursor: default;
+  user-select: none;
+  -webkit-user-select: none;
+}
+button { font: inherit; color: inherit; cursor: default; border: 0; background: none; padding: 0; }
+:focus { outline: none; }
+:focus-visible { outline: 2px solid var(--k-ring); outline-offset: -1px; }
+[data-selectable] { user-select: text; -webkit-user-select: text; }
+[hidden] { display: none !important; }
+
+/* ── Layout header · grid · footer, ⋯ menu ── */
+:root {
+  /* Black and white the agent works = dark grey edge, the person's turn = black (white in dark mode), no colour. */
+  --edge-agent: #6b6b6b;
+  --edge-agent-glow: transparent;
+  --edge-idle: var(--k-line);
+}
+.app { position: relative; display: flex; flex-direction: column; height: 100%; overflow: hidden; }
+.spacer { flex: 1; }
+.head { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 8px 0 12px; border-bottom: 1px solid var(--k-line); flex-shrink: 0; }
+.head .mark { width: 20px; height: 20px; flex-shrink: 0; color: var(--k-fg); }
+.head .name { font-size: 16px; line-height: 22px; font-weight: 600; color: var(--k-text-strong); }
+.head .count { font-size: 12px; line-height: 16px; color: var(--k-text-muted); font-variant-numeric: tabular-nums; padding: 0 2px; }
+.icon-btn { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: var(--k-radius); color: var(--k-text-muted); transition: background-color 120ms, color 120ms; }
+.icon-btn:hover, .icon-btn[aria-expanded="true"] { background: var(--k-hover); color: var(--k-fg); }
+.icon-btn svg { width: 16px; height: 16px; }
+.body { flex: 1; overflow-y: auto; padding: 8px; display: flex; flex-direction: column; gap: 8px; transition: opacity 120ms; }
+.app[data-menu] .body { opacity: 0.55; pointer-events: none; }
+
+/* ── Grid of task windows: 2 columns, 16:10 pictures ── */
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 8px; align-content: start; }
+.cell { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.frame { position: relative; aspect-ratio: 16 / 10; border-radius: var(--k-radius-lg); }
+.shot { position: absolute; inset: 0; display: block; width: 100%; border-radius: var(--k-radius-lg); overflow: hidden; background: var(--k-hover); box-shadow: 0 0 0 1px var(--edge-idle); transition: box-shadow 160ms; }
+.cell[data-state="running"] .shot { box-shadow: 0 0 0 1.5px var(--edge-agent); }
+.shot:hover { filter: brightness(1.04); }
+.shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+.shot[data-private] img { filter: blur(7px) saturate(0.6); transform: scale(1.08); }
+.shot .ph { position: absolute; inset: 0; display: grid; place-items: center; padding: 8px; text-align: center; font-size: 12px; line-height: 16px; color: var(--k-text-muted); }
+.shot[data-loading]::before { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, color-mix(in srgb, var(--k-bg) 55%, transparent) 50%, transparent 70%) 0 0 / 200% 100%; animation: shimmer 1.4s linear infinite; }
+@keyframes shimmer { from { background-position: 150% 0; } to { background-position: -50% 0; } }
+.act { position: absolute; right: 8px; bottom: 8px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: var(--k-radius); color: #fff; background: rgb(0 0 0 / 0.62); opacity: 0; transition: opacity 120ms, background-color 120ms; }
+.act svg { width: 15px; height: 15px; }
+.cell:hover .act, .act:focus-visible, [data-demo-hover] .cell:first-child .act { opacity: 1; }
+.act:hover { background: rgb(0 0 0 / 0.82); }
+.line { display: flex; align-items: center; gap: 8px; min-width: 0; height: 20px; padding: 0 2px; font-size: 12px; line-height: 16px; }
+.badge { flex-shrink: 0; font-size: 12px; line-height: 16px; font-weight: 600; padding: 0 4px; border-radius: var(--k-radius-sm); }
+.badge[data-tone="running"] { background: var(--k-hover); color: var(--k-text-muted); }
+.badge[data-tone="manual"] { background: var(--k-hover); color: var(--k-text-muted); }
+.line .nm { min-width: 0; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cell[data-state="idle"] .line .nm { color: var(--k-text-muted); font-weight: 400; }
+.edit { flex: 1; min-width: 0; height: 28px; margin: -4px 0; padding: 0 8px; border: 1px solid var(--k-ring); border-radius: var(--k-radius-sm); background: var(--k-bg); color: var(--k-fg); font: inherit; font-size: 12px; outline: none; user-select: text; -webkit-user-select: text; }
+.empty { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 64px 16px; text-align: center; color: var(--k-text-muted); font-size: 12px; line-height: 16px; }
+
+/* ── ⋯ menu and right-click menu ── */
+.menu { position: absolute; z-index: 10; min-width: 232px; padding: 4px; border-radius: var(--k-radius-lg); background: var(--k-bg); box-shadow: 0 0 0 1px var(--k-line), 0 6px 20px rgb(0 0 0 / 0.18); display: flex; flex-direction: column; }
+.menu button { display: flex; align-items: center; gap: 12px; height: 28px; padding: 0 8px; border-radius: var(--k-radius-sm); text-align: left; white-space: nowrap; }
+.menu button:hover { background: var(--k-hover); }
+.menu button i { margin-left: auto; font-style: normal; font-size: 12px; color: var(--k-text-muted); font-variant-numeric: tabular-nums; }
+.menu hr { border: 0; border-top: 1px solid var(--k-line); margin: 4px 2px; }
+.menu.ctx { min-width: 160px; }
+
+/* ── Sheets (settings, names, about): the same panel, ← back ── */
+.sheet-head { display: flex; align-items: center; gap: 8px; height: 28px; margin: 0 0 4px; }
+.sheet-head b { font-size: 16px; line-height: 22px; font-weight: 600; color: var(--k-text-strong); }
+#sheet-settings .k-section { margin-top: 8px; }
+#sheet-settings .note, #sheet-names .hint { margin: 0 0 4px; }
+.hint { font-size: 12px; line-height: 16px; color: var(--k-text-muted); padding: 0 8px; }
+.add-name { display: flex; gap: 8px; padding: 8px 8px 0; }
+.add-name .edit { height: 28px; margin: 0; border-color: var(--k-edge); }
+.add-name .edit:focus { border-color: var(--k-ring); }
+#sheet-names .k-row .edit { width: 100%; }
+#sheet-about { display: flex; flex-direction: column; gap: 8px; }
+#sheet-about .actions { padding: 0 8px; }
+#sheet-about .note { margin: 0 8px; }
+
+/* ── Footer: numbers only, ∨ opens a small table ── */
+.foot { display: flex; flex-direction: column; padding: 4px 8px; border-top: 1px solid var(--k-line); flex-shrink: 0; font-size: 12px; line-height: 16px; color: var(--k-text-muted); }
+.foot .usage { display: flex; align-items: center; gap: 4px; align-self: stretch; height: 28px; padding: 0 8px; border-radius: var(--k-radius-sm); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.foot .usage:hover:not(:disabled) { background: var(--k-hover); color: var(--k-text); }
+.foot .usage .chev { width: 14px; height: 14px; margin-left: auto; transition: transform 120ms; }
+.foot .usage[aria-expanded="true"] .chev { transform: rotate(180deg); }
+.foot .usage:disabled .chev { opacity: 0.4; }
+.foot .usage[data-warn] { color: var(--k-warn-text); font-weight: 600; }
+.usage-table { width: 100%; border-collapse: collapse; margin: 2px 0; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.usage-table th, .usage-table td { text-align: right; padding: 2px 8px 2px 0; width: 72px; }
+.usage-table th { font-weight: 400; color: var(--k-text-muted); }
+.usage-table td { color: var(--k-fg); }
+.usage-table td:first-child, .usage-table th:first-child { text-align: left; padding-left: 8px; width: auto; color: var(--k-text-muted); }
+@media (prefers-reduced-motion: reduce) { .shot[data-loading]::before { animation: none; } .body { transition: none; } }
+
+.actions { display: flex; gap: 8px; }
+.note { font-size: 12px; line-height: 16px; padding: 8px; border-radius: var(--k-radius); }
+.note[data-tone="warn"] { background: color-mix(in srgb, var(--k-warn) 14%, transparent); color: var(--k-warn-text); }
+.note[data-tone="bad"] { background: color-mix(in srgb, var(--k-bad) 12%, transparent); color: var(--k-bad-text); }
+.note[data-tone="ok"] { background: color-mix(in srgb, var(--k-ok) 12%, transparent); color: var(--k-ok-text); }
+.note .k-btn { margin-top: 8px; }
+pre.out { margin: 0; white-space: pre-wrap; word-break: break-word; font: 12px/16px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--k-text-muted); }
+
+/* ── Button (kit.css .k-btn) ── */
+.k-btn { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; gap: 8px; height: var(--k-ctl); padding: 0 12px; border: 1px solid transparent; border-radius: var(--k-radius); white-space: nowrap; color: var(--k-fg); background: transparent; transition: background-color 120ms, border-color 120ms, color 120ms; }
+.k-btn[data-kind="outline"] { border-color: var(--k-edge-field); }
+.k-btn[data-kind="outline"]:hover, .k-btn[data-kind="ghost"]:hover { background: var(--k-hover); }
+.k-btn[data-kind="ghost"] { color: var(--k-text-muted); }
+.k-btn[data-kind="ghost"]:hover { color: var(--k-fg); }
+.k-btn[data-kind="primary"] { background: var(--k-primary); color: var(--k-primary-ink); font-weight: 600; }
+.k-btn[data-kind="primary"]:hover { background: var(--k-primary-hover); }
+.k-btn[data-kind="danger"] { background: var(--k-bad); color: #fff; font-weight: 600; }
+.k-btn[data-kind="danger"]:hover { background: var(--k-bad-hover); }
+.k-btn:disabled { color: var(--k-text-disabled); pointer-events: none; }
+.k-btn[data-kind="primary"]:disabled { background: var(--k-selected); color: var(--k-text-muted); }
+.k-btn[data-kind="outline"]:disabled { border-color: var(--k-edge-soft); }
+.k-btn[data-size="sm"] { height: 28px; padding: 0 8px; font-size: 12px; line-height: 16px; border-radius: var(--k-radius-sm); }
+
+/* ── Switch (kit.css .k-switch) ── */
+/* 40 x 28 hit area; the visible track is 32 x 20 (::before), the thumb 16 */
+.k-switch { position: relative; display: inline-block; flex-shrink: 0; width: 40px; height: 28px; border-radius: var(--k-radius); }
+.k-switch::before { content: ""; position: absolute; left: 4px; top: 50%; width: 32px; height: 20px; margin-top: -10px; border-radius: 9999px; background: var(--k-text-subtle); transition: background-color 120ms; }
+.k-switch[aria-checked="true"]::before { background: var(--k-switch-on); }
+.k-switch > span { position: absolute; top: 50%; left: 6px; width: 16px; height: 16px; margin-top: -8px; border-radius: 9999px; background: #fff; transition: transform 120ms; }
+.k-switch[aria-checked="true"] > span { transform: translateX(12px); }
+
+/* ── Segmented choice (built from .k-btn sm) ── */
+.range { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.range input { width: 110px; margin: 0; accent-color: var(--k-switch-on); }
+.range-v { min-width: 38px; text-align: right; font-size: 12px; color: var(--k-text-muted); font-variant-numeric: tabular-nums; }
+.seg { display: inline-flex; gap: 2px; padding: 2px; border-radius: var(--k-radius); background: var(--k-hover); flex-shrink: 0; }
+.seg button { height: 28px; padding: 0 8px; border-radius: var(--k-radius-sm); font-size: 12px; line-height: 16px; color: var(--k-text-muted); }
+.seg button[aria-pressed="true"] { background: var(--k-bg); color: var(--k-text); font-weight: 600; box-shadow: 0 0 1px rgb(0 0 0 / 0.4); }
+
+/* ── Sign-in helper: "Marked" and "check again" badges, remove button ── */
+#sheet-login #login-account .k-row .sub { white-space: normal; overflow: visible; }
+.badge[data-tone="warn"] { background: color-mix(in srgb, var(--k-warn) 18%, transparent); color: var(--k-warn-text); }
+#login-sites .k-row .title .badge { margin-left: 8px; }
+#sheet-login #login-sites .k-row .sub { white-space: normal; overflow-wrap: anywhere; }
+#login-sites .icon-btn { width: 28px; height: 28px; color: var(--k-text-subtle); }
+#login-sites .icon-btn:hover { color: var(--k-fg); }
+#login-sites .icon-btn svg { width: 12px; height: 12px; }
+#login-offline { padding-top: 4px; color: var(--k-text-muted); }
+
+/* ── Row (kit.css .k-row) ── */
+.k-row { position: relative; display: flex; width: 100%; min-width: 0; align-items: center; gap: 8px; min-height: var(--k-row); padding: 4px 8px; border-radius: var(--k-radius); text-align: left; transition: background-color 120ms; }
+.k-row[data-press]:hover { background: var(--k-hover); }
+.k-row .grow { flex: 1; min-width: 0; }
+.k-row .title { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.k-row .sub { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; line-height: 16px; color: var(--k-text-muted); }
+
+/* ── Status dot (kit.css .k-dot) ── */
+.k-dot { display: inline-block; flex-shrink: 0; width: 8px; height: 8px; border-radius: 9999px; background: transparent; box-shadow: inset 0 0 0 1.5px var(--k-fg-3); }
+.k-dot[data-tone="ok"] { background: var(--k-ok); box-shadow: none; }
+.k-dot[data-tone="warn"] { background: var(--k-warn); box-shadow: none; }
+.k-dot[data-tone="bad"] { background: var(--k-bad); border-radius: 2px; box-shadow: none; }
+.k-dot[data-tone="news"] { background: var(--k-text); box-shadow: none; }
+
+/* ── Section head (kit.css .k-section) ── */
+.k-section { display: flex; width: 100%; align-items: center; gap: 4px; height: 28px; padding: 0 8px 0 4px; font-size: 12px; line-height: 16px; font-weight: 600; color: var(--k-text-muted); white-space: nowrap; }
+.k-section > span { color: var(--k-text-muted); font-weight: 400; font-variant-numeric: tabular-nums; }
+.k-section > span.label { color: var(--k-text-muted); font-weight: 600; }
+.k-section > .k-btn { margin-left: auto; }
+dl.facts { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0; padding: 0 8px; font-size: 12px; line-height: 16px; }
+dl.facts dt { color: var(--k-text-muted); }
+dl.facts dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.spin { animation: spin 0.8s linear infinite; display: inline-block; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--k-text-subtle); border-top-color: transparent; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Languages long words wrap inside a settings hint, never mid-control ── */
+#sheet-settings .k-row .sub, #sheet-names .hint { white-space: normal; overflow: visible; text-overflow: clip; }
+#sheet-settings .k-row .title { white-space: normal; }
+select.pick { flex-shrink: 0; max-width: 170px; height: 28px; padding: 0 8px; border-radius: var(--k-radius); border: 1px solid var(--k-edge); background: var(--k-bg); color: var(--k-fg); font: inherit; font-size: 12px; }
+:lang(th) body, :lang(th) .menu, :lang(th) .foot { font-family: "Thonburi", "Leelawadee UI", "Tahoma", var(--font-sans); }
+/* If a hint still wraps, Korean breaks between words (never inside one) and no line is left with one word. */
+:lang(ko) body { word-break: keep-all; }
+#sheet-settings .k-row .sub { text-wrap: pretty; }
+
+/* Sign-in helper sheet */
+#sheet-login { display: flex; flex-direction: column; gap: 4px; }
+#sheet-login .hint { white-space: normal; }
+#sheet-login .note { margin: 0 8px; }
+#sheet-login .actions { padding: 8px 8px 0; }
+#sheet-login .k-section { margin-top: 4px; }
+#sheet-login .k-row .sub { white-space: nowrap; }
+#sheet-login .badge { margin-left: 8px; }
+
+/* Empty state with a short guide (no task window yet) */
+.empty.guide { gap: 8px; padding: 64px 16px 0; }
+.empty.guide .g-title { color: var(--k-text-strong); font-size: 16px; line-height: 22px; font-weight: 600; margin-bottom: 4px; white-space: nowrap; }
+.empty.guide .g-line { white-space: nowrap; }
+.empty.guide .g-gap { margin-top: 16px; }
+.empty.guide .g-example { font: 12px/16px var(--font-mono, ui-monospace, "SF Mono", Menlo, Consolas, monospace); color: var(--k-text); background: var(--k-hover); border-radius: var(--k-radius); padding: 4px 8px; white-space: nowrap; }
+#login-account { display: flex; flex-direction: column; gap: 4px; }
+/* Korean breaks between words everywhere (:lang(ko) body above); long Latin words and URLs still wrap (overflow-wrap). */
+
+/* ── Site rules + action log ── */
+.trust-log { display: flex; flex-direction: column; gap: 2px; max-height: 260px; overflow-y: auto; }
+.trust-entry { display: flex; align-items: center; gap: 8px; padding: 4px 8px; font-size: 12px; line-height: 16px; }
+.trust-entry .t { flex-shrink: 0; color: var(--k-text-muted); font-variant-numeric: tabular-nums; }
+.trust-entry .what { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#sheet-trust .k-section { display: flex; align-items: center; }
+
+/* The person's turn stands out (outline, badge, give-back always shown), a second line says
+   which app asked and what the agent does now, the count is small words. */
+/* the person's turn: black, not a colour (no orange): dark outline without glow, inverted badge */
+.cell[data-state="turn"] .shot { box-shadow: 0 0 0 2px var(--k-text-strong); }
+.badge[data-tone="turn"] { background: var(--k-text-strong); color: var(--k-bg); }
+.act.act-on { opacity: 1; width: auto; padding: 0 8px; gap: 4px; display: flex; align-items: center; font: 600 12px/1 system-ui, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+.sub { font-size: 12px; line-height: 16px; color: var(--k-text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; }
+.count { font-size: 12px; }

@@ -1,0 +1,33 @@
+{
+  "name": "@wwt/daemon",
+  "version": "0.1.0-beta.8",
+  "private": true,
+  "description": "wwt-browserd daemon",
+  "type": "module",
+  "license": "AGPL-3.0-only",
+  "engines": {
+    "node": ">=24"
+  },
+  "bin": {
+    "wwt-browserd": "./dist/main.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/main.d.ts",
+      "default": "./dist/main.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --test \"test/*.test.mjs\"",
+    "test:real": "node --test \"test/real/*.test.mjs\""
+  },
+  "dependencies": {
+    "@wwt/extension": "0.1.0-beta.8",
+    "@wwt/overlay": "0.1.0-beta.8",
+    "@wwt/profile": "0.1.0-beta.8",
+    "@wwt/protocol": "0.1.0-beta.8",
+    "@wwt/snapshot": "0.1.0-beta.8"
+  }
+}

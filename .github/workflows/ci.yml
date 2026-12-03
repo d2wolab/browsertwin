@@ -1,0 +1,59 @@
+# CI of the public repository.
+#
+# Manual runs only for now (Actions -> ci -> Run workflow), so the first push of the repository
+# starts no build. To run it on every change, add under `on:`
+#     push:
+#       branches: [main]
+#     pull_request:
+# It reads no secret and has read-only permissions, so code from a fork cannot sign, publish or
+# write anything. (GitHub gives no secrets to `pull_request` runs from forks; this workflow never
+# uses `pull_request_target`.) Every action is pinned to a commit SHA.
+
+name: ci
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-15, windows-2022]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build:sdk # fetches the pinned SDK commit and checks every file's sha256
+      - run: npm run build
+      - run: npm run typecheck
+      - run: npm test
+
+  menubar:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, windows-2022]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable branch, 2026-11
+      - run: cargo test --manifest-path apps/menubar/Cargo.toml
+      - run: cargo build --manifest-path apps/menubar/Cargo.toml

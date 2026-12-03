@@ -1,0 +1,75 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>BrowserTwin bar</title>
+    <!-- The floating bar: the in-page bar's look (bar-ui.css, shared with
+         packages/extension/ext/layer.js), laid out compact for the window by bar.css. -->
+    <link rel="stylesheet" href="bar-ui.css" />
+    <link rel="stylesheet" href="bar.css" />
+  </head>
+  <body>
+    <div class="wrap" id="wrap">
+      <button class="notice hidden" id="notice" type="button" role="status" aria-live="polite"><span class="who" id="nwho"></span><span class="dotsep">·</span><span class="what" id="nwhat"></span></button>
+      <!-- bar-ask.js: the engine's question before a risky step, and another window waiting for the person -->
+      <div class="handoff ask hidden" id="ask" role="alertdialog" aria-live="assertive">
+        <div class="q" id="aq"></div>
+        <div class="v" id="av"></div>
+        <div class="timer" aria-hidden="true"><i id="ati"></i></div>
+        <div class="w" id="aw"></div>
+      </div>
+      <div class="there hidden" id="there" role="status" aria-live="polite"><span class="tt" id="tt"></span><span class="tw" id="tw"></span></div>
+      <div class="handoff hidden" id="panel" role="status" aria-live="polite">
+        <div class="h" id="ph"></div>
+        <div class="m" id="pm"></div>
+        <div class="b" id="pb"></div>
+        <div class="l hidden" id="pl"></div>
+      </div>
+      <div class="card" id="card">
+        <div class="box hidden" id="box">
+          <!-- one list (talk, actions, requests), newest at the bottom; the handle on the edge away
+               from the bar row sets the card's height -->
+          <div class="sizer" id="sizer" aria-hidden="true"><span></span></div>
+          <div class="head">
+            <span class="task" id="task"></span>
+            <div class="view" id="view" role="radiogroup">
+              <button class="vbtn on" id="viewAll" type="button" role="radio" aria-checked="true"></button>
+              <button class="vbtn" id="viewTalk" type="button" role="radio" aria-checked="false"></button>
+            </div>
+          </div>
+          <div class="list" id="list" role="log" aria-live="polite"></div>
+          <!-- the vanishing chat (how dark the list's ground is, the same choice as in the
+               settings; one small icon in the list's top-right corner, pressed: a thin vertical line with a dot -->
+          <div class="ground hidden" id="ground">
+            <button class="gico" id="groundBtn" type="button" aria-expanded="false"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
+            <div class="gline hidden" id="groundLine" role="slider" tabindex="0" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100"><span class="gfill" id="groundFill"></span><span class="gdot" id="groundDot"></span><span class="gnum" id="groundNum"></span></div>
+          </div>
+          <!-- sending what the person wrote (ui/bar-say.js): "sent" for a moment, or "couldn't send" + try again -->
+          <div class="saynote hidden" id="sayNote" role="status" aria-live="polite"><span class="sn" id="sayNoteText"></span><button class="retry hidden" id="sayRetry" type="button"></button></div>
+          <form class="say" id="say" autocomplete="off">
+            <input id="sayText" maxlength="2000" />
+            <button class="send" id="sayBtn" type="submit"></button>
+          </form>
+        </div>
+        <div class="bar" id="bar">
+          <div class="edge" aria-hidden="true"><div class="sweep"></div></div>
+          <div class="lead"><div class="icon" id="icon"></div></div>
+          <div class="txt" id="txt"><span class="title" id="title"></span><span class="status" id="status"></span></div>
+          <div class="acts" id="acts"></div>
+          <button class="fold talk" id="talk" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z"/></svg><span class="unread hidden" id="unread"></span></button>
+          <button class="fold" id="fold" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h8"/></svg></button>
+        </div>
+      </div>
+      <button class="chip hidden" id="chip" type="button"><span class="edge" aria-hidden="true"><span class="sweep"></span></span><span class="cicon" id="cicon"></span><span class="unread hidden" id="cunread"></span></button>
+    </div>
+    <script src="i18n.js"></script>
+    <script src="icon-svg.js"></script>
+    <script src="bar-open.js"></script>
+    <script src="bar-timeline.js"></script>
+    <script src="bar-fade.js"></script>
+    <script src="bar-ask.js"></script>
+    <script src="bar-say.js"></script>
+    <script src="bar-press.js"></script>
+    <script src="bar.js"></script>
+  </body>
+</html>

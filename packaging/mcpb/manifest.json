@@ -1,0 +1,44 @@
+{
+  "manifest_version": "0.3",
+  "name": "wwt-lite",
+  "display_name": "BrowserTwin browser",
+  "version": "{{VERSION}}",
+  "description": "Lets Claude drive BrowserTwin's dedicated Chrome on this computer, which you can watch and take over at any time.",
+  "long_description": "Local only: this extension starts the BrowserTwin you installed (`btwin mcp`) and talks to it over stdin/stdout. Nothing goes through a BrowserTwin server. BrowserTwin uses its own Chrome profile, never your everyday one. When you take control in the browser, the tools stop and say so; they never take control back. Install BrowserTwin first.",
+  "author": { "name": "d2wolab" },
+  "homepage": "https://github.com/d2wolab/wwt-lite-releases",
+  "icon": "icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "server/launch.cjs",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server/launch.cjs"],
+      "env": { "WWT_BROWSER_BIN": "${user_config.wwt_browser_path}" }
+    }
+  },
+  "tools": [
+    { "name": "run_script", "description": "Run a BrowserTwin SDK script; batch several steps into one call." },
+    { "name": "snapshot", "description": "Text snapshot of a page in a task space you control." },
+    { "name": "screenshot", "description": "PNG screenshot of a page in a task space you control." },
+    { "name": "run_actions", "description": "Run a list of page actions in order and report what changed after each step." },
+    { "name": "list_spaces", "description": "List task spaces with name, ownership and tab URLs." },
+    { "name": "wait_for_control", "description": "Wait until the user gives control of a task space back, then continue." }
+  ],
+  "tools_generated": false,
+  "prompts_generated": true,
+  "user_config": {
+    "wwt_browser_path": {
+      "type": "file",
+      "title": "BrowserTwin CLI (optional)",
+      "description": "Only if BrowserTwin is installed somewhere else: the btwin executable. Leave empty for the standard install.",
+      "required": false
+    }
+  },
+  "compatibility": {
+    "platforms": ["darwin", "win32"],
+    "runtimes": { "node": ">=18.0.0" }
+  },
+  "keywords": ["browser", "chrome", "automation", "local"],
+  "license": "AGPL-3.0-only"
+}

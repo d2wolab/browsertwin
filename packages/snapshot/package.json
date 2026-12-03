@@ -1,0 +1,37 @@
+{
+  "name": "@wwt/snapshot",
+  "version": "0.1.0-beta.8",
+  "private": true,
+  "description": "Snapshot engine (I6): snapshot() text + refs from Page.getAnnotatedPageContent.",
+  "type": "module",
+  "license": "AGPL-3.0-only",
+  "engines": {
+    "node": ">=24"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./*": {
+      "types": "./dist/*.d.ts",
+      "default": "./dist/*.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "gen": "node scripts/gen-proto.mjs",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "pretest": "tsc -p ../protocol/tsconfig.json && tsc -p tsconfig.json",
+    "test": "node --test \"test/unit-*.test.mjs\"",
+    "pretest:real": "tsc -p ../protocol/tsconfig.json && tsc -p tsconfig.json",
+    "test:real": "node --test --test-concurrency=1 \"test/real-*.test.mjs\"",
+    "golden:apc": "node test/golden/capture-apc.mjs"
+  },
+  "dependencies": {
+    "@wwt/protocol": "0.1.0-beta.8"
+  }
+}

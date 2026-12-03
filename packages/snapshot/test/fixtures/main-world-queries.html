@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><title>main-world queries</title>
+<script>
+// Main-world hooks: count every DOM query a script in this world could observe.
+window.__q = 0;
+const wrap = (obj, name) => { const orig = obj[name]; obj[name] = function (...a) { window.__q++; return orig.apply(this, a); }; };
+for (const n of ["querySelector", "querySelectorAll", "getElementById", "getElementsByTagName", "getElementsByClassName", "getElementsByName"]) wrap(Document.prototype, n);
+for (const n of ["querySelector", "querySelectorAll", "getElementsByTagName", "getElementsByClassName", "getAttribute", "hasAttribute", "getBoundingClientRect"]) wrap(Element.prototype, n);
+</script></head><body>
+<a href="/one">One</a> <a href="/dup">Dup</a> <a href="/dup">Dup</a>
+<input name="q" aria-label="Query"> <button aria-label="Go">Go</button>
+<iframe src="/frame.html" width="300" height="80"></iframe>
+</body></html>

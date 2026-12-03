@@ -1,0 +1,6 @@
+{
+  "private": true,
+  "type": "module",
+  "main": "index.mjs",
+  "description": "Lets `node --test test/contract/` run index.mjs (directory entry)."
+}

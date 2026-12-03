@@ -1,0 +1,15 @@
+#!/bin/sh
+# pkg postinstall (per-user domain install): register the version folder that pkgbuild laid down.
+# [assumption, to be verified on a Mac] scripts run as the installing user with HOME set;
+# the fallback derives the home of the console user.
+set -e
+HOME_DIR="${HOME:-}"
+if [ -z "$HOME_DIR" ] || [ "$HOME_DIR" = "/var/root" ]; then
+  CONSOLE_USER=$(stat -f%Su /dev/console)
+  HOME_DIR=$(dscl . -read "/Users/$CONSOLE_USER" NFSHomeDirectory | awk '{print $2}')
+fi
+ROOT="$HOME_DIR/Library/Application Support/BrowserTwin"
+VERSION_DIR=$(ls -1t "$ROOT" | grep -E '^[0-9]+\.[0-9]+\.[0-9]+' | head -1)
+"$ROOT/$VERSION_DIR/node/node" "$ROOT/$VERSION_DIR/install/install.mjs" install \
+  --bundle-dir "$ROOT/$VERSION_DIR" --install-root "$ROOT" --home "$HOME_DIR" --setup no --restart-menubar
+exit 0

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BrowserTwin</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="main.css" />
+  </head>
+  <body>
+    <!--
+      Panel layout: one header line,
+      a one-column list (small picture + name + one state line), the person's turn on top, notes as one line.
+      Usage, settings, names, updates, logs, help, about, engine restart and quit live in the ⋯ menu.
+    -->
+    <div class="app" id="app">
+      <!-- One header line: main = mark · name · engine dot · ⋯ ; a sheet = ← title. -->
+      <header class="head" id="head">
+        <button class="icon-btn" id="btn-back"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3.5M7.5 3.5L3 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <span class="sheet-title" id="sheet-title"></span>
+        <!-- wwt-lite mark -->
+        <svg class="mark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><mask id="bhm1"><rect x="-1000" y="-1000" width="3000" height="3000" fill="#fff"/><circle cx="7.3" cy="10" r="6.025" fill="#000"/></mask><circle cx="12.7" cy="10" r="3.9" fill="none" stroke="currentColor" stroke-width="1.7" mask="url(#bhm1)"/><mask id="fhm1"><rect x="-1000" y="-1000" width="3000" height="3000" fill="#fff"/><g stroke="#000" fill="#000"><line x1="0.549" y1="10" x2="14.05" y2="10" stroke-width="1.05"/><ellipse cx="7.3" cy="10" rx="1.994" ry="6.75" fill="none" stroke-width="1.05"/></g></mask><circle cx="7.3" cy="10" r="4.75" fill="currentColor" mask="url(#fhm1)"/></svg>
+        <span class="name">BrowserTwin</span>
+        <span class="spacer"></span>
+        <span class="status" id="status" role="status"><span class="k-dot"></span><span id="status-word"></span></span>
+        <button class="icon-btn" id="btn-more" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="3.5" cy="8" r="1.3" fill="currentColor"/><circle cx="8" cy="8" r="1.3" fill="currentColor"/><circle cx="12.5" cy="8" r="1.3" fill="currentColor"/></svg></button>
+      </header>
+
+      <!-- ⋯ menu: usage first (G1, moved from the footer), groups split by space, not rules -->
+      <div class="menu" id="menu" role="menu" hidden>
+        <button class="usage" id="usage" aria-expanded="false"><span id="usage-sum"></span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <table class="usage-table" id="usage-table" hidden></table>
+        <hr />
+        <button role="menuitem" id="m-settings"></button>
+        <button role="menuitem" id="m-login"></button>
+        <button role="menuitem" id="m-trust"></button>
+        <button role="menuitem" id="m-log"></button>
+        <hr />
+        <button role="menuitem" id="m-help"></button>
+        <button role="menuitem" id="m-report"></button>
+        <button role="menuitem" id="m-update"><span id="m-update-label"></span><i id="m-version"></i></button>
+        <button role="menuitem" id="m-logs"></button>
+        <button role="menuitem" id="m-about"></button>
+        <hr />
+        <button role="menuitem" id="m-restart"></button>
+        <button role="menuitem" id="m-quit"><span id="m-quit-label"></span><i id="m-quit-key"></i></button>
+      </div>
+      <div class="menu ctx" id="ctx" role="menu" hidden></div>
+
+      <main class="body" id="view-main">
+        <div class="alerts" id="alerts" aria-live="polite"></div>
+        <div class="list" id="grid"></div>
+      </main>
+
+      <main class="body" id="view-sheet" hidden>
+        <div id="sheet-settings">
+          <div class="note" data-tone="warn" id="pending-note" hidden></div>
+          <div id="settings"></div>
+          <div class="defaults" id="defaults"></div>
+        </div>
+        <div id="sheet-names">
+          <p class="hint" id="names-hint"></p>
+          <div id="names"></div>
+          <form class="add-name" id="add-name"><input class="edit" id="new-name" maxlength="24" spellcheck="false" /><button class="k-btn" data-kind="outline" data-size="sm" id="btn-add-name"></button></form>
+        </div>
+        <!-- Sign-in helper: "Sign in to Chrome with Google" and
+             "Add another address" (no list of named sites; the person's own sites are kept with their dates), open
+             their pages in one window the person controls, then mark the ones signed in to (shown as "Marked":
+             nothing is checked in the browser). -->
+        <div id="sheet-login">
+          <p class="hint" id="login-hint"></p>
+          <div class="note" id="login-note" hidden></div>
+          <div id="login-name"></div>
+          <div id="login-account"></div>
+          <div class="k-section" id="login-sites-head"><span class="label" id="login-sites-label"></span><span id="login-sites-count"></span></div>
+          <div id="login-sites"></div>
+          <div id="login-add">
+            <div class="k-section"><span class="label" id="login-add-label"></span></div>
+            <form class="add-name" id="add-site"><input class="edit" id="new-site" maxlength="300" spellcheck="false" inputmode="url" autocomplete="off" /><button class="k-btn" data-kind="outline" data-size="sm" id="btn-add-site"></button></form>
+            <p class="hint" id="login-offline"></p>
+          </div>
+          <div class="actions">
+            <button class="k-btn" data-kind="primary" data-size="sm" id="btn-login-go"></button>
+            <button class="k-btn" data-kind="ghost" data-size="sm" id="btn-login-later"></button>
+          </div>
+        </div>
+        <!-- Site rules and the agent action log. Loosening changes wait for Approve in the Chrome window. -->
+        <!-- Site rules: default + sites first, strict and words folded.
+             Loosening changes wait for Approve in the Chrome window. The action log is its own sheet. -->
+        <div id="sheet-trust">
+          <p class="hint" id="trust-hint"></p>
+          <div class="alert-line" id="trust-open" hidden></div>
+          <div class="note" id="trust-note" hidden></div>
+          <div id="trust-default"></div>
+          <div class="k-section"><span class="label" id="trust-sites-label"></span></div>
+          <div id="trust-sites"></div>
+          <form class="add-name" id="add-rule"><input class="edit" id="new-rule" maxlength="300" spellcheck="false" inputmode="url" /><button class="k-btn" data-kind="soft" data-size="sm" id="btn-add-rule"></button></form>
+          <details class="fold" id="trust-more"><summary><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="trust-more-label"></span></summary>
+            <div id="trust-strict"></div>
+            <div class="k-section"><span class="label" id="trust-words-label"></span></div>
+            <p class="hint" id="trust-words-hint"></p>
+            <form class="add-name" id="trust-words-form"><input class="edit" id="trust-words" maxlength="800" spellcheck="false" /><button class="k-btn" data-kind="soft" data-size="sm" id="btn-trust-words"></button></form>
+            <p class="hint" id="trust-limits"></p>
+          </details>
+        </div>
+        <div id="sheet-log">
+          <div class="k-section"><span class="spacer"></span><button class="k-btn" data-kind="ghost" data-size="sm" id="btn-trust-refresh"></button></div>
+          <div id="trust-log" class="trust-log" data-selectable></div>
+        </div>
+        <div id="sheet-about">
+          <dl class="facts" id="facts"></dl>
+          <div class="actions">
+            <button class="k-btn" data-kind="outline" data-size="sm" id="btn-check"></button>
+            <button class="k-btn" data-kind="outline" data-size="sm" id="btn-update" hidden></button>
+          </div>
+          <div class="note" id="update-note" hidden><pre class="out" id="update-out" data-selectable></pre></div>
+        </div>
+      </main>
+
+    </div>
+    <script src="i18n.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

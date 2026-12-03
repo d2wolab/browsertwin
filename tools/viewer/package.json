@@ -1,0 +1,29 @@
+{
+  "name": "@wwt/viewer",
+  "version": "0.1.0-beta.8",
+  "private": true,
+  "description": "Minimal host API viewer for tests and manual checks",
+  "type": "module",
+  "license": "AGPL-3.0-only",
+  "engines": {
+    "node": ">=24"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --test \"test/*.test.mjs\""
+  },
+  "dependencies": {
+    "@wwt/hostapi-client": "0.1.0-beta.8",
+    "@wwt/protocol": "0.1.0-beta.8"
+  },
+  "bin": {
+    "wwt-viewer": "./dist/cli.js"
+  }
+}

@@ -1,0 +1,28 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>캠페인 게이트 (305 N1 재현)</title>
+<style>
+  body { margin: 0; font: 14px sans-serif; }
+  .sc-k9a2bq { position: fixed; left: 200px; top: 80px; width: 520px; height: 420px; background: #fff; border: 1px solid #333; }
+  .sc-p0x8 { position: absolute; right: 12px; top: 12px; width: 28px; height: 28px; cursor: pointer; }
+  .sc-r7t1 { position: absolute; right: 48px; top: 12px; width: 28px; height: 28px; cursor: pointer; }
+  .layer2 { position: fixed; left: 760px; top: 80px; width: 360px; height: 240px; background: #eee; }
+  .btn_close { position: absolute; right: 8px; top: 8px; width: 24px; height: 24px; border: 0; background: none; }
+  .enter { position: absolute; left: 180px; bottom: 30px; }
+</style>
+<main><h1>쇼핑몰처럼 생긴 홈</h1><p>랭킹 보기</p></main>
+<div class="sc-k9a2bq">
+  <div class="sc-p0x8" id="x1"><svg width="28" height="28" viewBox="0 0 28 28"><path d="M6 6L22 22M22 6L6 22" stroke="#000" stroke-width="2"/></svg></div>
+  <div class="sc-r7t1"><svg width="28" height="28" viewBox="0 0 28 28"><circle cx="14" cy="14" r="8" fill="#000"/></svg></div>
+  <h2>26 Winter Black Friday</h2>
+  <p>종료 2일 전</p>
+  <button class="enter">입장하기</button>
+</div>
+<div class="layer2">
+  <button class="btn_close"><svg width="16" height="16"><use href="#ico-x"></use></svg></button>
+  <p>앱 설치 안내</p>
+</div>
+<script>
+  document.getElementById("x1").addEventListener("click", () => document.querySelector(".sc-k9a2bq").remove());
+  document.querySelector(".sc-r7t1").addEventListener("click", () => {});
+</script>

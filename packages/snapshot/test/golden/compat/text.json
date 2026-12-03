@@ -1,0 +1,182 @@
+{
+ "title": "1908x1030",
+ "url": "http://127.0.0.1:__PORT__/text.html",
+ "snaps": {
+  "full": {
+   "opts": {},
+   "content": "root\n  paragraph\n    text \"한글 문장입니다. 이모지 😀 와 \"따옴표\" 그리고 \\ 백슬래시.\"\n  paragraph\n    text \"Tabs and multiple spaces & entities <tag>  nbsp\"\n  paragraph\n    text \"Line with\"\n    text \"inline\"\n    text \"adjacent\"\n    text \"spans and\"\n    text \"bold\"\n    text \"italic\"\n    text \".\"\n  paragraph\n    text \"TRANSFORMED TEXT\"\n  paragraph\n    text \"Zero​width and soft­hyphen\"\n  container\n    container\n      image\n      text \"Figure image\"\n    text \"Caption\"\n  image \"S\"\n    text \"S\"\n  video [ref=1]\n    container\n    spinbutton \"동영상 시간 스크러버\" [ref=2]\n  paragraph\n    text \"Label text\"\n    checkbox [ref=3]\n  paragraph\n    text \"Ends with space\"\n  container\n    text \"𝑥\"\n    text \"=\"\n    text \"1\"\n  paragraph\n    text \"Offscreen text\"\n  container\n    text \"漢\"\n    text \"kan\"\n",
+   "refs": [
+    {
+     "refId": 1,
+     "backendNodeId": 39,
+     "role": "video",
+     "name": ""
+    },
+    {
+     "refId": 2,
+     "backendNodeId": 6,
+     "role": "spinbutton",
+     "name": "동영상 시간 스크러버"
+    },
+    {
+     "refId": 3,
+     "backendNodeId": 46,
+     "role": "checkbox",
+     "name": ""
+    }
+   ]
+  },
+  "full2": {
+   "opts": {},
+   "content": "root\n  paragraph\n    text \"한글 문장입니다. 이모지 😀 와 \"따옴표\" 그리고 \\ 백슬래시.\"\n  paragraph\n    text \"Tabs and multiple spaces & entities <tag>  nbsp\"\n  paragraph\n    text \"Line with\"\n    text \"inline\"\n    text \"adjacent\"\n    text \"spans and\"\n    text \"bold\"\n    text \"italic\"\n    text \".\"\n  paragraph\n    text \"TRANSFORMED TEXT\"\n  paragraph\n    text \"Zero​width and soft­hyphen\"\n  container\n    container\n      image\n      text \"Figure image\"\n    text \"Caption\"\n  image \"S\"\n    text \"S\"\n  video [ref=1]\n    container\n    spinbutton \"동영상 시간 스크러버\" [ref=2]\n  paragraph\n    text \"Label text\"\n    checkbox [ref=3]\n  paragraph\n    text \"Ends with space\"\n  container\n    text \"𝑥\"\n    text \"=\"\n    text \"1\"\n  paragraph\n    text \"Offscreen text\"\n  container\n    text \"漢\"\n    text \"kan\"\n",
+   "refs": [
+    {
+     "refId": 1,
+     "backendNodeId": 39,
+     "role": "video",
+     "name": ""
+    },
+    {
+     "refId": 2,
+     "backendNodeId": 6,
+     "role": "spinbutton",
+     "name": "동영상 시간 스크러버"
+    },
+    {
+     "refId": 3,
+     "backendNodeId": 46,
+     "role": "checkbox",
+     "name": ""
+    }
+   ]
+  },
+  "viewport": {
+   "opts": {
+    "scope": "only_within_viewport"
+   },
+   "content": "root\n  paragraph\n    text \"한글 문장입니다. 이모지 😀 와 \"따옴표\" 그리고 \\ 백슬래시.\"\n  paragraph\n    text \"Tabs and multiple spaces & entities <tag>  nbsp\"\n  paragraph\n    text \"Line with\"\n    text \"inline\"\n    text \"adjacent\"\n    text \"spans and\"\n    text \"bold\"\n    text \"italic\"\n    text \".\"\n  paragraph\n    text \"TRANSFORMED TEXT\"\n  paragraph\n    text \"Zero​width and soft­hyphen\"\n  container\n    container\n      image\n      text \"Figure image\"\n    text \"Caption\"\n  image \"S\"\n    text \"S\"\n  video [ref=1]\n    container\n    spinbutton \"동영상 시간 스크러버\" [ref=2]\n  paragraph\n    text \"Label text\"\n    checkbox [ref=3]\n  paragraph\n    text \"Ends with space\"\n  container\n    text \"𝑥\"\n    text \"=\"\n    text \"1\"\n  container\n    text \"漢\"\n    text \"kan\"\n",
+   "refs": [
+    {
+     "refId": 1,
+     "backendNodeId": 39,
+     "role": "video",
+     "name": ""
+    },
+    {
+     "refId": 2,
+     "backendNodeId": 6,
+     "role": "spinbutton",
+     "name": "동영상 시간 스크러버"
+    },
+    {
+     "refId": 3,
+     "backendNodeId": 46,
+     "role": "checkbox",
+     "name": ""
+    }
+   ]
+  },
+  "interactive": {
+   "opts": {
+    "interactiveOnly": true
+   },
+   "content": "root\n  video [ref=1]\n    spinbutton \"동영상 시간 스크러버\" [ref=2]\n  checkbox [ref=3]\n",
+   "refs": [
+    {
+     "refId": 1,
+     "backendNodeId": 39,
+     "role": "video",
+     "name": ""
+    },
+    {
+     "refId": 2,
+     "backendNodeId": 6,
+     "role": "spinbutton",
+     "name": "동영상 시간 스크러버"
+    },
+    {
+     "refId": 3,
+     "backendNodeId": 46,
+     "role": "checkbox",
+     "name": ""
+    }
+   ]
+  },
+  "loc": {
+   "opts": {
+    "includeStableLocator": true
+   },
+   "content": "root\n  paragraph\n    text \"한글 문장입니다. 이모지 😀 와 \"따옴표\" 그리고 \\ 백슬래시.\"\n  paragraph\n    text \"Tabs and multiple spaces & entities <tag>  nbsp\"\n  paragraph\n    text \"Line with\"\n    text \"inline\"\n    text \"adjacent\"\n    text \"spans and\"\n    text \"bold\"\n    text \"italic\"\n    text \".\"\n  paragraph\n    text \"TRANSFORMED TEXT\"\n  paragraph\n    text \"Zero​width and soft­hyphen\"\n  container\n    container\n      image\n      text \"Figure image\"\n    text \"Caption\"\n  image \"S\"\n    text \"S\"\n  video [ref=1, loc=unstable]\n    container\n    spinbutton \"동영상 시간 스크러버\" [ref=2, loc=css:input[aria-label=\"동영상 시간 스크러버\"]]\n  paragraph\n    text \"Label text\"\n    checkbox [ref=3, loc=unstable]\n  paragraph\n    text \"Ends with space\"\n  container\n    text \"𝑥\"\n    text \"=\"\n    text \"1\"\n  paragraph\n    text \"Offscreen text\"\n  container\n    text \"漢\"\n    text \"kan\"\n",
+   "refs": [
+    {
+     "refId": 1,
+     "backendNodeId": 39,
+     "role": "video",
+     "name": "",
+     "loc": "unstable"
+    },
+    {
+     "refId": 2,
+     "backendNodeId": 6,
+     "role": "spinbutton",
+     "name": "동영상 시간 스크러버",
+     "loc": "css:input[aria-label=\"동영상 시간 스크러버\"]"
+    },
+    {
+     "refId": 3,
+     "backendNodeId": 46,
+     "role": "checkbox",
+     "name": "",
+     "loc": "unstable"
+    }
+   ]
+  },
+  "maxlen200": {
+   "opts": {
+    "maxResultLength": 200
+   },
+   "content": "root\n  paragraph\n    text \"한글 문장입니다. 이모지 😀 와 \"따옴표\" 그리고 \\ 백슬래시.\"\n  paragraph\n    text \"Tabs and multiple spaces & entities <tag>  nbsp\"\n  paragraph\n    text \"Line with\"\n    text \"inline\"\n    text \"adjacent\"\n    text \"spans and\"\n    text \"bold\"\n    text \"italic\"\n    text \".\"\n  paragraph\n    text \"TRANSFORMED TEXT\"\n  paragraph\n    text \"Zero​width and soft­hyphen\"\n  container\n    container\n      image\n      text \"Figure image\"\n    text \"Caption\"\n  image \"S\"\n    text \"S\"\n  video [ref=1]\n    container\n    spinbutton \"동영상 시간 스크러버\" [ref=2]\n  paragraph\n    text \"Label text\"\n    checkbox [ref=3]\n  paragraph\n    text \"Ends with space\"\n  container\n    text \"𝑥\"\n    text \"=\"\n    text \"1\"\n  paragraph\n    text \"Offscreen text\"\n  container\n    text \"漢\"\n    text \"kan\"\n",
+   "refs": [
+    {
+     "refId": 1,
+     "backendNodeId": 39,
+     "role": "video",
+     "name": ""
+    },
+    {
+     "refId": 2,
+     "backendNodeId": 6,
+     "role": "spinbutton",
+     "name": "동영상 시간 스크러버"
+    },
+    {
+     "refId": 3,
+     "backendNodeId": 46,
+     "role": "checkbox",
+     "name": ""
+    }
+   ]
+  },
+  "subtree_1": {
+   "opts": {
+    "scope": "subtree",
+    "root": 39
+   },
+   "content": "video [ref=1]\n  container\n  spinbutton \"동영상 시간 스크러버\" [ref=2]\n",
+   "refs": [
+    {
+     "refId": 1,
+     "backendNodeId": 39,
+     "role": "video",
+     "name": ""
+    },
+    {
+     "refId": 2,
+     "backendNodeId": 6,
+     "role": "spinbutton",
+     "name": "동영상 시간 스크러버"
+    }
+   ]
+  }
+ }
+}

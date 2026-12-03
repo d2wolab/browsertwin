@@ -1,0 +1,44 @@
+{
+  "name": "wwt-lite",
+  "version": "0.1.0-beta.8",
+  "private": true,
+  "description": "Agent browser tool: drives the installed Chrome over a CDP pipe and implements the SDK native contract.",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "workspaces": [
+    "packages/protocol",
+    "packages/snapshot",
+    "packages/profile",
+    "packages/overlay",
+    "packages/extension",
+    "packages/hostapi-client",
+    "packages/sdk",
+    "packages/worker",
+    "packages/daemon",
+    "packages/mcp",
+    "packages/cli",
+    "tools/viewer"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "build:sdk": "node scripts/build-sdk.mjs",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "check:lock": "node scripts/check-lock.mjs",
+    "test": "node scripts/test-oss.mjs",
+    "test:contract": "node --test test/contract/index.mjs",
+    "package:win": "node scripts/run-release.mjs win",
+    "package:mac": "node scripts/run-release.mjs mac"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.2",
+    "esbuild": "0.28.1",
+    "typescript": "5.9.3"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/d2wolab/browsertwin.git"
+  }
+}

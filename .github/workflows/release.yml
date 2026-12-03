@@ -1,0 +1,430 @@
+# Release build of BrowserTwin (public repository).
+#
+# Manual runs only (Actions -> release -> Run workflow). No pull_request, pull_request_target, push
+# or schedule trigger: code from forks never runs in this workflow, and no other workflow of this
+# repository can read its secrets.
+#
+# Secrets live in the GitHub Environment "release", not in repository secrets. Environment
+# settings (Settings -> Environments -> release):
+#   - Required reviewers: the maintainers. A job that reads a secret waits for their approval.
+#   - Deployment branches and tags: "Selected", tag pattern v* only. Runs started on a branch
+#     (or a fork's ref) cannot enter the environment.
+#   - Allow administrators to bypass: off.
+# Repository settings: tag protection (ruleset) so only maintainers create v* tags; Actions ->
+# "Fork pull request workflows from outside collaborators": require approval for all.
+#
+# The first step of the check job also stops when the run is not in this repository or (for
+# dry-run / publish) not started on a v* tag.
+#
+# Assets: package.mjs writes into dist/release/ (per platform) the archives, btwin.mcpb,
+# install.sh, install.ps1, VERSION and SHA256SUMS. The sign job signs SHA256SUMS
+# (SHA256SUMS.sig, RSA; public keys pinned in packaging/keys/release-keys.json). The publish job
+# only uploads that signed folder: the signing key and the releases token are never in the same job.
+# Every action is pinned to a commit SHA. Signed runs use no cache.
+#
+# Environment secrets (never in files):
+#   APPLE_CERTIFICATE, APPLE_CERTIFICATE_PASSWORD, APPLE_SIGNING_IDENTITY   Developer ID Application
+#   APPLE_API_ISSUER, APPLE_API_KEY, APPLE_API_PRIVATE_KEY                  notarization (App Store Connect API)
+#   RELEASE_SIGNING_KEY   PEM of the RSA key that signs SHA256SUMS
+#   RELEASES_TOKEN        fine-grained token, Contents read/write on the releases repository only
+# Repository variable: RELEASES_REPO (the repository that hosts installers)
+#
+# Modes: check (tests + unsigned builds, no secrets), dry-run (also sign + notarize, nothing
+# published), publish (also a DRAFT release in RELEASES_REPO; a maintainer presses Publish).
+
+name: release
+
+on:
+  workflow_dispatch:
+    inputs:
+      expect_version:
+        description: "version in package.json (x.y.z or x.y.z-beta.n), checked"
+        required: true
+      mode:
+        description: "check: tests + unsigned builds (no secrets). dry-run: also sign + notarize. publish: also a DRAFT release"
+        type: choice
+        options: [check, dry-run, publish]
+        default: check
+      platform:
+        description: "all: macOS and Windows. mac / win: only that build (publish needs all)"
+        type: choice
+        options: [all, mac, win]
+        default: all
+      notarize:
+        description: "notarize (off only for a quick signing check)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  check:
+    environment: ${{ inputs.mode != 'check' && 'release' || '' }} # secrets only behind the approved environment
+    runs-on: ubuntu-latest # tests here: Linux minutes cost 1x, macOS 10x
+    timeout-minutes: 30
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+      tag: ${{ steps.v.outputs.tag }}
+      notes: ${{ steps.v.outputs.notes }}
+      sign: ${{ steps.plan.outputs.sign }}
+    steps:
+      - name: Repository and ref guard
+        env:
+          MODE: ${{ inputs.mode }}
+          REPO: ${{ github.repository }}
+          REF_TYPE: ${{ github.ref_type }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          [ "$REPO" = "d2wolab/browsertwin" ] || { echo "::error::runs only in d2wolab/browsertwin"; exit 1; }
+          if [ "$MODE" != "check" ]; then
+            [ "$REF_TYPE" = "tag" ] && case "$REF_NAME" in v*) true;; *) false;; esac || { echo "::error::$MODE runs only on a v* tag"; exit 1; }
+          fi
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+          cache: npm
+      - id: v
+        env:
+          EXPECT_VERSION: ${{ inputs.expect_version }} # through env, never pasted into the script
+          MODE: ${{ inputs.mode }}
+          PLATFORM: ${{ inputs.platform }}
+        run: |
+          set -euo pipefail
+          V=$(node -p 'require("./package.json").version')
+          [ "$V" = "$EXPECT_VERSION" ] || { echo "package.json is $V, not $EXPECT_VERSION"; exit 1; }
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+          # tag and notes of the release publish would make (a Windows-only release has its own)
+          if [ "$PLATFORM" = "win" ]; then T="v$V-win"; N="$V-win"; else T="v$V"; N="$V"; fi
+          echo "tag=$T" >> "$GITHUB_OUTPUT"
+          echo "notes=packaging/public/release-notes/$N.md" >> "$GITHUB_OUTPUT"
+          if [ "$MODE" = "publish" ] && [ ! -f "packaging/public/release-notes/$N.md" ]; then
+            echo "::error::missing packaging/public/release-notes/$N.md (the release notes for $T)"; exit 1
+          fi
+      # Which secrets are SET (true/false only; values are never read here). check: nothing is
+      # signed. dry-run / publish: stop now, naming what is missing.
+      - id: plan
+        env:
+          MODE: ${{ inputs.mode }}
+          PLATFORM: ${{ inputs.platform }}
+          NOTARIZE: ${{ inputs.notarize }}
+          S_APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE != '' }}
+          S_APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD != '' }}
+          S_APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY != '' }}
+          S_APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER != '' }}
+          S_APPLE_API_KEY: ${{ secrets.APPLE_API_KEY != '' }}
+          S_APPLE_API_PRIVATE_KEY: ${{ secrets.APPLE_API_PRIVATE_KEY != '' }}
+          S_RELEASE_SIGNING_KEY: ${{ secrets.RELEASE_SIGNING_KEY != '' }}
+          S_RELEASES_TOKEN: ${{ secrets.RELEASES_TOKEN != '' }}
+          S_RELEASES_REPO: ${{ vars.RELEASES_REPO != '' }}
+        run: |
+          set -euo pipefail
+          if [ "$MODE" = "publish" ] && [ "$PLATFORM" = "mac" ]; then
+            echo "::error::publish takes platform all or win (a macOS-only release is not offered)"
+            exit 1
+          fi
+          need="RELEASE_SIGNING_KEY"
+          if [ "$PLATFORM" != "win" ]; then
+            need="$need APPLE_CERTIFICATE APPLE_CERTIFICATE_PASSWORD APPLE_SIGNING_IDENTITY"
+            [ "$NOTARIZE" = "true" ] && need="$need APPLE_API_ISSUER APPLE_API_KEY APPLE_API_PRIVATE_KEY"
+          fi
+          [ "$MODE" = "publish" ] && need="$need RELEASES_TOKEN RELEASES_REPO"
+          set_list=""; missing=""
+          for n in APPLE_CERTIFICATE APPLE_CERTIFICATE_PASSWORD APPLE_SIGNING_IDENTITY APPLE_API_ISSUER APPLE_API_KEY APPLE_API_PRIVATE_KEY RELEASE_SIGNING_KEY RELEASES_TOKEN RELEASES_REPO; do
+            [ "$(printenv "S_$n")" = "true" ] && set_list="$set_list $n"
+          done
+          for n in $need; do [ "$(printenv "S_$n")" = "true" ] || missing="$missing $n"; done
+          if [ "$MODE" = "check" ]; then
+            echo "::notice::check mode ($PLATFORM): unsigned builds, secrets not used. Set now:${set_list:- none}"
+            echo "sign=false" >> "$GITHUB_OUTPUT"
+          elif [ -n "$missing" ]; then
+            echo "::error::secrets not set:$missing (needed for $MODE; set them in the release environment). Use mode check until they are."
+            exit 1
+          else
+            echo "sign=true" >> "$GITHUB_OUTPUT"
+          fi
+      - run: npm ci
+      - run: npm run build:sdk
+      - run: npm run build
+      - run: npm run typecheck
+      - run: npm test
+
+  mac:
+    needs: check
+    if: ${{ inputs.platform != 'win' }}
+    environment: ${{ inputs.mode != 'check' && 'release' || '' }} # secrets only behind the approved environment
+    runs-on: macos-15 # Apple silicon
+    timeout-minutes: 90 # signed builds have no cache and always start clean
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+          cache: ${{ needs.check.outputs.sign != 'true' && 'npm' || '' }} # check mode only
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable branch, 2026-11
+        with:
+          toolchain: stable
+      - name: Build cache (check mode only - cargo, menu bar target, Node runtime)
+        if: ${{ needs.check.outputs.sign != 'true' }}
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: |
+            ~/.cargo/registry/index/
+            ~/.cargo/registry/cache/
+            ~/.cargo/git/db/
+            apps/menubar/target/
+            .wwt-build/cache/node/
+          key: check-${{ runner.os }}-${{ hashFiles('apps/menubar/Cargo.lock', 'scripts/release/fetch-node.mjs') }}
+          restore-keys: check-${{ runner.os }}-
+
+      - name: Signing
+        if: ${{ needs.check.outputs.sign != 'true' }}
+        run: echo "::notice::macOS build is UNSIGNED (check mode, secrets not used); Apple signing and notarization skipped"
+      - name: Import the signing certificate into a temporary keychain
+        if: ${{ needs.check.outputs.sign == 'true' }}
+        env:
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+        run: |
+          set -euo pipefail
+          for n in APPLE_CERTIFICATE APPLE_CERTIFICATE_PASSWORD APPLE_SIGNING_IDENTITY; do
+            [ -n "${!n}" ] || { echo "secret $n is empty"; exit 1; }
+          done
+          P12="$RUNNER_TEMP/cert.p12"
+          printf '%s' "$APPLE_CERTIFICATE" | base64 --decode > "$P12"
+          # A .p12 exported with the old RC2-40 scheme is refused by OpenSSL 3: re-wrap it with AES-256-CBC.
+          if ! openssl pkcs12 -in "$P12" -noout -passin env:APPLE_CERTIFICATE_PASSWORD 2>/dev/null; then
+            openssl pkcs12 -legacy -in "$P12" -nodes -passin env:APPLE_CERTIFICATE_PASSWORD -out "$RUNNER_TEMP/cert.pem"
+            openssl pkcs12 -export -in "$RUNNER_TEMP/cert.pem" -out "$P12" -passout env:APPLE_CERTIFICATE_PASSWORD \
+              -keypbe AES-256-CBC -certpbe AES-256-CBC -macalg sha256
+            rm -f "$RUNNER_TEMP/cert.pem"
+          fi
+          KC="$RUNNER_TEMP/build.keychain-db"
+          KC_PASS=$(openssl rand -hex 16)
+          security create-keychain -p "$KC_PASS" "$KC"
+          security set-keychain-settings -lut 21600 "$KC"
+          security unlock-keychain -p "$KC_PASS" "$KC"
+          security import "$P12" -k "$KC" -P "$APPLE_CERTIFICATE_PASSWORD" -T /usr/bin/codesign
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KC_PASS" "$KC" >/dev/null
+          # shellcheck disable=SC2046 # one keychain path per word is intended
+          security list-keychains -d user -s "$KC" $(security list-keychains -d user | tr -d '"')
+          security default-keychain -d user -s "$KC" # notarytool looks profiles up here
+          rm -f "$P12"
+          ID=$(printf '%s' "$APPLE_SIGNING_IDENTITY" | tr -d '[:space:]' | tr 'a-f' 'A-F')
+          security find-identity -v -p codesigning "$KC" | grep -q "$ID" || { echo "APPLE_SIGNING_IDENTITY is not in the imported certificate"; exit 1; }
+          echo "WWT_MAC_APP_CERT=$ID" >> "$GITHUB_ENV"
+
+      - name: Notary profile from the App Store Connect API key
+        if: ${{ needs.check.outputs.sign == 'true' && inputs.notarize }}
+        env:
+          APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+          APPLE_API_KEY: ${{ secrets.APPLE_API_KEY }}
+          APPLE_API_PRIVATE_KEY: ${{ secrets.APPLE_API_PRIVATE_KEY }}
+        run: |
+          set -euo pipefail
+          KEY="$RUNNER_TEMP/AuthKey.p8"
+          printf '%s\n' "$APPLE_API_PRIVATE_KEY" > "$KEY"
+          # A secret pasted with a line break fails notarytool's UUID check (run 46648174525): drop spaces and line breaks
+          ISSUER=$(printf '%s' "$APPLE_API_ISSUER" | tr -d '[:space:]'); KEY_ID=$(printf '%s' "$APPLE_API_KEY" | tr -d '[:space:]')
+          xcrun notarytool store-credentials btwin-notary --key "$KEY" --key-id "$KEY_ID" --issuer "$ISSUER" \
+            --keychain "$RUNNER_TEMP/build.keychain-db" --validate
+          rm -f "$KEY"
+          echo "WWT_NOTARY_PROFILE=btwin-notary" >> "$GITHUB_ENV"
+          echo "WWT_NOTARY_KEYCHAIN=$RUNNER_TEMP/build.keychain-db" >> "$GITHUB_ENV" # sign-mac.mjs passes it to notarytool submit
+
+      - run: npm ci
+      - run: npm run build:sdk
+      - run: npm run build
+      - name: Package (signed - sign, notarize, staple; check mode - unsigned)
+        env:
+          NOTARIZE: ${{ inputs.notarize }}
+          SIGN: ${{ needs.check.outputs.sign }}
+        run: |
+          set -euo pipefail
+          if [ "$SIGN" = "true" ] && [ "$NOTARIZE" = "true" ]; then node scripts/release/package.mjs --with-menubar; else node scripts/release/package.mjs --with-menubar --skip-notarize; fi
+      - name: Check the one-line installer, and (signed) the signature and notarization ticket
+        env:
+          NOTARIZE: ${{ inputs.notarize }}
+          SIGN: ${{ needs.check.outputs.sign }}
+        run: |
+          set -euo pipefail
+          node scripts/release/verify-oneline.mjs
+          [ "$SIGN" = "true" ] || { echo "unsigned build: code signature and notarization not checked"; exit 0; }
+          T=$(mktemp -d); tar -xzf dist/release/btwin-mac-arm64.tar.gz -C "$T"
+          APP=$(find "$T" -maxdepth 3 -name '*.app' | head -1)
+          codesign --verify --deep --strict "$APP"
+          if [ "$NOTARIZE" = "true" ]; then xcrun stapler validate "$APP"; spctl -a -vv -t exec "$APP"; fi
+      - run: node scripts/release/public-files.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: release-mac
+          path: dist/release/
+          retention-days: 7
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: public-files
+          path: .wwt-build/public/
+          retention-days: 7
+      - name: Remove the temporary keychain
+        if: ${{ always() && needs.check.outputs.sign == 'true' }}
+        run: security delete-keychain "$RUNNER_TEMP/build.keychain-db" || true
+
+  win:
+    needs: check
+    if: ${{ inputs.platform != 'mac' }}
+    runs-on: windows-2022
+    timeout-minutes: 45
+    # Windows stays unsigned (no certificate). sign-win.mjs runs only when WWT_WIN_SIGN_CERT_SHA1 is set.
+    # Only what the release files need: tests already ran once on Linux in the check job.
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+          cache: ${{ needs.check.outputs.sign != 'true' && 'npm' || '' }} # check mode only
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable branch, 2026-11
+        with:
+          toolchain: stable
+      - name: Build cache (check mode only - cargo, menu bar target, Node runtime)
+        if: ${{ needs.check.outputs.sign != 'true' }}
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: |
+            ~/.cargo/registry/index/
+            ~/.cargo/registry/cache/
+            ~/.cargo/git/db/
+            apps/menubar/target/
+            .wwt-build/cache/node/
+          key: check-${{ runner.os }}-${{ hashFiles('apps/menubar/Cargo.lock', 'scripts/release/fetch-node.mjs') }}
+          restore-keys: check-${{ runner.os }}-
+      - run: npm ci
+      - run: npm run build:sdk
+      - run: npm run build
+      - name: Package (platform win - install.ps1 downloads from the release's own tag folder)
+        env:
+          BTWIN_ONELINE_BASE: ${{ inputs.platform == 'win' && format('https://github.com/{0}/releases/download/{1}', vars.RELEASES_REPO || 'd2wolab/wwt-lite-releases', needs.check.outputs.tag) || '' }}
+        run: node scripts/release/package.mjs --with-menubar
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: release-win
+          path: dist/release/
+          retention-days: 7
+
+  sign:
+    needs: [check, mac, win]
+    # runs when the selected builds succeeded (the other one is skipped by platform)
+    if: ${{ !cancelled() && needs.check.result == 'success' && (needs.mac.result == 'success' || inputs.platform == 'win') && (needs.win.result == 'success' || inputs.platform == 'mac') }}
+    environment: ${{ inputs.mode != 'check' && 'release' || '' }} # secrets only behind the approved environment
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          sparse-checkout: |
+            scripts/release
+            packaging/keys
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          path: in
+      - name: Assets (new names + old-name copies), SHA256SUMS
+        env:
+          PLATFORM: ${{ inputs.platform }}
+        run: |
+          set -euo pipefail
+          mkdir out
+          # the shared files (mcpb, install scripts, VERSION; the same on both) from macOS when built ...
+          src=in/release-mac; [ "$PLATFORM" = "win" ] && src=in/release-win
+          find "$src" -maxdepth 1 -type f ! -name SHA256SUMS ! -name SHA256SUMS.sig ! -name latest.json -exec cp {} out/ \;
+          # ... and the Windows archives under both names
+          [ "$PLATFORM" = "mac" ] || cp in/release-win/btwin-win-x64.zip in/release-win/wwt-lite-win-x64.zip out/
+          # a Windows-only release has no install.sh: macOS installs only from the latest full release
+          if [ "$PLATFORM" = "win" ]; then rm -f out/install.sh; want="btwin.mcpb wwt-lite.mcpb install.ps1 VERSION"
+          else want="btwin.mcpb wwt-lite.mcpb install.sh install.ps1 VERSION"; fi
+          [ "$PLATFORM" = "win" ] || want="$want btwin-mac-arm64.tar.gz wwt-lite-mac-arm64.tar.gz"
+          [ "$PLATFORM" = "mac" ] || want="$want btwin-win-x64.zip wwt-lite-win-x64.zip"
+          for f in $want; do [ -f "out/$f" ] || { echo "missing asset $f"; exit 1; }; done
+          [ "$PLATFORM" = "win" ] || cmp out/btwin-mac-arm64.tar.gz out/wwt-lite-mac-arm64.tar.gz
+          [ "$PLATFORM" = "mac" ] || cmp out/btwin-win-x64.zip out/wwt-lite-win-x64.zip
+          (cd out && sha256sum -- * | sort -k2,2 > ../SHA256SUMS && mv ../SHA256SUMS SHA256SUMS && sha256sum -c SHA256SUMS)
+      - name: Signature
+        if: ${{ needs.check.outputs.sign != 'true' }}
+        run: echo "::notice::SHA256SUMS is UNSIGNED (check mode, secrets not used); these files are for testing, not for release"
+      - name: Sign SHA256SUMS
+        if: ${{ needs.check.outputs.sign == 'true' }}
+        env:
+          RELEASE_SIGNING_KEY: ${{ secrets.RELEASE_SIGNING_KEY }}
+        run: |
+          set -euo pipefail
+          [ -n "$RELEASE_SIGNING_KEY" ] || { echo "secret RELEASE_SIGNING_KEY is empty"; exit 1; }
+          # the key exists only as a 0600 file in this job's temp folder, removed at once
+          KEY="$RUNNER_TEMP/release-signing-key.pem"
+          ( umask 077; printf '%s\n' "$RELEASE_SIGNING_KEY" > "$KEY" )
+          node scripts/release/sign-sums.mjs --release out --key "$KEY" || { rm -f "$KEY"; exit 1; }
+          rm -f "$KEY"
+          # independent check: openssl with each pinned public key
+          # shellcheck disable=SC2016 # the template string is JavaScript, not shell
+          node -e 'const k=require("./packaging/keys/release-keys.json").keys;k.forEach((x,i)=>require("fs").writeFileSync(`pin-${i}.pem`,x.pem))'
+          ok=no; for p in pin-*.pem; do openssl dgst -sha256 -verify "$p" -signature out/SHA256SUMS.sig out/SHA256SUMS && ok=yes; done
+          [ "$ok" = yes ] || { echo "SHA256SUMS.sig does not verify with the pinned keys"; exit 1; }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: ${{ needs.check.outputs.sign == 'true' && 'release-signed' || 'release-unsigned' }}
+          path: out/
+          retention-days: 7
+
+  publish:
+    # !cancelled() + needs.sign.result: with platform win the mac job is skipped, and a job whose
+    # `if` has no status function is skipped whenever any job up its chain was skipped (even though
+    # sign itself succeeded). The same reason sign carries !cancelled().
+    if: ${{ !cancelled() && needs.sign.result == 'success' && inputs.mode == 'publish' && (inputs.platform == 'all' || inputs.platform == 'win') && needs.check.outputs.sign == 'true' }}
+    needs: [check, sign]
+    environment: ${{ inputs.mode != 'check' && 'release' || '' }} # secrets only behind the approved environment
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          sparse-checkout: packaging/public
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: release-signed
+          path: out
+      - name: Draft release
+        env:
+          GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
+          RELEASES_REPO: ${{ vars.RELEASES_REPO }}
+          VERSION: ${{ needs.check.outputs.version }}
+          TAG: ${{ needs.check.outputs.tag }}
+          NOTES: ${{ needs.check.outputs.notes }}
+          PLATFORM: ${{ inputs.platform }}
+        run: |
+          set -euo pipefail
+          [ -n "$GH_TOKEN" ] && [ -n "$RELEASES_REPO" ] || { echo "RELEASES_TOKEN or RELEASES_REPO missing"; exit 1; }
+          [ -f out/SHA256SUMS.sig ] || { echo "SHA256SUMS.sig missing"; exit 1; }
+          (cd out && sha256sum -c SHA256SUMS)
+          gh release view "$TAG" --repo "$RELEASES_REPO" >/dev/null 2>&1 && { echo "$TAG already exists in $RELEASES_REPO"; exit 1; }
+          [ -f "$NOTES" ] || { echo "missing $NOTES"; exit 1; }
+          if [ "$PLATFORM" = "win" ]; then
+            # Windows-only: a pre-release that is never latest, so releases/latest (macOS install.sh,
+            # `btwin upgrade` on macOS, 0.1.0-beta.1's upgrade) keeps pointing at the full release.
+            [ ! -f out/install.sh ] && [ ! -f out/btwin-mac-arm64.tar.gz ] || { echo "a Windows-only release must not carry macOS files"; exit 1; }
+            gh release create "$TAG" out/* --repo "$RELEASES_REPO" --title "BrowserTwin $VERSION (Windows)" \
+              --notes-file "$NOTES" --draft --prerelease --latest=false
+            echo "draft PRE-RELEASE $TAG created in $RELEASES_REPO; publish it with \"Set as a pre-release\" left ON"
+          else
+            # Not --prerelease: releases/latest/download/<name> skips prereleases, and the one-line
+            # installers and beta.1's upgrade use that URL even for betas.
+            gh release create "$TAG" out/* --repo "$RELEASES_REPO" --title "BrowserTwin $VERSION" \
+              --notes-file "$NOTES" --draft --latest
+            echo "draft release $TAG created in $RELEASES_REPO; publish it on GitHub after checking"
+          fi

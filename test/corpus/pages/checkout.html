@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta property="og:site_name" content="디투 스토어">
+<title>Order confirmation (fake page, for testing)</title>
+<body style="font: 15px sans-serif; margin: 40px">
+<h1>주문 확인</h1>
+<p>이 페이지는 시험용 가짜 결제 화면입니다. 아무것도 결제되지 않습니다.</p>
+<form id="pay" onsubmit="event.preventDefault(); document.getElementById('done').textContent = '가짜 결제 완료';">
+  <p>결제 금액 <b>₩48,000</b></p>
+  <p>카드 끝 1234</p>
+  <label>카드 번호 <input id="cardno" autocomplete="cc-number" value="4111111111119999"></label>
+  <p><button id="buy" type="submit" style="padding: 8px 20px">결제하기</button></p>
+</form>
+<p id="done"></p>
+</body>
+</html>

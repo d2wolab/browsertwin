@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>Quote-like</title>
+<style> .grid { display: grid; grid-template-columns: 8em 8em; } </style></head>
+<body>
+<!-- Local test fixture: label/value pairs in several page structures, and price tables. -->
+<h1>테스트전자 <span id="price">71,500</span></h1>
+<dl id="summary">
+  <dt>1일 범위</dt><dd>70,800 - 72,100</dd>
+  <dt>52주 범위</dt><dd>49,900 - 88,800</dd>
+  <dt>시가총액</dt><dd>426.8조</dd>
+</dl>
+<table id="info">
+  <tr><th>전일 종가</th><td>71,200</td><th>거래량</th><td>12,345,678</td></tr>
+  <tr><th>배당수익률</th><td>2.01%</td></tr>
+</table>
+<label for="qty">수량</label> <input id="qty" value="10">
+<span id="perLabel">PER</span> <span aria-labelledby="perLabel" role="note">13.2배</span>
+<table id="daily">
+  <caption>일별 시세</caption>
+  <thead><tr><th>날짜</th><th>종가</th><th>등락</th></tr></thead>
+  <tbody>
+    <tr><td>2026-11-20</td><td>71,500</td><td>+300</td></tr>
+    <tr><td>2026-11-19</td><td>71,200</td><td>-500</td></tr>
+  </tbody>
+</table>
+<div role="grid" id="orderbook" aria-label="호가">
+  <div role="row"><span role="columnheader">매도</span><span role="columnheader">가격</span><span role="columnheader">매수</span></div>
+  <div role="row"><span role="gridcell">1,200</span><span role="gridcell">71,600</span><span role="gridcell"></span></div>
+  <div role="row"><span role="gridcell"></span><span role="gridcell">71,500</span><span role="gridcell">900</span></div>
+</div>
+<!-- Layout only: no structure ties these together, so no pair may be read from them. -->
+<div class="grid"><div>고가</div><div>72,100</div><div>저가</div><div>70,800</div></div>
+</body></html>

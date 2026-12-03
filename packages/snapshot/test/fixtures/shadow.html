@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><title>shadow</title><script>addEventListener("load",()=>{document.title=innerWidth+"x"+innerHeight})</script></head><body>
+<div id="open"></div><div id="closed"></div>
+<my-card id="slotted"><span slot="title">Slotted title</span><button>Light button</button></my-card>
+<dialog open><p>Open dialog</p><button>OK</button></dialog>
+<dialog id="modal" aria-label="Modal one"><button>Modal button</button></dialog>
+<div role="alertdialog" aria-label="Alert dialog"><button>Dismiss</button></div>
+<script>
+document.getElementById('open').attachShadow({mode:'open'}).innerHTML='<p>Open shadow <a href="/sh">shadow link</a></p><input aria-label="Shadow input">';
+document.getElementById('closed').attachShadow({mode:'closed'}).innerHTML='<button>Closed shadow button</button>';
+customElements.define('my-card', class extends HTMLElement { constructor(){ super(); this.attachShadow({mode:'open'}).innerHTML='<h3><slot name="title"></slot></h3><div><slot></slot></div><button>Inner</button>'; } });
+document.getElementById('modal').showModal();
+</script>
+</body></html>
