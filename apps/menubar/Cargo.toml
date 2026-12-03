@@ -1,6 +1,6 @@
 [package]
 name = "wwt-lite-menubar"
-version = "0.1.0-beta.8"
+version = "0.1.0-beta.9"
 edition = "2021"
 description = "BrowserTwin menu bar app: daemon status, start/stop, task list, options"
 license = "AGPL-3.0-only"

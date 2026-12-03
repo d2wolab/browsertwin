@@ -1,6 +1,6 @@
 {
   "name": "@wwt/snapshot",
-  "version": "0.1.0-beta.8",
+  "version": "0.1.0-beta.9",
   "private": true,
   "description": "Snapshot engine (I6): snapshot() text + refs from Page.getAnnotatedPageContent.",
   "type": "module",
@@ -32,6 +32,6 @@
     "golden:apc": "node test/golden/capture-apc.mjs"
   },
   "dependencies": {
-    "@wwt/protocol": "0.1.0-beta.8"
+    "@wwt/protocol": "0.1.0-beta.9"
   }
 }

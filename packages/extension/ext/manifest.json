@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "BrowserTwin",
-  "version": "0.1.0.1008",
+  "version": "0.1.0.1009",
   "description": "BrowserTwin companion: shows who controls this window and lets you take over or give back control.",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAv27/aStEGVzkxzy+NEmwCDYO1jmuNy51tWUvZJpf71Y5RZk0xkG7uTOMGmEblhZzFqX0lf3zzfdko6wZUYMsq+VdKCO8v1gcCEY6UhdloIbNhUQy1f0Yn9T2ajO5aQVemsFAhU7CZuO7sa/sK0lnN4bn7tx13CtnxRY4cQbEX/uby12wRHToWYOn3LljDIrV6o57bE2CYUeb3fol3idAYPDQRZTaraN9of9FXY9PKh52gTeofEpOTW8lA2vruIVPzkmtB8WtQjcFr741aoNbkhWV7E7o4ZXovs61CxfMM+8irO+Ica6SNeZUaHfwtvavc1TsDTm0uKP1mewrc1+HTwIDAQAB",
   "minimum_chrome_version": "120",
@@ -64,5 +64,5 @@
     "48": "icons/icon-48.png",
     "128": "icons/icon-128.png"
   },
-  "version_name": "0.1.0-beta.8"
+  "version_name": "0.1.0-beta.9"
 }

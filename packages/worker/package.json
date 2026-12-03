@@ -1,6 +1,6 @@
 {
   "name": "@wwt/worker",
-  "version": "0.1.0-beta.8",
+  "version": "0.1.0-beta.9",
   "private": true,
   "description": "Script process entry, SdkProxy, Page compatibility layer",
   "type": "module",
@@ -23,6 +23,6 @@
     "test": "node --test \"test/*.test.mjs\""
   },
   "dependencies": {
-    "@wwt/protocol": "0.1.0-beta.8"
+    "@wwt/protocol": "0.1.0-beta.9"
   }
 }

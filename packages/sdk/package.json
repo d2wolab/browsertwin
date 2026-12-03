@@ -1,6 +1,6 @@
 {
   "name": "@wwt/sdk",
-  "version": "0.1.0-beta.8",
+  "version": "0.1.0-beta.9",
   "private": true,
   "description": "Script SDK of BrowserTwin: the globals scripts use (taskSpace, Page ...). Derived from an MIT-licensed SDK; see LICENSE.",
   "type": "module",
