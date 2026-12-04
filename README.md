@@ -34,6 +34,12 @@ We wanted an agent browser that fits into how you already work:
 Prebuilt installers for macOS and Windows are attached to the
 [releases of this repository](https://github.com/d2wolab/browsertwin/releases/latest).
 
+## Try the MCP server
+
+[![d2wolab/browsertwin MCP server](https://glama.ai/mcp/servers/d2wolab/browsertwin/badges/score.svg)](https://glama.ai/mcp/servers/d2wolab/browsertwin)
+
+BrowserTwin is listed in the [Glama MCP directory](https://glama.ai/mcp/servers/d2wolab/browsertwin). There you can browse the server's tools and check its quality score, and try it online with [MCP Inspector](https://glama.ai/mcp/inspector).
+
 ## Status
 
 Beta (`0.1.x`). Interfaces in `hostapi/1` only grow (fields and methods are added, never removed
